@@ -133,8 +133,8 @@ export default function LandingNavigation() {
         style={{ minWidth: 760, contain: "layout" }}
         className={`pointer-events-auto mx-auto hidden items-center justify-between px-6 transition-[background-color,border-color,border-radius,box-shadow] duration-300 lg:flex lg:px-10 ${
           scrolled
-            ? "h-16 rounded-full border border-white/10 bg-[#0b0b0c]/90 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl"
-            : "h-[72px] rounded-none border border-transparent bg-black"
+            ? "h-16 rounded-full border border-white/10 bg-[#08090a]/90 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+            : "h-[72px] rounded-none border border-transparent bg-[#08090a]"
         }`}
       >
         <Logo />
@@ -150,8 +150,8 @@ export default function LandingNavigation() {
         transition={transition}
         className={`pointer-events-auto relative mx-auto flex w-full flex-col px-4 transition-[background-color,border-color,border-radius,box-shadow] duration-300 lg:hidden ${
           scrolled
-            ? "rounded-2xl border border-white/10 bg-[#0b0b0c]/95 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl"
-            : "rounded-none border border-transparent bg-black"
+            ? "rounded-2xl border border-white/10 bg-[#08090a]/95 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+            : "rounded-none border border-transparent bg-[#08090a]"
         }`}
       >
         <div className="flex h-16 items-center justify-between">
@@ -176,7 +176,7 @@ export default function LandingNavigation() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18 }}
-              className="absolute inset-x-0 top-[calc(100%+8px)] z-50 flex flex-col gap-1 rounded-2xl border border-white/10 bg-[#0b0b0c] p-3 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)]"
+              className="absolute inset-x-0 top-[calc(100%+8px)] z-50 flex flex-col gap-1 rounded-2xl border border-white/10 bg-[#08090a] p-3 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)]"
             >
               {NAV_LINKS.map((link) => (
                 <a
