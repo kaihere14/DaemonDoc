@@ -159,9 +159,20 @@ export default function Hero() {
               a send control. The mock is inert; the only live control is the
               link into the app. */}
           <Reveal delay={0.36}>
-            <div className="mt-14 w-full max-w-2xl overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0e0f10] shadow-[0_24px_80px_-32px_rgba(0,0,0,0.9)]">
+            <div className="relative mt-14 w-full max-w-2xl overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0e0f10] shadow-[0_24px_80px_-32px_rgba(0,0,0,0.9)]">
+              {/* Logo-blue wash, masked so it fades out before the composer */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(130%_90%_at_0%_0%,rgba(66,142,242,0.24)_0%,rgba(91,175,251,0.10)_38%,transparent_70%)] [mask-image:linear-gradient(to_bottom,black_0%,transparent_85%)]"
+              />
+              {/* Faint second wash rising from the composer */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[radial-gradient(80%_120%_at_50%_100%,rgba(66,142,242,0.16)_0%,transparent_70%)] [mask-image:linear-gradient(to_top,black_0%,transparent_85%)]"
+              />
+
               {/* Thread header */}
-              <div className="flex items-center gap-2.5 border-b border-white/[0.06] px-4 py-3">
+              <div className="relative flex items-center gap-2.5 border-b border-white/[0.06] px-4 py-3">
                 <MessageSquare size={15} className="shrink-0 text-[#8a8f98]" />
                 <span className="text-sm font-semibold text-[#f7f8f8]">
                   Connect
@@ -174,7 +185,7 @@ export default function Hero() {
               </div>
 
               {/* Thread message */}
-              <div className="px-4 py-4">
+              <div className="relative px-4 py-4">
                 <div className="flex gap-3">
                   <Image
                     src="/mascot-bust.png"
@@ -199,9 +210,9 @@ export default function Hero() {
               </div>
 
               {/* Composer */}
-              <div className="m-3 mt-0 rounded-xl border border-white/[0.08] bg-[#161718] p-3">
+              <div className="relative m-3 mt-0 rounded-xl border border-[#428EF2]/20 bg-[#161718] p-3 shadow-[0_0_0_1px_rgba(66,142,242,0.08),0_18px_50px_-24px_rgba(66,142,242,0.45)]">
                 <div className="flex items-center gap-1.5 overflow-hidden text-sm">
-                  <span className="shrink-0 rounded bg-[#34366b] px-1.5 py-0.5 text-[13px] font-medium text-[#b9bcff]">
+                  <span className="shrink-0 rounded bg-[#428EF2]/20 px-1.5 py-0.5 text-[13px] font-medium text-[#a9ccff]">
                     @DaemonDoc
                   </span>
                   <span className="truncate text-[#e7e8ea]">
@@ -233,7 +244,7 @@ export default function Hero() {
                   <a
                     href={`${APP_URL}/login`}
                     aria-label="Connect repository"
-                    className="inline-flex h-8 shrink-0 items-center overflow-hidden rounded-lg bg-[#5e6ad2] text-white transition-colors hover:bg-[#6e79e0]"
+                    className="inline-flex h-8 shrink-0 items-center overflow-hidden rounded-lg bg-gradient-to-b from-[#5BAFFB] to-[#3D8FEC] text-white shadow-[0_6px_18px_-6px_rgba(66,142,242,0.8)] transition-[filter] hover:brightness-110"
                   >
                     <span className="flex h-full items-center px-2.5">
                       <Send size={14} />
