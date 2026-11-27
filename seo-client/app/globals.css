@@ -211,6 +211,24 @@ html {
   animation: mascot-peek-anim 1.8s cubic-bezier(0.34, 1.2, 0.64, 1) 0.4s both;
 }
 
+/* A band of light passing through status text while work is in progress. */
+@keyframes text-shimmer-anim {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.animate-text-shimmer {
+  background: linear-gradient(90deg, #6b6f76 35%, #f7f8f8 50%, #6b6f76 65%) 0
+    0 / 200% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer-anim 1.6s linear infinite;
+}
+
 /* Smooth scrolling is motion too — only offer it when motion is welcome. */
 @media (prefers-reduced-motion: no-preference) {
   html {

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { SECTION_X } from "@/app/(landing)/_lib/section";
+import ReadmeAgentCard from "./ReadmeAgentCard";
 import Reveal from "./Reveal";
 
 const APP_URL =
@@ -62,170 +63,224 @@ const MODES = [
   { id: "pr", label: "Pull Request", Icon: GitPullRequest },
 ] as const;
 
+/**
+ * The studio backdrop behind the shot. It spans from the shot's top edge to the
+ * end of the hero, so 87% is always the shot's bottom edge: the floor line.
+ * Layers: a soft spotlight pooled on the floor, darker side edges, and the
+ * vertical fade from near-black to grey.
+ */
+const FLOOR_BACKGROUND = [
+  "radial-gradient(ellipse calc(var(--shot-w) * 0.74) calc(var(--shot-w) * 0.3) at 50% 87%, rgb(138,142,148) 0%, rgba(138,142,148,0.8) 27%, rgba(138,142,148,0.5) 52%, rgba(138,142,148,0.24) 72%, rgba(138,142,148,0.08) 87%, rgba(138,142,148,0) 100%)",
+  "linear-gradient(to right, rgba(8,9,10,0.2), rgba(8,9,10,0) 16%, rgba(8,9,10,0) 84%, rgba(8,9,10,0.2))",
+  "linear-gradient(to bottom, #08090a 0%, #0a0b0c 8%, #151617 22.5%, #242527 38%, #313336 53%, #404245 69%, #47494d 87%, #4d5054 100%)",
+].join(", ");
+
+/**
+ * Cast shadow at a bottom corner of the shot: a soft triangle, widest where it
+ * meets the side edge and tapering outward along the floor, as thrown by an
+ * object lit from the front. The blur sits on the parent because a filter on
+ * the clipped element itself would be clipped back to a hard edge.
+ */
+function CornerShadow({ side }: { side: "left" | "right" }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute bottom-0 h-[calc(var(--shot-w)*0.026)] w-[calc(var(--shot-w)*0.085)] blur-[calc(var(--shot-w)*0.0028)] ${
+        side === "left"
+          ? "right-[calc(100%-4px)]"
+          : "left-[calc(100%-4px)] -scale-x-100"
+      }`}
+    >
+      <div className="h-full w-full bg-linear-to-l from-black/45 via-black/22 to-transparent [clip-path:polygon(100%_0,100%_100%,0_72%)]" />
+    </div>
+  );
+}
+
 export default function Hero() {
   return (
     <main id="hero">
-      {/* ── Flat black hero panel (matches the dark theme) ──────────────────── */}
-      <section className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#08090a] pt-32 pb-40 lg:pt-40 lg:pb-52">
+      {/* ── Dark hero: headline, composer and product shot on one backdrop ── */}
+      {/* --shot-w is the shot's rendered width; the floor, its shadows and the
+          first-screen height all scale from it. */}
+      <section className="relative isolate overflow-hidden bg-[#08090a] pb-[calc(var(--shot-w)*0.08)] [--shot-w:calc(100vw-3rem)] sm:[--shot-w:calc(100vw-5rem)] lg:[--shot-w:min(72vw,72rem)]">
+        {/* 0.6133 is the shot's height (1280 / 2400) plus the floor below it. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 -z-10 h-[calc(var(--shot-w)*0.6133)]"
+          style={{ backgroundImage: FLOOR_BACKGROUND }}
+        />
 
-        <div className="relative w-full px-6 sm:px-10 lg:px-28">
-          {/* Headline and prompt card come in one after another, ~0.12s apart,
-              so the eye lands on each in reading order. */}
-          <Reveal delay={0.1} y={48} blur={12} duration={1.4}>
-            <h1 className="font-display max-w-4xl text-left text-[1.6rem] leading-[1.1] font-normal tracking-[-0.022em] text-[#f7f8f8] sm:text-[2.75rem] lg:text-[3.5rem]">
-              From git push{" "}
-              {/* Sized in em so the mascot tracks the headline at every breakpoint.
-                The wrapper clips its bottom and right edges — the mascot slides
-                in from that corner, and its overshoot can still clear the top
-                and left. */}
-              <span
-                aria-hidden="true"
-                className="inline-block -translate-y-[0.06em] align-middle [clip-path:inset(-50%_0_0_-50%)]"
-              >
-                <Image
-                  src="/mascot-bust.png"
-                  alt=""
-                  width={216}
-                  height={256}
-                  priority
-                  className="animate-mascot-peek block h-[1em] w-auto drop-shadow-[0_3px_10px_rgba(3,17,48,0.5)]"
-                />
-              </span>
-              <br className="hidden md:inline" />
-              to current docs in seconds.
-            </h1>
-          </Reveal>
-
-          {/* Connect composer. Mirrors a Linear-style thread + composer: a
-              message that explains the flow, then an input for the repo URL and
-              a send control. The mock is inert; the only live control is the
-              link into the app. */}
-          <Reveal delay={0.36}>
-            <div className="relative mt-14 w-full max-w-2xl overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0e0f10] shadow-[0_24px_80px_-32px_rgba(0,0,0,0.9)]">
-              {/* Logo-blue wash, masked so it fades out before the composer */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(130%_90%_at_0%_0%,rgba(66,142,242,0.24)_0%,rgba(91,175,251,0.10)_38%,transparent_70%)] [mask-image:linear-gradient(to_bottom,black_0%,transparent_85%)]"
-              />
-              {/* Faint second wash rising from the composer */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[radial-gradient(80%_120%_at_50%_100%,rgba(66,142,242,0.16)_0%,transparent_70%)] [mask-image:linear-gradient(to_top,black_0%,transparent_85%)]"
-              />
-
-              {/* Thread header */}
-              <div className="relative flex items-center gap-2.5 border-b border-white/[0.06] px-4 py-3">
-                <MessageSquare size={15} className="shrink-0 text-[#8a8f98]" />
-                <span className="text-sm font-semibold text-[#f7f8f8]">
-                  Connect
-                </span>
-                <span className="text-sm text-[#8a8f98]">#readme</span>
-                <MoreHorizontal
-                  size={16}
-                  className="ml-auto shrink-0 text-[#8a8f98]"
-                />
-              </div>
-
-              {/* Thread message */}
-              <div className="relative px-4 py-4">
-                <div className="flex gap-3">
+        <div className="relative mx-auto w-(--shot-w)">
+          {/* Fills the first screen except for the top 10% of the shot below.
+              0.0533 is that 10%, per unit of the shot's width. */}
+          <div className="flex min-h-[calc(100svh-var(--shot-w)*0.0533)] flex-col justify-center pt-24 pb-8">
+            {/* Headline and prompt card come in one after another, ~0.12s apart,
+                so the eye lands on each in reading order. */}
+            <Reveal delay={0.1} y={48} blur={12} duration={1.4}>
+              <h1 className="font-display max-w-4xl text-left text-[1.6rem] leading-[1.1] font-normal tracking-[-0.022em] text-[#f7f8f8] sm:text-[2.75rem] lg:text-[3.5rem]">
+                From git push{" "}
+                {/* Sized in em so the mascot tracks the headline at every breakpoint.
+                  The wrapper clips its bottom and right edges — the mascot slides
+                  in from that corner, and its overshoot can still clear the top
+                  and left. */}
+                <span
+                  aria-hidden="true"
+                  className="inline-block -translate-y-[0.06em] align-middle [clip-path:inset(-50%_0_0_-50%)]"
+                >
                   <Image
                     src="/mascot-bust.png"
                     alt=""
-                    width={72}
-                    height={86}
-                    className="h-9 w-9 shrink-0 rounded-md bg-white/5 object-contain"
+                    width={216}
+                    height={256}
+                    priority
+                    className="animate-mascot-peek block h-[1em] w-auto drop-shadow-[0_3px_10px_rgba(3,17,48,0.5)]"
                   />
-                  <div className="min-w-0">
-                    <p className="text-sm">
-                      <span className="font-semibold text-[#f7f8f8]">
-                        DaemonDoc
-                      </span>{" "}
-                      <span className="text-[#6b6f76]">just now</span>
-                    </p>
-                    <p className="mt-0.5 text-sm leading-relaxed text-[#c9ccd1]">
-                      Paste a repository URL and I&apos;ll write its README,
-                      then keep it in sync on every push.
-                    </p>
-                  </div>
-                </div>
-              </div>
+                </span>{" "}
+                <br className="hidden md:inline" />
+                to current docs in seconds.
+              </h1>
+            </Reveal>
 
-              {/* Composer */}
-              <div className="relative m-3 mt-0 rounded-xl border border-[#428EF2]/20 bg-[#161718] p-3 shadow-[0_0_0_1px_rgba(66,142,242,0.08),0_18px_50px_-24px_rgba(66,142,242,0.45)]">
-                <div className="flex items-center gap-1.5 overflow-hidden text-sm">
-                  <span className="shrink-0 rounded bg-[#428EF2]/20 px-1.5 py-0.5 text-[13px] font-medium text-[#a9ccff]">
-                    @DaemonDoc
-                  </span>
-                  <span className="truncate text-[#e7e8ea]">
-                    github.com/your-org/your-repo
-                  </span>
-                  <span className="inline-block h-[1.1em] w-px shrink-0 animate-pulse bg-white/60" />
-                </div>
-
-                <div className="mt-4 flex items-center justify-between gap-2">
+            {/* Connect composer. Mirrors a Linear-style thread + composer: a
+                message that explains the flow, then an input for the repo URL and
+                a send control. The mock is inert; the only live control is the
+                link into the app. */}
+            <div className="mt-8 flex items-stretch justify-between gap-6">
+              <Reveal delay={0.36} className="w-full max-w-2xl min-w-0">
+                <div className="relative w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0e0f10] shadow-[0_24px_80px_-32px_rgba(0,0,0,0.9)]">
+                  {/* Logo-blue wash, masked so it fades out before the composer */}
                   <div
                     aria-hidden="true"
-                    className="flex items-center gap-0.5 rounded-lg bg-white/[0.04] p-0.5"
-                  >
-                    {MODES.map(({ id, label, Icon }, i) => (
-                      <span
-                        key={id}
-                        className={`flex items-center gap-1.5 rounded-md px-2 py-1 text-[13px] font-medium whitespace-nowrap ${
-                          i === 0
-                            ? "bg-white/10 text-[#f7f8f8]"
-                            : "text-[#8a8f98]"
-                        }`}
-                      >
-                        <Icon size={14} className="shrink-0" />
-                        {label}
-                      </span>
-                    ))}
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(130%_90%_at_0%_0%,rgba(66,142,242,0.24)_0%,rgba(91,175,251,0.10)_38%,transparent_70%)] [mask-image:linear-gradient(to_bottom,black_0%,transparent_85%)]"
+                  />
+                  {/* Faint second wash rising from the composer */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[radial-gradient(80%_120%_at_50%_100%,rgba(66,142,242,0.16)_0%,transparent_70%)] [mask-image:linear-gradient(to_top,black_0%,transparent_85%)]"
+                  />
+
+                  {/* Thread header */}
+                  <div className="relative flex items-center gap-2.5 border-b border-white/[0.06] px-4 py-3">
+                    <MessageSquare size={15} className="shrink-0 text-[#8a8f98]" />
+                    <span className="text-sm font-semibold text-[#f7f8f8]">
+                      Connect
+                    </span>
+                    <span className="text-sm text-[#8a8f98]">#readme</span>
+                    <MoreHorizontal
+                      size={16}
+                      className="ml-auto shrink-0 text-[#8a8f98]"
+                    />
                   </div>
 
-                  <a
-                    href={`${APP_URL}/login`}
-                    aria-label="Connect repository"
-                    className="inline-flex h-8 shrink-0 items-center overflow-hidden rounded-lg bg-gradient-to-b from-[#5BAFFB] to-[#3D8FEC] text-white shadow-[0_6px_18px_-6px_rgba(66,142,242,0.8)] transition-[filter] hover:brightness-110"
-                  >
-                    <span className="flex h-full items-center px-2.5">
-                      <Send size={14} />
-                    </span>
-                    <span className="h-4 w-px bg-white/25" />
-                    <span className="flex h-full items-center px-1.5">
-                      <ChevronDown size={14} />
-                    </span>
-                  </a>
+                  {/* Thread message */}
+                  <div className="relative px-4 py-4">
+                    <div className="flex gap-3">
+                      <Image
+                        src="/mascot-bust.png"
+                        alt=""
+                        width={72}
+                        height={86}
+                        className="h-9 w-9 shrink-0 rounded-md bg-white/5 object-contain"
+                      />
+                      <div className="min-w-0">
+                        <p className="text-sm">
+                          <span className="font-semibold text-[#f7f8f8]">
+                            DaemonDoc
+                          </span>{" "}
+                          <span className="text-[#6b6f76]">just now</span>
+                        </p>
+                        <p className="mt-0.5 text-sm leading-relaxed text-[#c9ccd1]">
+                          Paste a repository URL and I&apos;ll write its README,
+                          then keep it in sync on every push.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Composer */}
+                  <div className="relative m-3 mt-0 rounded-xl border border-[#428EF2]/20 bg-[#161718] p-3 shadow-[0_0_0_1px_rgba(66,142,242,0.08),0_18px_50px_-24px_rgba(66,142,242,0.45)]">
+                    <div className="flex items-center gap-1.5 overflow-hidden text-sm">
+                      <span className="shrink-0 rounded bg-[#428EF2]/20 px-1.5 py-0.5 text-[13px] font-medium text-[#a9ccff]">
+                        @DaemonDoc
+                      </span>
+                      <span className="truncate text-[#e7e8ea]">
+                        github.com/your-org/your-repo
+                      </span>
+                      <span className="inline-block h-[1.1em] w-px shrink-0 animate-pulse bg-white/60" />
+                    </div>
+
+                    <div className="mt-4 flex items-center justify-between gap-2">
+                      <div
+                        aria-hidden="true"
+                        className="flex items-center gap-0.5 rounded-lg bg-white/[0.04] p-0.5"
+                      >
+                        {MODES.map(({ id, label, Icon }, i) => (
+                          <span
+                            key={id}
+                            className={`flex items-center gap-1.5 rounded-md px-2 py-1 text-[13px] font-medium whitespace-nowrap ${
+                              i === 0
+                                ? "bg-white/10 text-[#f7f8f8]"
+                                : "text-[#8a8f98]"
+                            }`}
+                          >
+                            <Icon size={14} className="shrink-0" />
+                            {label}
+                          </span>
+                        ))}
+                      </div>
+
+                      <a
+                        href={`${APP_URL}/login`}
+                        aria-label="Connect repository"
+                        className="inline-flex h-8 shrink-0 items-center overflow-hidden rounded-lg bg-gradient-to-b from-[#5BAFFB] to-[#3D8FEC] text-white shadow-[0_6px_18px_-6px_rgba(66,142,242,0.8)] transition-[filter] hover:brightness-110"
+                      >
+                        <span className="flex h-full items-center px-2.5">
+                          <Send size={14} />
+                        </span>
+                        <span className="h-4 w-px bg-white/25" />
+                        <span className="flex h-full items-center px-1.5">
+                          <ChevronDown size={14} />
+                        </span>
+                      </a>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </Reveal>
+
+              {/* Only where the column has room beside the composer. */}
+              <Reveal delay={0.48} className="hidden w-80 shrink-0 xl:block">
+                <ReadmeAgentCard />
+              </Reveal>
+            </div>
+          </div>
+
+          {/* Product shot. Its top is already on screen at first load, so it
+              animates on mount: waiting for a scroll would leave a hole. */}
+          <Reveal immediate delay={0.5} blur={6} y={40} className="relative">
+            <CornerShadow side="left" />
+            <CornerShadow side="right" />
+            {/* Only a hairline contact shadow: the floor under the shot stays
+                lit, and the depth comes from the corner shadows. */}
+            <div className="relative overflow-hidden rounded-lg border border-white/10 bg-[#141516] shadow-[0_1px_2px_rgba(0,0,0,0.45)] sm:rounded-xl">
+              {/* Served as is: lossy re-encoding bands the close charcoal
+                  shades. */}
+              <Image
+                src="/repositories-preview.png"
+                alt="DaemonDoc repositories dashboard with AI-powered README updates"
+                width={2400}
+                height={1280}
+                priority
+                unoptimized
+                className="block h-auto w-full"
+              />
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* ── Product shot, straddling the hero's bottom edge ────────────────── */}
-      <section className={`relative z-10 ${SECTION_X}`}>
-        {/* A big surface: less blur than text, and a longer rise to match its
-            size. The negative top margin lifts the shot so its top 20% sits in
-            the hero and the rest continues below. */}
-        <Reveal blur={6} y={40} className="relative">
-          <div className="relative -mt-[9.26%]">
-            <div className="animate-pulse-slow absolute -inset-1 rounded-2xl bg-linear-to-r from-[#209BFF] to-[#54A1FD] opacity-20 blur" />
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#08090a] shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]">
-              <Image
-                src="/repositories-dark.png"
-                alt="DaemonDoc repositories dashboard with AI-powered README updates"
-                width={1872}
-                height={867}
-                priority
-                className="block w-full"
-              />
-            </div>
-          </div>
-        </Reveal>
-
+      <section className={`pt-16 lg:pt-24 ${SECTION_X}`}>
         <Reveal>
-          <p className="mx-auto mt-16 max-w-2xl text-center text-lg leading-relaxed font-light tracking-[-0.012em] text-slate-600 lg:mt-20">
+          <p className="mx-auto max-w-2xl text-center text-lg leading-relaxed font-light tracking-[-0.012em] text-slate-600">
             DaemonDoc reads your repository, writes the README, and patches only
             the sections your code actually changed.
           </p>
