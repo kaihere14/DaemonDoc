@@ -5,8 +5,6 @@ import {
   Play,
   ArrowRight,
   Lock,
-  Sparkles,
-  ChevronRight,
   ChevronDown,
   FileText,
   GitPullRequest,
@@ -106,31 +104,13 @@ export default function Hero() {
   return (
     <main id="hero">
       {/* ── Flat black hero panel (matches the dark theme) ──────────────────── */}
-      <section className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#08090a] pt-40 pb-40 lg:pt-48 lg:pb-52">
+      <section className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#08090a] pt-32 pb-40 lg:pt-40 lg:pb-52">
 
         <div className="relative w-full px-6 sm:px-10 lg:px-28">
-          {/* Eyebrow, headline and prompt card come in one after another,
-              ~0.12s apart, so the eye lands on each in reading order. */}
-          <Reveal delay={0.1} y={28} blur={10} duration={1.2}>
-            {/* Eyebrow pill */}
-            <a
-              href="#engine"
-              className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/25 bg-white/15 py-2 pr-2.5 pl-3 text-xs font-medium text-white backdrop-blur-md transition-colors hover:bg-white/25 sm:gap-3 sm:pr-3 sm:pl-4 sm:text-sm"
-            >
-              <Sparkles size={15} className="shrink-0 text-sky-200" />
-              <span className="h-4 w-px shrink-0 bg-white/30" />
-              <span className="truncate">
-                Synced on every push
-                <span className="hidden sm:inline"> — no manual edits</span>
-              </span>
-              <ChevronRight size={15} className="shrink-0 opacity-70" />
-            </a>
-          </Reveal>
-
-          {/* Headline. Reference proportions: ~64px desktop, regular weight —
-              the display face carries the line, no bold and no ornament. */}
-          <Reveal delay={0.25} y={48} blur={12} duration={1.4}>
-            <h1 className="font-display mt-8 max-w-4xl text-left text-[1.6rem] leading-[1.1] font-normal tracking-[-0.022em] text-[#f7f8f8] sm:mt-10 sm:text-[2.75rem] lg:text-[3.5rem]">
+          {/* Headline and prompt card come in one after another, ~0.12s apart,
+              so the eye lands on each in reading order. */}
+          <Reveal delay={0.1} y={48} blur={12} duration={1.4}>
+            <h1 className="font-display max-w-4xl text-left text-[1.6rem] leading-[1.1] font-normal tracking-[-0.022em] text-[#f7f8f8] sm:text-[2.75rem] lg:text-[3.5rem]">
               From git push{" "}
               {/* Sized in em so the mascot tracks the headline at every breakpoint.
                 The wrapper clips its bottom and right edges — the mascot slides
