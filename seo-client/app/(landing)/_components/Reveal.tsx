@@ -14,6 +14,10 @@ interface RevealProps {
   blur?: number;
   /** Starting offset in px; the element rises this far into place. */
   y?: number;
+  /** Starting scale; 1 disables the scale-in. */
+  scale?: number;
+  /** Seconds for the reveal. */
+  duration?: number;
   as?: "div" | "li" | "section";
 }
 
@@ -34,6 +38,8 @@ export default function Reveal({
   delay = 0,
   blur = 8,
   y = 24,
+  scale = 1,
+  duration = 0.9,
   as = "div",
 }: RevealProps) {
   const reduceMotion = useReducedMotion();
@@ -45,7 +51,7 @@ export default function Reveal({
       initial={
         reduceMotion
           ? { opacity: 0 }
-          : { opacity: 0, y, filter: `blur(${blur}px)` }
+          : { opacity: 0, y, scale, filter: `blur(${blur}px)` }
       }
       whileInView={
         reduceMotion
@@ -53,13 +59,14 @@ export default function Reveal({
           : {
               opacity: 1,
               y: 0,
+              scale: 1,
               filter: "blur(0px)",
               transitionEnd: { filter: "none" },
             }
       }
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
       transition={{
-        duration: reduceMotion ? 0.3 : 0.9,
+        duration: reduceMotion ? 0.3 : duration,
         delay,
         ease: EASE_OUT,
       }}

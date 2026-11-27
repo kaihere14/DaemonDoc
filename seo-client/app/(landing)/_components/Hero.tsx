@@ -14,7 +14,6 @@ import {
   Sparkles,
   ChevronRight,
   FileText,
-  RefreshCw,
   GitPullRequest,
 } from "lucide-react";
 import Image from "next/image";
@@ -144,10 +143,10 @@ export default function Hero() {
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_45%_at_50%_30%,rgba(3,17,48,0.30)_0%,rgba(3,17,48,0.10)_55%,transparent_80%)]" />
         <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-48 bg-linear-to-b from-slate-950/32 via-slate-950/8 to-transparent" />
 
-        <div className={`relative text-center ${SECTION_X}`}>
+        <div className={`relative ${SECTION_X}`}>
           {/* Eyebrow, headline and prompt card come in one after another,
               ~0.12s apart, so the eye lands on each in reading order. */}
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} scale={0.96} duration={1.4} className="origin-left">
             {/* Eyebrow pill */}
             <a
               href="#engine"
@@ -165,8 +164,14 @@ export default function Hero() {
 
           {/* Headline. Reference proportions: ~64px desktop, regular weight —
               the display face carries the line, no bold and no ornament. */}
-          <Reveal delay={0.22} blur={10}>
-            <h1 className="font-display mx-auto mt-10 max-w-3xl text-[1.75rem] leading-[1.16] font-normal tracking-[-0.022em] text-white [text-shadow:0_1px_2px_rgba(3,17,48,0.7),0_3px_18px_rgba(3,17,48,0.55)] sm:mt-12 sm:text-5xl lg:text-[4rem]">
+          <Reveal
+            delay={0.25}
+            blur={14}
+            scale={0.94}
+            duration={1.6}
+            className="origin-left"
+          >
+            <h1 className="font-display mt-8 max-w-4xl text-left text-[1.75rem] leading-[1.16] font-normal tracking-[-0.022em] text-white [text-shadow:0_1px_2px_rgba(3,17,48,0.7),0_3px_18px_rgba(3,17,48,0.55)] sm:mt-10 sm:text-5xl lg:text-[4rem]">
               From git push{" "}
               {/* Sized in em so the mascot tracks the headline at every breakpoint.
                 The wrapper clips its bottom and right edges — the mascot slides
