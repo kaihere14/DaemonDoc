@@ -7,12 +7,15 @@ import {
   Lock,
   Sparkles,
   ChevronRight,
+  ChevronDown,
   FileText,
   GitPullRequest,
+  MessageSquare,
+  MoreHorizontal,
+  Send,
 } from "lucide-react";
 import Image from "next/image";
 import { SECTION_X } from "@/app/(landing)/_lib/section";
-import { CandyLink } from "@/components/ui/candy-button";
 import Reveal from "./Reveal";
 
 const APP_URL =
@@ -105,7 +108,7 @@ export default function Hero() {
       {/* ── Flat black hero panel (matches the dark theme) ──────────────────── */}
       <section className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#08090a] pt-40 pb-40 lg:pt-48 lg:pb-52">
 
-        <div className={`relative ${SECTION_X}`}>
+        <div className="relative w-full px-6 sm:px-10 lg:px-28">
           {/* Eyebrow, headline and prompt card come in one after another,
               ~0.12s apart, so the eye lands on each in reading order. */}
           <Reveal delay={0.1} y={28} blur={10} duration={1.2}>
@@ -145,50 +148,101 @@ export default function Hero() {
                   priority
                   className="animate-mascot-peek block h-[1em] w-auto drop-shadow-[0_3px_10px_rgba(3,17,48,0.5)]"
                 />
-              </span>{" "}
+              </span>
+              <br className="hidden md:inline" />
               to current docs in seconds.
             </h1>
           </Reveal>
 
-          {/* Prompt card. A still of the product, not a form — there is nothing
-              to submit from the marketing site, so the only live control is the
-              link into the app. The mock is inert and out of the tab order. */}
+          {/* Connect composer. Mirrors a Linear-style thread + composer: a
+              message that explains the flow, then an input for the repo URL and
+              a send control. The mock is inert; the only live control is the
+              link into the app. */}
           <Reveal delay={0.36}>
-            <div className="mx-auto mt-14 w-full max-w-2xl rounded-[22px] bg-white/25 p-1 shadow-[var(--shadow-overlay)] ring-1 ring-white/40 backdrop-blur-md">
-              <div className="rounded-[18px] bg-slate-950/90 p-4 text-left select-none">
-                <p
-                  aria-hidden="true"
-                  className="px-2 pt-2 pb-10 font-mono text-sm text-slate-500 sm:pb-12 sm:text-lg"
-                >
-                  github.com/your-org/your-repo
-                  <span className="ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[0.18em] bg-slate-500/80 align-baseline" />
-                </p>
+            <div className="mt-14 w-full max-w-2xl overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0e0f10] shadow-[0_24px_80px_-32px_rgba(0,0,0,0.9)]">
+              {/* Thread header */}
+              <div className="flex items-center gap-2.5 border-b border-white/[0.06] px-4 py-3">
+                <MessageSquare size={15} className="shrink-0 text-[#8a8f98]" />
+                <span className="text-sm font-semibold text-[#f7f8f8]">
+                  Connect
+                </span>
+                <span className="text-sm text-[#8a8f98]">#readme</span>
+                <MoreHorizontal
+                  size={16}
+                  className="ml-auto shrink-0 text-[#8a8f98]"
+                />
+              </div>
 
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              {/* Thread message */}
+              <div className="px-4 py-4">
+                <div className="flex gap-3">
+                  <Image
+                    src="/mascot-bust.png"
+                    alt=""
+                    width={72}
+                    height={86}
+                    className="h-9 w-9 shrink-0 rounded-md bg-white/5 object-contain"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-sm">
+                      <span className="font-semibold text-[#f7f8f8]">
+                        DaemonDoc
+                      </span>{" "}
+                      <span className="text-[#6b6f76]">just now</span>
+                    </p>
+                    <p className="mt-0.5 text-sm leading-relaxed text-[#c9ccd1]">
+                      Paste a repository URL and I&apos;ll write its README,
+                      then keep it in sync on every push.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Composer */}
+              <div className="m-3 mt-0 rounded-xl border border-white/[0.08] bg-[#161718] p-3">
+                <div className="flex items-center gap-1.5 overflow-hidden text-sm">
+                  <span className="shrink-0 rounded bg-[#34366b] px-1.5 py-0.5 text-[13px] font-medium text-[#b9bcff]">
+                    @DaemonDoc
+                  </span>
+                  <span className="truncate text-[#e7e8ea]">
+                    github.com/your-org/your-repo
+                  </span>
+                  <span className="inline-block h-[1.1em] w-px shrink-0 animate-pulse bg-white/60" />
+                </div>
+
+                <div className="mt-4 flex items-center justify-between gap-2">
                   <div
                     aria-hidden="true"
-                    className="flex items-center justify-center gap-1 rounded-full bg-white/[0.06] p-1"
+                    className="flex items-center gap-0.5 rounded-lg bg-white/[0.04] p-0.5"
                   >
                     {MODES.map(({ id, label, Icon }, i) => (
                       <span
                         key={id}
-                        className={`flex flex-1 items-center justify-center gap-2 rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap sm:flex-none sm:px-4 ${
-                          i === 0 ? "bg-white/12 text-white" : "text-slate-400"
+                        className={`flex items-center gap-1.5 rounded-md px-2 py-1 text-[13px] font-medium whitespace-nowrap ${
+                          i === 0
+                            ? "bg-white/10 text-[#f7f8f8]"
+                            : "text-[#8a8f98]"
                         }`}
                       >
-                        <Icon size={15} className="hidden shrink-0 sm:block" />
+                        <Icon size={14} className="shrink-0" />
                         {label}
                       </span>
                     ))}
                   </div>
 
-                  <CandyLink
+                  <a
                     href={`${APP_URL}/login`}
-                    className="w-full gap-2 px-5 py-2.5 text-base sm:w-auto"
+                    aria-label="Connect repository"
+                    className="inline-flex h-8 shrink-0 items-center overflow-hidden rounded-lg bg-[#5e6ad2] text-white transition-colors hover:bg-[#6e79e0]"
                   >
-                    Connect repo
-                    <Sparkles size={16} className="shrink-0" />
-                  </CandyLink>
+                    <span className="flex h-full items-center px-2.5">
+                      <Send size={14} />
+                    </span>
+                    <span className="h-4 w-px bg-white/25" />
+                    <span className="flex h-full items-center px-1.5">
+                      <ChevronDown size={14} />
+                    </span>
+                  </a>
                 </div>
               </div>
             </div>
