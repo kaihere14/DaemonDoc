@@ -6,6 +6,7 @@ import { useAuth } from "@/context/auth-context";
 import { usePostHog } from "@posthog/react";
 
 import { MARKETING_URL } from "@/lib/urls";
+import ThemeToggle from "./ThemeToggle";
 
 const AuthNavigation = () => {
   const navigate = useNavigate();
@@ -49,7 +50,7 @@ const AuthNavigation = () => {
   return (
     <nav
       aria-label="Main"
-      className="fixed top-0 right-0 left-0 z-50 bg-linear-to-t from-white/10 via-white/60 to-white/95 backdrop-blur-md backdrop-saturate-150"
+      className="border-border bg-background/90 fixed top-0 right-0 left-0 z-50 border-b backdrop-blur-md backdrop-saturate-150"
     >
       {/* Same container as the page content below it, so the logo and the page
           heading share a left edge instead of missing it by ~85px. */}
@@ -67,13 +68,14 @@ const AuthNavigation = () => {
             height={256}
             className="h-8 w-auto sm:h-9"
           />
-          <span className="font-display text-lg font-semibold tracking-tight text-slate-900 sm:text-xl">
+          <span className="font-display text-foreground text-lg font-semibold tracking-tight sm:text-xl">
             DaemonDoc
           </span>
         </a>
 
         {/* Navigation & User Menu */}
         <div className="flex items-center gap-2 sm:gap-3">
+          <ThemeToggle />
           {/* Mobile Menu Button */}
           <motion.button
             whileTap={{ scale: 0.95 }}
@@ -81,7 +83,7 @@ const AuthNavigation = () => {
             aria-label={showMobileMenu ? "Close menu" : "Open menu"}
             aria-expanded={showMobileMenu}
             aria-controls="dashboard-mobile-menu"
-            className="cursor-pointer rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 md:hidden"
+            className="text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer rounded-lg p-2 transition-colors md:hidden"
           >
             {showMobileMenu ? <X size={20} /> : <Menu size={20} />}
           </motion.button>
@@ -93,8 +95,8 @@ const AuthNavigation = () => {
               onClick={() => navigate("/home")}
               className={`flex cursor-pointer items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all ${
                 location.pathname === "/home"
-                  ? "bg-slate-100 text-slate-900"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-muted text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <Home size={16} strokeWidth={2} />
@@ -105,8 +107,8 @@ const AuthNavigation = () => {
               onClick={() => navigate("/logs")}
               className={`flex cursor-pointer items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
                 location.pathname === "/logs"
-                  ? "bg-slate-100 text-slate-900"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-muted text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <Activity size={16} strokeWidth={2} />
@@ -118,8 +120,8 @@ const AuthNavigation = () => {
                 onClick={() => navigate("/admin")}
                 className={`flex cursor-pointer items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all ${
                   location.pathname === "/admin"
-                    ? "bg-slate-100 text-slate-900"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-muted text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <Shield size={16} strokeWidth={2} />
@@ -138,7 +140,7 @@ const AuthNavigation = () => {
                 aria-label="Account menu"
                 aria-haspopup="menu"
                 aria-expanded={showDropdown}
-                className="h-9 w-9 cursor-pointer overflow-hidden rounded-full border-2 border-slate-200 transition-colors hover:border-slate-300"
+                className="border-border hover:border-border h-9 w-9 cursor-pointer overflow-hidden rounded-full border-2 transition-colors"
               >
                 <img
                   src={user.avatarUrl}
@@ -171,15 +173,15 @@ const AuthNavigation = () => {
                   // Anchored to the avatar that opened it, so the popover grows
                   // out of its trigger rather than from its own centre.
                   style={{ transformOrigin: "top right" }}
-                  className="rounded-tile shadow-overlay absolute right-0 mt-3 w-64 overflow-hidden border border-slate-200 bg-white"
+                  className="rounded-tile shadow-overlay border-border bg-card absolute right-0 mt-3 w-64 overflow-hidden border"
                 >
-                  <div className="border-b border-slate-100 p-4">
+                  <div className="border-border border-b p-4">
                     <div className="flex items-center gap-3">
                       {user?.avatarUrl ? (
                         <img
                           src={user.avatarUrl}
                           alt={user.githubUsername || "User"}
-                          className="h-11 w-11 rounded-full border-2 border-slate-200"
+                          className="border-border h-11 w-11 rounded-full border-2"
                         />
                       ) : (
                         <div className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-900 text-white">
@@ -187,10 +189,12 @@ const AuthNavigation = () => {
                         </div>
                       )}
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-slate-900">
+                        <p className="text-foreground truncate text-sm font-semibold">
                           {user?.githubUsername || "User"}
                         </p>
-                        <p className="text-xs text-slate-500">GitHub Account</p>
+                        <p className="text-muted-foreground text-xs">
+                          GitHub Account
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -200,7 +204,7 @@ const AuthNavigation = () => {
                       setShowDropdown(false);
                     }}
                     role="menuitem"
-                    className="flex w-full cursor-pointer items-center gap-2 px-4 py-3 text-left text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
+                    className="text-foreground hover:bg-muted hover:text-foreground flex w-full cursor-pointer items-center gap-2 px-4 py-3 text-left text-sm font-medium transition-colors"
                   >
                     <User size={15} strokeWidth={2} />
                     Profile
@@ -208,7 +212,7 @@ const AuthNavigation = () => {
                   <button
                     onClick={handleLogout}
                     role="menuitem"
-                    className="flex w-full cursor-pointer items-center gap-2 px-4 py-3 text-left text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
+                    className="text-foreground hover:bg-muted hover:text-foreground flex w-full cursor-pointer items-center gap-2 px-4 py-3 text-left text-sm font-medium transition-colors"
                   >
                     <LogOut size={15} strokeWidth={2} />
                     Logout
@@ -229,7 +233,7 @@ const AuthNavigation = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-slate-200/50 bg-white/90 backdrop-blur-xl md:hidden"
+            className="border-border/50 bg-card/90 overflow-hidden border-t backdrop-blur-xl md:hidden"
           >
             <div className="mx-auto max-w-7xl space-y-1 px-4 py-3 sm:px-6">
               <motion.button
@@ -240,8 +244,8 @@ const AuthNavigation = () => {
                 }}
                 className={`flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-all ${
                   location.pathname === "/home"
-                    ? "bg-slate-100 text-slate-900"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                    ? "bg-muted text-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
                 <Home size={18} strokeWidth={2} />
@@ -256,8 +260,8 @@ const AuthNavigation = () => {
                 }}
                 className={`flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-all ${
                   location.pathname === "/logs"
-                    ? "bg-slate-100 text-slate-900"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                    ? "bg-muted text-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
                 <Activity size={18} strokeWidth={2} />
@@ -273,8 +277,8 @@ const AuthNavigation = () => {
                   }}
                   className={`flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-all ${
                     location.pathname === "/admin"
-                      ? "bg-slate-100 text-slate-900"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-muted text-foreground"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   }`}
                 >
                   <Shield size={18} strokeWidth={2} />

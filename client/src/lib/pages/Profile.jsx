@@ -96,7 +96,7 @@ const Profile = () => {
 
   if (isLoading || !user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-linear-to-b from-white via-slate-50/70 to-white">
+      <div className="bg-background flex min-h-screen items-center justify-center">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -116,10 +116,10 @@ const Profile = () => {
         ogUrl={`${APP_ORIGIN}/profile`}
         canonical={`${APP_ORIGIN}/profile`}
       />
-      <div className="relative min-h-screen overflow-x-hidden bg-linear-to-b from-white via-slate-50/70 to-white font-sans text-slate-900 selection:bg-blue-50">
+      <div className="bg-background text-foreground relative min-h-screen overflow-x-hidden font-sans selection:bg-blue-50">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute top-24 left-[-8rem] h-72 w-72 rounded-full bg-blue-100/60 blur-3xl" />
-          <div className="absolute top-56 right-[-7rem] h-80 w-80 rounded-full bg-sky-100/45 blur-3xl" />
+          <div className="absolute top-24 left-[-8rem] h-72 w-72 rounded-full bg-blue-100/60 blur-3xl dark:bg-blue-950" />
+          <div className="absolute top-56 right-[-7rem] h-80 w-80 rounded-full bg-sky-100/45 blur-3xl dark:bg-sky-950" />
         </div>
 
         <div className="relative mx-auto max-w-6xl px-4 pt-24 pb-16 sm:px-6 sm:pt-32 sm:pb-20">
@@ -133,14 +133,14 @@ const Profile = () => {
               <div>
                 <div className="mb-3 flex items-center gap-2">
                   <div className="h-1 w-8 rounded-full bg-blue-600" />
-                  <span className="font-mono text-[10px] font-black tracking-[0.3em] text-slate-400 uppercase">
+                  <span className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.3em] uppercase">
                     Profile System
                   </span>
                 </div>
-                <h1 className="mb-3 text-3xl leading-none font-black tracking-tighter text-slate-900 uppercase sm:text-5xl">
+                <h1 className="text-foreground mb-3 text-3xl leading-none font-black tracking-tighter uppercase sm:text-5xl">
                   Account Profile
                 </h1>
-                <p className="max-w-2xl text-sm font-medium tracking-tight text-slate-500 sm:text-base">
+                <p className="text-muted-foreground max-w-2xl text-sm font-medium tracking-tight sm:text-base">
                   Manage your GitHub connection, monitor repository coverage,
                   and control account settings from the same operating surface
                   as the rest of the app.
@@ -153,7 +153,7 @@ const Profile = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.05 }}
-            className="rounded-panel shadow-raised sm:rounded-panel-lg mb-8 border border-slate-200 bg-white/90 p-5 backdrop-blur-sm sm:p-8"
+            className="rounded-panel shadow-raised sm:rounded-panel-lg border-border bg-card/90 mb-8 border p-5 backdrop-blur-sm sm:p-8"
           >
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex min-w-0 items-center gap-4 sm:gap-5">
@@ -161,7 +161,7 @@ const Profile = () => {
                   <img
                     src={user.avatarUrl}
                     alt={user.githubUsername}
-                    className="h-16 w-16 rounded-full border-2 border-slate-200 object-cover sm:h-20 sm:w-20"
+                    className="border-border h-16 w-16 rounded-full border-2 object-cover sm:h-20 sm:w-20"
                   />
                   {user.admin && (
                     <span className="absolute right-0 bottom-0 flex h-5 w-5 items-center justify-center rounded-full border-[3px] border-white bg-blue-600">
@@ -170,13 +170,13 @@ const Profile = () => {
                   )}
                 </div>
                 <div className="min-w-0">
-                  <p className="mb-1 font-mono text-[10px] font-black tracking-[0.24em] text-slate-400 uppercase">
+                  <p className="text-muted-foreground mb-1 font-mono text-[10px] font-black tracking-[0.24em] uppercase">
                     Connected Identity
                   </p>
-                  <h2 className="truncate text-xl font-black tracking-tight text-slate-900 uppercase sm:text-2xl">
+                  <h2 className="text-foreground truncate text-xl font-black tracking-tight uppercase sm:text-2xl">
                     {user.name || user.githubUsername}
                   </h2>
-                  <p className="truncate text-sm text-slate-500">
+                  <p className="text-muted-foreground truncate text-sm">
                     @{user.githubUsername}
                   </p>
                 </div>
@@ -193,7 +193,7 @@ const Profile = () => {
                   href={`https://github.com/${user.githubUsername}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-sm font-semibold text-slate-700 transition-all hover:bg-slate-100"
+                  className="border-border bg-muted/80 text-foreground hover:bg-muted flex items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold transition-all"
                 >
                   <Github size={16} />
                   GitHub Profile
@@ -207,22 +207,22 @@ const Profile = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="rounded-panel shadow-panel sm:rounded-panel-lg border border-slate-200/60 bg-white/90 p-4 sm:p-5"
+              className="rounded-panel shadow-panel sm:rounded-panel-lg border-border/60 bg-card/90 border p-4 sm:p-5"
             >
               <div className="mb-3 flex items-center justify-between">
-                <div className="rounded-xl bg-slate-100 p-2 text-slate-500">
+                <div className="bg-muted text-muted-foreground rounded-xl p-2">
                   <Github size={18} />
                 </div>
-                <TrendingUp size={14} className="text-slate-400" />
+                <TrendingUp size={14} className="text-muted-foreground" />
               </div>
-              <p className="mb-1 text-xl font-black text-slate-900 sm:text-2xl">
+              <p className="text-foreground mb-1 text-xl font-black sm:text-2xl">
                 {statsLoading ? (
-                  <span className="inline-block h-6 w-8 animate-pulse rounded bg-slate-100 sm:h-8" />
+                  <span className="bg-muted inline-block h-6 w-8 animate-pulse rounded sm:h-8" />
                 ) : (
                   repos.length
                 )}
               </p>
-              <p className="font-mono text-[10px] font-black tracking-[0.28em] text-slate-400 uppercase">
+              <p className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.28em] uppercase">
                 Total Repos
               </p>
             </motion.div>
@@ -233,8 +233,8 @@ const Profile = () => {
               transition={{ delay: 0.15 }}
               className={`rounded-panel shadow-panel sm:rounded-panel-lg border p-4 sm:p-5 ${
                 hasActiveRepos
-                  ? "border-blue-100 bg-blue-50/80"
-                  : "border-slate-200/60 bg-white/90"
+                  ? "border-blue-100 bg-blue-50/80 dark:border-blue-950 dark:bg-blue-950"
+                  : "border-border/60 bg-card/90"
               }`}
             >
               <div className="mb-3 flex items-center justify-between">
@@ -242,29 +242,31 @@ const Profile = () => {
                   className={`rounded-xl p-2 ${
                     hasActiveRepos
                       ? "bg-blue-600 text-white"
-                      : "bg-slate-100 text-slate-400"
+                      : "bg-muted text-muted-foreground"
                   }`}
                 >
                   <Zap size={18} />
                 </div>
                 {hasActiveRepos && (
-                  <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-black tracking-[0.18em] text-blue-700 uppercase">
+                  <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-black tracking-[0.18em] text-blue-700 uppercase dark:bg-blue-950 dark:text-blue-300">
                     Live
                   </span>
                 )}
               </div>
               <p
                 className={`mb-1 text-xl font-black sm:text-2xl ${
-                  hasActiveRepos ? "text-blue-700" : "text-slate-500"
+                  hasActiveRepos
+                    ? "text-blue-700 dark:text-blue-300"
+                    : "text-muted-foreground"
                 }`}
               >
                 {statsLoading ? (
-                  <span className="inline-block h-6 w-8 animate-pulse rounded bg-slate-100 sm:h-8" />
+                  <span className="bg-muted inline-block h-6 w-8 animate-pulse rounded sm:h-8" />
                 ) : (
                   activeReposCount
                 )}
               </p>
-              <p className="font-mono text-[10px] font-black tracking-[0.28em] text-slate-400 uppercase">
+              <p className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.28em] uppercase">
                 Active Updates
               </p>
             </motion.div>
@@ -273,17 +275,17 @@ const Profile = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="rounded-panel shadow-panel sm:rounded-panel-lg border border-slate-200/60 bg-slate-50/80 p-4 sm:p-5"
+              className="rounded-panel shadow-panel sm:rounded-panel-lg border-border/60 bg-muted/80 border p-4 sm:p-5"
             >
               <div className="mb-3 flex items-center justify-between">
-                <div className="rounded-xl bg-slate-100 p-2 text-slate-500">
+                <div className="bg-muted text-muted-foreground rounded-xl p-2">
                   <Clock size={18} />
                 </div>
               </div>
-              <p className="mb-1 text-base font-black text-slate-900 sm:text-lg">
+              <p className="text-foreground mb-1 text-base font-black sm:text-lg">
                 {user.autoReadmeEnabled ? "Real-time" : "Paused"}
               </p>
-              <p className="font-mono text-[10px] font-black tracking-[0.28em] text-slate-400 uppercase">
+              <p className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.28em] uppercase">
                 Sync Status
               </p>
             </motion.div>
@@ -292,18 +294,18 @@ const Profile = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25 }}
-              className="rounded-panel sm:rounded-panel-lg border border-sky-100 bg-sky-50/80 p-4 shadow-[0_16px_40px_-28px_rgba(14,165,233,0.2)] sm:p-5"
+              className="rounded-panel sm:rounded-panel-lg border border-sky-100 bg-sky-50/80 p-4 shadow-[0_16px_40px_-28px_rgba(14,165,233,0.2)] sm:p-5 dark:border-sky-950 dark:bg-sky-950"
             >
               <div className="mb-3 flex items-center justify-between">
-                <div className="rounded-xl bg-white/80 p-2 text-sky-700">
+                <div className="bg-card/80 rounded-xl p-2 text-sky-700 dark:text-sky-300">
                   <Github size={18} />
                 </div>
                 <span className="h-2 w-2 rounded-full bg-sky-500" />
               </div>
-              <p className="mb-1 text-xl font-black text-sky-700 sm:text-2xl">
+              <p className="mb-1 text-xl font-black text-sky-700 sm:text-2xl dark:text-sky-300">
                 {privateReposCount}
               </p>
-              <p className="font-mono text-[10px] font-black tracking-[0.28em] text-slate-400 uppercase">
+              <p className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.28em] uppercase">
                 Private Repos
               </p>
             </motion.div>
@@ -314,31 +316,31 @@ const Profile = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="rounded-panel shadow-raised sm:rounded-panel-lg border border-slate-200 bg-white/90 p-5 backdrop-blur-sm sm:p-6"
+              className="rounded-panel shadow-raised sm:rounded-panel-lg border-border bg-card/90 border p-5 backdrop-blur-sm sm:p-6"
             >
               <div className="mb-5 flex items-center gap-2">
                 <div className="h-1 w-6 rounded-full bg-blue-600" />
-                <span className="font-mono text-[10px] font-black tracking-[0.24em] text-slate-400 uppercase">
+                <span className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.24em] uppercase">
                   Integrations
                 </span>
               </div>
 
               <div className="space-y-4">
-                <div className="rounded-tile flex items-center justify-between gap-4 border border-slate-200 bg-slate-50/80 p-4">
+                <div className="rounded-tile border-border bg-muted/80 flex items-center justify-between gap-4 border p-4">
                   <div className="flex min-w-0 items-center gap-3">
                     <div className="rounded-xl bg-slate-900 p-2 text-white">
                       <Github size={16} />
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-slate-800">
+                      <p className="text-foreground truncate text-sm font-semibold">
                         GitHub
                       </p>
-                      <p className="truncate text-[11px] text-slate-400">
+                      <p className="text-muted-foreground truncate text-[11px]">
                         OAuth Connected
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-blue-700">
+                  <div className="flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
                     <Check size={12} />
                     <span className="text-[10px] font-black tracking-[0.18em] uppercase">
                       Active
@@ -347,34 +349,34 @@ const Profile = () => {
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-tile border border-slate-200 bg-white p-4">
-                    <p className="mb-1 font-mono text-[10px] font-black tracking-[0.22em] text-slate-400 uppercase">
+                  <div className="rounded-tile border-border bg-card border p-4">
+                    <p className="text-muted-foreground mb-1 font-mono text-[10px] font-black tracking-[0.22em] uppercase">
                       Username
                     </p>
-                    <p className="truncate text-sm font-semibold text-slate-900">
+                    <p className="text-foreground truncate text-sm font-semibold">
                       @{user.githubUsername}
                     </p>
                   </div>
-                  <div className="rounded-tile border border-slate-200 bg-white p-4">
-                    <p className="mb-1 font-mono text-[10px] font-black tracking-[0.22em] text-slate-400 uppercase">
+                  <div className="rounded-tile border-border bg-card border p-4">
+                    <p className="text-muted-foreground mb-1 font-mono text-[10px] font-black tracking-[0.22em] uppercase">
                       Auto README
                     </p>
-                    <p className="text-sm font-semibold text-slate-900">
+                    <p className="text-foreground text-sm font-semibold">
                       {user.autoReadmeEnabled ? "Enabled" : "Disabled"}
                     </p>
                   </div>
                 </div>
 
-                <div className="rounded-tile flex items-center justify-between gap-4 border border-slate-200 bg-white p-4 sm:col-span-2">
+                <div className="rounded-tile border-border bg-card flex items-center justify-between gap-4 border p-4 sm:col-span-2">
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="rounded-xl bg-slate-100 p-2 text-slate-500">
+                    <div className="bg-muted text-muted-foreground rounded-xl p-2">
                       <Mail size={16} />
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-slate-800">
+                      <p className="text-foreground truncate text-sm font-semibold">
                         Email Notifications
                       </p>
-                      <p className="truncate text-[11px] text-slate-400">
+                      <p className="text-muted-foreground truncate text-[11px]">
                         README generation success &amp; failure emails
                       </p>
                     </div>
@@ -388,11 +390,11 @@ const Profile = () => {
                     className={`relative h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
                       (user.emailNotificationsEnabled ?? true)
                         ? "bg-blue-600"
-                        : "bg-slate-200"
+                        : "bg-muted"
                     }`}
                   >
                     <span
-                      className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${
+                      className={`bg-card absolute top-0.5 left-0.5 h-5 w-5 rounded-full shadow transition-transform ${
                         (user.emailNotificationsEnabled ?? true)
                           ? "translate-x-5"
                           : "translate-x-0"
@@ -408,29 +410,29 @@ const Profile = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="rounded-panel shadow-raised sm:rounded-panel-lg overflow-hidden border border-slate-200 bg-white/90 backdrop-blur-sm"
+            className="rounded-panel shadow-raised sm:rounded-panel-lg border-border bg-card/90 overflow-hidden border backdrop-blur-sm"
           >
             <button
               onClick={() => setShowSettings(!showSettings)}
               aria-expanded={showSettings}
-              className="flex w-full cursor-pointer items-center justify-between p-5 transition-colors hover:bg-slate-50 sm:p-6"
+              className="hover:bg-muted flex w-full cursor-pointer items-center justify-between p-5 transition-colors sm:p-6"
             >
               <div className="flex items-center gap-3">
-                <div className="rounded-xl bg-slate-100 p-2 text-slate-500">
+                <div className="bg-muted text-muted-foreground rounded-xl p-2">
                   <Settings size={18} />
                 </div>
                 <div className="text-left">
-                  <p className="font-mono text-[10px] font-black tracking-[0.22em] text-slate-400 uppercase">
+                  <p className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.22em] uppercase">
                     Settings
                   </p>
-                  <span className="text-sm font-semibold text-slate-700">
+                  <span className="text-foreground text-sm font-semibold">
                     Account Settings
                   </span>
                 </div>
               </div>
               <ChevronRight
                 size={18}
-                className={`text-slate-400 transition-transform duration-200 ${
+                className={`text-muted-foreground transition-transform duration-200 ${
                   showSettings ? "rotate-90" : ""
                 }`}
               />
@@ -445,24 +447,24 @@ const Profile = () => {
                   transition={{ duration: 0.2 }}
                   className="overflow-hidden"
                 >
-                  <div className="border-t border-slate-100 px-5 pt-3 pb-5 sm:px-6 sm:pb-6">
-                    <div className="rounded-panel border border-rose-100 bg-rose-50/60 p-4">
+                  <div className="border-border border-t px-5 pt-3 pb-5 sm:px-6 sm:pb-6">
+                    <div className="rounded-panel border border-rose-100 bg-rose-50/60 p-4 dark:border-rose-950 dark:bg-rose-950">
                       <div className="flex items-start gap-3">
                         <AlertTriangle
                           size={18}
                           className="mt-0.5 shrink-0 text-rose-500"
                         />
                         <div className="flex-1">
-                          <h3 className="mb-1 text-sm font-black tracking-tight text-rose-900 uppercase">
+                          <h3 className="mb-1 text-sm font-black tracking-tight text-rose-900 uppercase dark:text-rose-300">
                             Danger Zone
                           </h3>
-                          <p className="mb-3 text-xs text-rose-700/80">
+                          <p className="mb-3 text-xs text-rose-700 dark:text-rose-300/80">
                             Permanently delete your account and all associated
                             data. This action cannot be undone.
                           </p>
                           <button
                             onClick={() => setShowDeleteModal(true)}
-                            className="cursor-pointer rounded text-xs font-semibold text-rose-700 underline underline-offset-2 transition-colors hover:text-rose-800"
+                            className="cursor-pointer rounded text-xs font-semibold text-rose-700 underline underline-offset-2 transition-colors hover:text-rose-800 dark:text-rose-300"
                           >
                             Delete my account
                           </button>

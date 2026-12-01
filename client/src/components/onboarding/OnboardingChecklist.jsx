@@ -75,8 +75,8 @@ const MORE_TO_TRY = [
 ];
 
 const EYEBROW =
-  "font-mono text-[10px] font-black tracking-[0.24em] text-slate-400 uppercase";
-const TEXT_LINK = `group inline-flex cursor-pointer items-center gap-1 text-xs font-bold text-blue-700 hover:text-blue-900 ${LINK_PRESS}`;
+  "font-mono text-[10px] font-black tracking-[0.24em] text-muted-foreground uppercase";
+const TEXT_LINK = `group inline-flex cursor-pointer items-center gap-1 text-xs font-bold text-blue-700 dark:text-blue-300 hover:text-blue-900 ${LINK_PRESS}`;
 const LINK_ARROW =
   "transition-[translate] duration-150 ease-out-strong group-hover:translate-x-0.5";
 
@@ -153,7 +153,7 @@ const Swap = ({ swapKey, children, className = "", distance = 6 }) => {
 const ProgressBar = ({ steps }) => (
   <div className="mt-3 grid grid-cols-3 gap-1" aria-hidden>
     {STEP_KEYS.map((key) => (
-      <span key={key} className="h-1 overflow-hidden rounded-full bg-slate-200">
+      <span key={key} className="bg-muted h-1 overflow-hidden rounded-full">
         <span
           className={`ease-out-strong block h-full origin-left rounded-full bg-blue-600 transition-[scale] duration-500 ${
             steps[key] ? "scale-x-100" : "scale-x-0"
@@ -173,8 +173,8 @@ const StepBadge = ({ number, done, current }) => {
         done
           ? "border-blue-600 bg-blue-600 text-white"
           : current
-            ? "border-blue-600 bg-white text-blue-700"
-            : "border-slate-200 bg-white text-slate-400"
+            ? "bg-card border-blue-600 text-blue-700 dark:text-blue-300"
+            : "border-border bg-card text-muted-foreground"
       }`}
     >
       {/* A single ripple the moment a step completes. It is already spent
@@ -221,10 +221,10 @@ const StepRow = ({ number, title, done, current, summary, children }) => {
           <p
             className={`ease-out-strong text-sm font-bold transition-colors duration-200 ${
               done
-                ? "text-slate-500"
+                ? "text-muted-foreground"
                 : current
-                  ? "text-slate-900"
-                  : "text-slate-400"
+                  ? "text-foreground"
+                  : "text-muted-foreground"
             }`}
           >
             {title}
@@ -233,7 +233,7 @@ const StepRow = ({ number, title, done, current, summary, children }) => {
             {done && summary && (
               <motion.div
                 key="summary"
-                className="mt-0.5 text-xs text-slate-500"
+                className="text-muted-foreground mt-0.5 text-xs"
                 initial={{ opacity: 0, y: -4, filter: blur(4) }}
                 animate={{ opacity: 1, y: 0, filter: blur(0) }}
                 exit={{ opacity: 0, transition: EXIT }}
@@ -290,7 +290,7 @@ const StepRow = ({ number, title, done, current, summary, children }) => {
 const RadioDot = ({ active }) => (
   <span
     className={`ease-out-strong mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border-2 transition-[border-color] duration-150 ${
-      active ? "border-blue-600" : "border-slate-300"
+      active ? "border-blue-600" : "border-border"
     }`}
   >
     <span
@@ -341,21 +341,23 @@ const CommitTypeStep = ({ onConfirmed }) => {
               disabled={isSaving}
               className={`rounded-tile flex w-full cursor-pointer items-start gap-3 border px-3 py-2.5 text-left disabled:cursor-not-allowed ${PRESS} ${
                 active
-                  ? "border-blue-500 bg-blue-50/80 shadow-[0_0_0_3px_rgba(59,130,246,0.12)]"
-                  : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/60"
+                  ? "border-blue-500 bg-blue-50/80 shadow-[0_0_0_3px_rgba(59,130,246,0.12)] dark:bg-blue-950"
+                  : "border-border bg-card hover:border-border hover:bg-muted/60"
               }`}
             >
               <Icon
                 size={16}
                 className={`mt-0.5 shrink-0 transition-colors duration-150 ${
-                  active ? "text-blue-700" : "text-slate-400"
+                  active
+                    ? "text-blue-700 dark:text-blue-300"
+                    : "text-muted-foreground"
                 }`}
               />
               <span className="flex-1">
-                <span className="block text-sm font-bold text-slate-900">
+                <span className="text-foreground block text-sm font-bold">
                   {label}
                 </span>
-                <span className="block text-xs text-slate-500">
+                <span className="text-muted-foreground block text-xs">
                   {description}
                 </span>
               </span>
@@ -406,7 +408,7 @@ const FirstRepoStep = () => {
 
   return (
     <div>
-      <p className="text-xs text-slate-600">
+      <p className="text-muted-foreground text-xs">
         Flip the switch on any repository card. A greyed-out switch needs an
         admin of that repository.
       </p>
@@ -420,9 +422,13 @@ const FirstRepoStep = () => {
           <motion.li
             key={line}
             variants={trustLineVariants}
-            className="flex items-center gap-2 text-xs font-semibold text-slate-600"
+            className="text-muted-foreground flex items-center gap-2 text-xs font-semibold"
           >
-            <Check size={12} strokeWidth={3} className="text-blue-600" />
+            <Check
+              size={12}
+              strokeWidth={3}
+              className="text-blue-600 dark:text-blue-300"
+            />
             {line}
           </motion.li>
         ))}
@@ -449,7 +455,7 @@ const LatestRunMessage = ({ logId }) => {
     <Swap
       swapKey={latest}
       distance={8}
-      className="mt-1 w-full overflow-hidden font-mono text-[11px] text-slate-500"
+      className="text-muted-foreground mt-1 w-full overflow-hidden font-mono text-[11px]"
     >
       <span className="block truncate" title={latest}>
         {latest}
@@ -467,15 +473,15 @@ const FirstReadmeStep = ({ run }) => {
     <div
       className={`rounded-tile flex items-start gap-3 border p-3 transition-[background-color,border-color] duration-200 ${
         failed
-          ? "border-amber-200 bg-amber-50/70"
-          : "border-slate-200 bg-slate-50/80"
+          ? "border-amber-200 bg-amber-50/70 dark:border-amber-950 dark:bg-amber-950"
+          : "border-border bg-muted/80"
       }`}
     >
       <DokuSwap pose={failed ? "oops" : "working"} className="w-10" />
       <div className="min-w-0 flex-1" aria-live="polite">
         <Swap
           swapKey={status}
-          className="w-full text-xs font-semibold text-slate-700"
+          className="text-foreground w-full text-xs font-semibold"
         >
           {failed
             ? "That run hit a snag. Activity Logs has the details, and your next push will try again."
@@ -503,12 +509,12 @@ const MoreToTry = () => {
   const blur = useBlur();
 
   return (
-    <div className="border-t border-slate-100 pt-3">
+    <div className="border-border border-t pt-3">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        className={`flex w-full cursor-pointer items-center justify-between rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 ${PRESS}`}
+        className={`text-muted-foreground hover:text-foreground flex w-full cursor-pointer items-center justify-between rounded-md text-xs font-bold ${PRESS}`}
       >
         More things to try
         <ChevronDown
@@ -548,8 +554,8 @@ const MoreToTry = () => {
                   className="text-xs"
                   variants={chunkVariants(blur)}
                 >
-                  <p className="font-bold text-slate-700">{item.title}</p>
-                  <p className="text-slate-500">
+                  <p className="text-foreground font-bold">{item.title}</p>
+                  <p className="text-muted-foreground">
                     {item.body}{" "}
                     {item.link && (
                       <Link to={item.link.to} className={TEXT_LINK}>
@@ -574,7 +580,7 @@ const BURST = [0, 60, 120, 180, 240, 300].map((angle, index) => {
   return {
     x: Math.cos(radians) * distance,
     y: Math.sin(radians) * distance,
-    tone: index % 2 ? "bg-amber-200" : "bg-blue-400",
+    tone: index % 2 ? "bg-amber-200 dark:bg-amber-950" : "bg-blue-400",
   };
 });
 
@@ -587,7 +593,7 @@ const Celebration = () => {
         <>
           <motion.span
             aria-hidden
-            className="absolute size-16 rounded-full bg-blue-200/60"
+            className="absolute size-16 rounded-full bg-blue-200/60 dark:bg-blue-950"
             initial={{ opacity: 0.8, scale: 0.6 }}
             animate={{ opacity: 0, scale: 1.8 }}
             transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.15 }}
@@ -641,12 +647,12 @@ const AllDone = ({ run, commitType, onDone, busy }) => {
         <p className={EYEBROW}>Getting started</p>
         <h2
           id="onboarding-title"
-          className="mt-1 text-lg font-black tracking-tight text-slate-900 uppercase"
+          className="text-foreground mt-1 text-lg font-black tracking-tight uppercase"
         >
           All set
         </h2>
       </motion.div>
-      <motion.p variants={chunk} className="mt-1 text-sm text-slate-500">
+      <motion.p variants={chunk} className="text-muted-foreground mt-1 text-sm">
         I'll keep your README in step with every push.
       </motion.p>
       <motion.div variants={chunk} className="mt-2">
@@ -702,7 +708,7 @@ const StepsView = ({
     >
       <motion.header
         variants={chunk}
-        className="flex items-start gap-3 border-b border-slate-100 p-5 pb-4"
+        className="border-border flex items-start gap-3 border-b p-5 pb-4"
       >
         {/* Doku says hello once each time the panel opens. */}
         <motion.span
@@ -721,7 +727,10 @@ const StepsView = ({
               className={`${EYEBROW} flex items-center gap-1`}
             >
               Getting started ·
-              <Swap swapKey={doneCount} className="text-blue-700">
+              <Swap
+                swapKey={doneCount}
+                className="text-blue-700 dark:text-blue-300"
+              >
                 {doneCount}
               </Swap>
               of 3
@@ -730,12 +739,12 @@ const StepsView = ({
               type="button"
               onClick={onSnooze}
               aria-label="Minimise checklist"
-              className={`rounded-control -mt-1 -mr-1 cursor-pointer p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 ${PRESS}`}
+              className={`rounded-control text-muted-foreground hover:bg-muted hover:text-muted-foreground -mt-1 -mr-1 cursor-pointer p-1 ${PRESS}`}
             >
               <Minus size={16} />
             </button>
           </div>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="text-muted-foreground mt-1 text-sm">
             Hi, I'm Doku. Three quick steps and your README looks after itself.
           </p>
           <ProgressBar steps={steps} />
@@ -746,7 +755,7 @@ const StepsView = ({
         variants={chunk}
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5"
       >
-        <ol className="divide-y divide-slate-100">
+        <ol className="divide-border divide-y">
           <StepRow
             number={1}
             title="Choose how README updates land"
@@ -787,12 +796,12 @@ const StepsView = ({
 
       <motion.footer
         variants={chunk}
-        className="flex items-center justify-between border-t border-slate-100 px-5 py-3"
+        className="border-border flex items-center justify-between border-t px-5 py-3"
       >
         <button
           type="button"
           onClick={onSnooze}
-          className={`cursor-pointer rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 ${PRESS}`}
+          className={`text-muted-foreground hover:text-foreground cursor-pointer rounded-md text-xs font-bold ${PRESS}`}
         >
           I'll finish later
         </button>
@@ -800,7 +809,7 @@ const StepsView = ({
           type="button"
           onClick={onDismiss}
           disabled={busy}
-          className={`cursor-pointer rounded-md text-xs font-semibold text-slate-400 hover:text-slate-600 ${PRESS}`}
+          className={`text-muted-foreground hover:text-muted-foreground cursor-pointer rounded-md text-xs font-semibold ${PRESS}`}
         >
           Hide for good
         </button>
@@ -820,14 +829,14 @@ const Launcher = ({ doneCount, onOpen }) => (
     style={{ transformOrigin: "bottom right" }}
     onClick={onOpen}
     aria-label={`Open the getting started checklist, ${doneCount} of 3 done`}
-    className={`group shadow-raised hover:shadow-overlay fixed right-4 bottom-4 z-30 flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 bg-white/95 py-1.5 pr-4 pl-1.5 backdrop-blur-sm hover:border-blue-200 sm:right-6 sm:bottom-6 ${PRESS}`}
+    className={`group shadow-raised hover:shadow-overlay border-border bg-card/95 fixed right-4 bottom-4 z-30 flex cursor-pointer items-center gap-2 rounded-full border py-1.5 pr-4 pl-1.5 backdrop-blur-sm hover:border-blue-200 sm:right-6 sm:bottom-6 ${PRESS}`}
   >
     {/* Doku rests while the checklist waits, and lifts on hover. */}
     <span className="ease-out-strong block w-9 transition-[translate] duration-200 group-hover:-translate-y-0.5">
       <Doku pose="resting" className="w-full" />
     </span>
-    <span className="text-xs font-bold text-slate-700">Getting started</span>
-    <span className="font-mono text-[11px] font-black text-blue-700">
+    <span className="text-foreground text-xs font-bold">Getting started</span>
+    <span className="font-mono text-[11px] font-black text-blue-700 dark:text-blue-300">
       {doneCount}/3
     </span>
   </motion.button>
@@ -889,7 +898,7 @@ const OnboardingChecklist = () => {
             animate="visible"
             exit="exit"
             style={{ transformOrigin: "bottom right" }}
-            className="rounded-panel-lg shadow-overlay fixed inset-x-4 bottom-4 z-30 flex max-h-[min(38rem,calc(100dvh-6rem))] flex-col overflow-hidden border border-slate-200 bg-white/95 backdrop-blur-md sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[23rem]"
+            className="rounded-panel-lg shadow-overlay border-border bg-card/95 fixed inset-x-4 bottom-4 z-30 flex max-h-[min(38rem,calc(100dvh-6rem))] flex-col overflow-hidden border backdrop-blur-md sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[23rem]"
           >
             <AnimatePresence mode="wait">
               {currentKey ? (

@@ -5,6 +5,7 @@ import { ThinkingOrb } from "@/components/ui/thinking-orb";
 import { Github } from "lucide-react";
 
 import { MARKETING_URL } from "../urls";
+import ThemeToggle from "@/components/common/ThemeToggle";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -21,14 +22,14 @@ const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
    14px that keeps it readable. */
 const TYPE = {
   title:
-    "font-display text-[1.75rem] leading-[1.1] font-semibold text-slate-900 sm:text-[2rem]",
-  heading16: "text-[0.9375rem] leading-snug font-semibold text-slate-900",
-  lede: "text-[0.9375rem] leading-[1.55] text-slate-600",
-  body: "text-sm leading-[1.55] text-slate-600",
-  label: "text-sm leading-5 font-medium text-slate-900",
-  caption: "text-[0.8125rem] leading-[1.5] text-slate-500",
-  metadata: "text-[0.8125rem] leading-5 text-slate-400 tabular-nums",
-  mono: "font-mono text-[0.8125rem] leading-5 tracking-normal text-slate-500",
+    "font-display text-[1.75rem] leading-[1.1] font-semibold text-foreground sm:text-[2rem]",
+  heading16: "text-[0.9375rem] leading-snug font-semibold text-foreground",
+  lede: "text-[0.9375rem] leading-[1.55] text-muted-foreground",
+  body: "text-sm leading-[1.55] text-muted-foreground",
+  label: "text-sm leading-5 font-medium text-foreground",
+  caption: "text-[0.8125rem] leading-[1.5] text-muted-foreground",
+  metadata: "text-[0.8125rem] leading-5 text-muted-foreground tabular-nums",
+  mono: "font-mono text-[0.8125rem] leading-5 tracking-normal text-muted-foreground",
 };
 
 /* ── The pipeline ──────────────────────────────────────────────────────────────
@@ -99,17 +100,17 @@ const Login = () => {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-white">
+      <div className="bg-card flex min-h-dvh items-center justify-center">
         <ThinkingOrb preset="searching" label="Checking your session" />
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-white font-sans text-slate-900">
+    <div className="bg-background text-foreground flex min-h-dvh flex-col font-sans">
       <a
         href="#main"
-        className="sr-only rounded-md px-3 py-2 text-sm font-medium focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:text-slate-900"
+        className="focus:bg-card focus:text-foreground sr-only rounded-md px-3 py-2 text-sm font-medium focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50"
       >
         Skip to content
       </a>
@@ -130,16 +131,17 @@ const Login = () => {
               height={256}
               className="h-6 w-auto"
             />
-            <span className="font-display text-base font-semibold tracking-tight text-slate-900">
+            <span className="font-display text-foreground text-base font-semibold tracking-tight">
               DaemonDoc
             </span>
           </a>
           <a
             href={MARKETING_URL}
-            className={`${TYPE.caption} rounded-md text-slate-500 transition-colors hover:text-slate-900`}
+            className={`${TYPE.caption} text-muted-foreground hover:text-foreground rounded-md transition-colors`}
           >
             Back to daemondoc.online
           </a>
+          <ThemeToggle />
         </header>
 
         <main
@@ -186,7 +188,7 @@ const Login = () => {
             </div>
 
             {/* Label lane, value lane. Identical across all three rows. */}
-            <section className="mt-8 border-t border-slate-200 pt-5">
+            <section className="border-border mt-8 border-t pt-5">
               <h2 className={TYPE.heading16}>What connecting grants</h2>
               <dl className="mt-3 grid gap-1.5">
                 {ACCESS.map((item) => (
@@ -207,7 +209,7 @@ const Login = () => {
 
           {/* ── The evidence. Still: no autoplay, no reveal on scroll, no
               simulated terminal. The sequence reads at a glance. ──────────── */}
-          <section className="min-w-0 lg:col-span-6 lg:col-start-7 lg:border-l lg:border-slate-200 lg:pl-10">
+          <section className="lg:border-border min-w-0 lg:col-span-6 lg:col-start-7 lg:border-l lg:pl-10">
             <h2 className={TYPE.heading16}>How a push becomes documentation</h2>
 
             <ol className="mt-4">
@@ -215,7 +217,7 @@ const Login = () => {
                 <li
                   key={stage.step}
                   className={`grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 py-3 ${
-                    i > 0 ? "border-t border-slate-100" : "pt-0"
+                    i > 0 ? "border-border border-t" : "pt-0"
                   }`}
                 >
                   <span className={TYPE.metadata} aria-hidden="true">
@@ -232,7 +234,7 @@ const Login = () => {
           </section>
         </main>
 
-        <footer className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-slate-200 py-4">
+        <footer className="border-border flex shrink-0 flex-wrap items-center justify-between gap-3 border-t py-4">
           <span className={TYPE.caption}>DaemonDoc</span>
           <span className={TYPE.caption}>
             Documentation generated from your commits.

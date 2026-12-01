@@ -1,0 +1,138 @@
+/*
+ * From Uiverse.io by gleydson_9898 - https://uiverse.io/gleydson_9898/new-treefrog-13
+ * MIT License, Copyright (c) gleydson_9898 (Gleydson Dyego)
+ */
+
+/* White version: the original's layers and shading, on a light surface. */
+.group {
+  --gap: 6px;
+  --radius: 16px;
+  --speed: 0.55s;
+  --ease: cubic-bezier(0.22, 0.9, 0.25, 1);
+
+  --track: #fff;
+  --track-border: #e5e5e5;
+  --text: #737373;
+  --text-active: #000;
+  --thumb: #ececec;
+  --thumb-shine: rgba(255, 255, 255, 0.8);
+  --thumb-shade: rgba(0, 0, 0, 0.12);
+
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  /* Equal columns, so one slider width fits labels of any length. */
+  grid-auto-columns: 1fr;
+  background: var(--track);
+  padding: var(--gap);
+  border-radius: var(--radius);
+  border: 1px solid var(--track-border);
+  overflow: hidden;
+}
+
+/* Black version: the original. */
+:global(.dark) .group {
+  --track: #000;
+  --track-border: #1a1a1a;
+  /* Lighter than the original's #555, which was too faint to read. */
+  --text: #a3a3a3;
+  --text-active: #fff;
+  --thumb: #222;
+  --thumb-shine: rgba(255, 255, 255, 0.06);
+  --thumb-shade: rgba(0, 0, 0, 0.6);
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.label {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  border-radius: calc(var(--radius) - 4px);
+  transition:
+    color 0.35s ease,
+    transform 0.2s ease;
+}
+
+.label:active {
+  transform: scale(0.97);
+}
+
+.input:checked + .label {
+  color: var(--text-active);
+}
+
+.input:focus-visible + .label {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.input:disabled + .label {
+  cursor: not-allowed;
+}
+
+/* Tighter labels, for controls that share one toolbar row. */
+.compact .label {
+  padding: 12px 10px;
+  font-size: 12px;
+}
+
+.slider {
+  position: absolute;
+  inset: var(--gap);
+  width: calc((100% - 2 * var(--gap)) / var(--count));
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--thumb);
+  z-index: 1;
+  transform: translateX(calc(var(--index) * 100%));
+  transition:
+    transform var(--speed) var(--ease),
+    background 0.3s ease;
+}
+
+.slider::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 1px var(--thumb-shine),
+    inset 0 -1px 2px var(--thumb-shade);
+}
+
+/* Phones: fill the row and let a long label take two lines. */
+@media (max-width: 639px) {
+  .group {
+    display: grid;
+    width: 100%;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .label {
+    padding: 10px 6px;
+    font-size: 12px;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .label,
+  .slider {
+    transition: none;
+  }
+}

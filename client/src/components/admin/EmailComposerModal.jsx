@@ -55,33 +55,35 @@ const EmailComposerModal = ({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 20 }}
             onClick={(e) => e.stopPropagation()}
-            className="rounded-panel-lg shadow-overlay flex h-[92vh] w-full max-w-5xl flex-col overflow-hidden border border-slate-200 bg-white sm:h-[90vh] lg:flex-row"
+            className="rounded-panel-lg shadow-overlay border-border bg-card flex h-[92vh] w-full max-w-5xl flex-col overflow-hidden border sm:h-[90vh] lg:flex-row"
           >
-            <div className="border-b border-slate-100 bg-linear-to-b from-slate-50 to-white p-5 sm:p-6 lg:w-72 lg:border-r lg:border-b-0">
+            <div className="border-border from-muted to-card border-b bg-linear-to-b p-5 sm:p-6 lg:w-72 lg:border-r lg:border-b-0">
               <div className="mb-8 hidden lg:block">
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white">
                   <Send size={24} />
                 </div>
-                <h3 className="font-black tracking-tight text-slate-900 uppercase">
+                <h3 className="text-foreground font-black tracking-tight uppercase">
                   Broadcast
                 </h3>
-                <p className="text-xs text-slate-500">Configure your update</p>
+                <p className="text-muted-foreground text-xs">
+                  Configure your update
+                </p>
               </div>
 
-              <div className="rounded-panel mb-5 border border-blue-100 bg-blue-50/70 p-4">
-                <p className="mb-1 font-mono text-[10px] font-black tracking-[0.24em] text-slate-400 uppercase">
+              <div className="rounded-panel mb-5 border border-blue-100 bg-blue-50/70 p-4 dark:border-blue-950 dark:bg-blue-950">
+                <p className="text-muted-foreground mb-1 font-mono text-[10px] font-black tracking-[0.24em] uppercase">
                   Progress
                 </p>
-                <p className="text-2xl font-black text-blue-700">
+                <p className="text-2xl font-black text-blue-700 dark:text-blue-300">
                   {currentStep}/4
                 </p>
-                <div className="mt-3 h-2 overflow-hidden rounded-full bg-blue-100">
+                <div className="mt-3 h-2 overflow-hidden rounded-full bg-blue-100 dark:bg-blue-950">
                   <div
                     className="h-full rounded-full bg-blue-600 transition-all duration-300"
                     style={{ width: `${(currentStep / steps.length) * 100}%` }}
                   />
                 </div>
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="text-muted-foreground mt-2 text-xs">
                   {completedSteps} steps completed
                 </p>
               </div>
@@ -92,8 +94,8 @@ const EmailComposerModal = ({
                     key={step.number}
                     className={`min-w-[150px] rounded-2xl border p-3 transition-all lg:min-w-0 ${
                       currentStep >= step.number
-                        ? "border-blue-100 bg-blue-50/70"
-                        : "border-slate-200 bg-white"
+                        ? "border-blue-100 bg-blue-50/70 dark:border-blue-950 dark:bg-blue-950"
+                        : "border-border bg-card"
                     }`}
                   >
                     <div className="mb-2 flex items-center gap-3">
@@ -101,7 +103,7 @@ const EmailComposerModal = ({
                         className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-all duration-300 ${
                           currentStep >= step.number
                             ? "bg-blue-600 text-white shadow-lg shadow-blue-200"
-                            : "bg-slate-200 text-slate-400"
+                            : "bg-muted text-muted-foreground"
                         }`}
                       >
                         {currentStep > step.number ? (
@@ -113,28 +115,30 @@ const EmailComposerModal = ({
                       <p
                         className={`text-sm font-bold ${
                           currentStep >= step.number
-                            ? "text-slate-900"
-                            : "text-slate-400"
+                            ? "text-foreground"
+                            : "text-muted-foreground"
                         }`}
                       >
                         {step.title}
                       </p>
                     </div>
-                    <p className="text-xs text-slate-500">{step.description}</p>
+                    <p className="text-muted-foreground text-xs">
+                      {step.description}
+                    </p>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="flex min-h-0 flex-1 flex-col">
-              <div className="flex items-center justify-between border-b border-slate-100 p-5 sm:p-6 sm:pb-4">
+              <div className="border-border flex items-center justify-between border-b p-5 sm:p-6 sm:pb-4">
                 <div>
-                  <p className="mb-1 font-mono text-[10px] font-black tracking-[0.24em] text-slate-400 uppercase">
+                  <p className="text-muted-foreground mb-1 font-mono text-[10px] font-black tracking-[0.24em] uppercase">
                     Step {currentStep}
                   </p>
                   <h2
                     id="composer-step-title"
-                    className="text-xl font-black text-slate-900 sm:text-2xl"
+                    className="text-foreground text-xl font-black sm:text-2xl"
                   >
                     {steps[currentStep - 1].title}
                   </h2>
@@ -142,7 +146,7 @@ const EmailComposerModal = ({
                 <button
                   onClick={onClose}
                   aria-label="Close composer"
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors hover:bg-slate-200"
+                  className="bg-muted text-muted-foreground hover:bg-muted flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-colors"
                 >
                   <X size={16} />
                 </button>
@@ -156,7 +160,7 @@ const EmailComposerModal = ({
                     className="space-y-5 sm:space-y-6"
                   >
                     <div className="group">
-                      <label className="mb-2 block font-mono text-[10px] font-black tracking-[0.24em] text-slate-400 uppercase transition-colors group-focus-within:text-blue-600">
+                      <label className="text-muted-foreground mb-2 block font-mono text-[10px] font-black tracking-[0.24em] uppercase transition-colors group-focus-within:text-blue-600">
                         Email Subject
                       </label>
                       <input
@@ -164,12 +168,12 @@ const EmailComposerModal = ({
                         value={subject}
                         onChange={(e) => setSubject(e.target.value)}
                         placeholder="What's this update about?"
-                        className="w-full rounded-2xl border-2 border-transparent bg-slate-50 px-4 py-3.5 text-slate-900 transition-all outline-none focus:border-blue-600 focus:bg-white sm:px-5 sm:py-4"
+                        className="bg-muted text-foreground focus:bg-card w-full rounded-2xl border-2 border-transparent px-4 py-3.5 transition-all outline-none focus:border-blue-600 sm:px-5 sm:py-4"
                       />
                     </div>
 
                     <div className="group">
-                      <label className="mb-2 block font-mono text-[10px] font-black tracking-[0.24em] text-slate-400 uppercase transition-colors group-focus-within:text-blue-600">
+                      <label className="text-muted-foreground mb-2 block font-mono text-[10px] font-black tracking-[0.24em] uppercase transition-colors group-focus-within:text-blue-600">
                         Feature Name
                       </label>
                       <input
@@ -177,22 +181,22 @@ const EmailComposerModal = ({
                         value={featureName}
                         onChange={(e) => setFeatureName(e.target.value)}
                         placeholder="The name of the highlight"
-                        className="w-full rounded-2xl border-2 border-transparent bg-slate-50 px-4 py-3.5 text-slate-900 transition-all outline-none focus:border-blue-600 focus:bg-white sm:px-5 sm:py-4"
+                        className="bg-muted text-foreground focus:bg-card w-full rounded-2xl border-2 border-transparent px-4 py-3.5 transition-all outline-none focus:border-blue-600 sm:px-5 sm:py-4"
                       />
                     </div>
 
-                    <div className="rounded-panel shadow-panel sm:rounded-panel-lg border border-slate-200 bg-white/85 p-4 sm:p-5">
+                    <div className="rounded-panel shadow-panel sm:rounded-panel-lg border-border bg-card/85 border p-4 sm:p-5">
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                         <div>
-                          <p className="mb-2 font-mono text-[10px] font-black tracking-[0.24em] text-slate-400 uppercase">
+                          <p className="text-muted-foreground mb-2 font-mono text-[10px] font-black tracking-[0.24em] uppercase">
                             Audience
                           </p>
-                          <p className="text-lg font-black text-slate-900">
+                          <p className="text-foreground text-lg font-black">
                             {isRecipientsLoading
                               ? "Loading recipients..."
                               : `${selectedRecipientIds.length} of ${recipientOptions.length} recipients selected`}
                           </p>
-                          <p className="mt-1 text-sm text-slate-500">
+                          <p className="text-muted-foreground mt-1 text-sm">
                             Pick exactly who should receive this update before
                             you send it.
                           </p>
@@ -206,7 +210,7 @@ const EmailComposerModal = ({
                               isRecipientsLoading ||
                               recipientOptions.length === 0
                             }
-                            className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 disabled:opacity-40"
+                            className="border-border bg-card text-foreground rounded-xl border px-4 py-2 text-sm font-semibold disabled:opacity-40"
                           >
                             Select all
                           </button>
@@ -217,7 +221,7 @@ const EmailComposerModal = ({
                               isRecipientsLoading ||
                               selectedRecipientIds.length === 0
                             }
-                            className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 disabled:opacity-40"
+                            className="border-border bg-card text-foreground rounded-xl border px-4 py-2 text-sm font-semibold disabled:opacity-40"
                           >
                             Clear
                           </button>
@@ -227,7 +231,7 @@ const EmailComposerModal = ({
                       <div className="mt-4 max-h-72 space-y-3 overflow-y-auto pr-1">
                         {!isRecipientsLoading &&
                           recipientOptions.length === 0 && (
-                            <div className="rounded-2xl border border-dashed border-slate-200 bg-white px-4 py-6 text-sm text-slate-500">
+                            <div className="border-border bg-card text-muted-foreground rounded-2xl border border-dashed px-4 py-6 text-sm">
                               No eligible email recipients were found.
                             </div>
                           )}
@@ -242,23 +246,23 @@ const EmailComposerModal = ({
                               key={recipient.id}
                               className={`flex cursor-pointer items-center gap-4 rounded-2xl border px-4 py-3 transition-all ${
                                 isSelected
-                                  ? "border-blue-200 bg-blue-50/80"
-                                  : "border-slate-200 bg-white"
+                                  ? "border-blue-200 bg-blue-50/80 dark:border-blue-950 dark:bg-blue-950"
+                                  : "border-border bg-card"
                               }`}
                             >
                               <input
                                 type="checkbox"
                                 checked={isSelected}
                                 onChange={() => toggleRecipient(recipient.id)}
-                                className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                                className="border-border h-4 w-4 rounded text-blue-600 focus:ring-blue-500 dark:text-blue-300"
                               />
                               <div className="min-w-0">
-                                <p className="truncate font-semibold text-slate-900">
+                                <p className="text-foreground truncate font-semibold">
                                   {recipient.githubUsername
                                     ? `@${recipient.githubUsername}`
                                     : recipient.email}
                                 </p>
-                                <p className="truncate text-sm text-slate-500">
+                                <p className="text-muted-foreground truncate text-sm">
                                   {recipient.email}
                                 </p>
                               </div>
@@ -277,26 +281,26 @@ const EmailComposerModal = ({
                     className="space-y-5 sm:space-y-6"
                   >
                     <div className="group">
-                      <label className="mb-2 block font-mono text-[10px] font-black tracking-[0.24em] text-slate-400 uppercase transition-colors group-focus-within:text-blue-600">
+                      <label className="text-muted-foreground mb-2 block font-mono text-[10px] font-black tracking-[0.24em] uppercase transition-colors group-focus-within:text-blue-600">
                         Hook / Intro
                       </label>
                       <textarea
                         value={intro}
                         onChange={(e) => setIntro(e.target.value)}
                         placeholder="Capture their attention..."
-                        className="h-24 w-full resize-none rounded-2xl border-2 border-transparent bg-slate-50 px-4 py-3.5 text-slate-900 transition-all outline-none focus:border-blue-600 focus:bg-white sm:px-5 sm:py-4"
+                        className="bg-muted text-foreground focus:bg-card h-24 w-full resize-none rounded-2xl border-2 border-transparent px-4 py-3.5 transition-all outline-none focus:border-blue-600 sm:px-5 sm:py-4"
                       />
                     </div>
 
                     <div className="group">
-                      <label className="mb-2 block font-mono text-[10px] font-black tracking-[0.24em] text-slate-400 uppercase transition-colors group-focus-within:text-blue-600">
+                      <label className="text-muted-foreground mb-2 block font-mono text-[10px] font-black tracking-[0.24em] uppercase transition-colors group-focus-within:text-blue-600">
                         Detailed Description
                       </label>
                       <textarea
                         value={heroDescription}
                         onChange={(e) => setHeroDescription(e.target.value)}
                         placeholder="Go into the details..."
-                        className="h-32 w-full resize-none rounded-2xl border-2 border-transparent bg-slate-50 px-4 py-3.5 text-slate-900 transition-all outline-none focus:border-blue-600 focus:bg-white sm:px-5 sm:py-4"
+                        className="bg-muted text-foreground focus:bg-card h-32 w-full resize-none rounded-2xl border-2 border-transparent px-4 py-3.5 transition-all outline-none focus:border-blue-600 sm:px-5 sm:py-4"
                       />
                     </div>
                   </motion.div>
@@ -309,12 +313,12 @@ const EmailComposerModal = ({
                     className="space-y-5 sm:space-y-6"
                   >
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                      <p className="text-sm text-slate-500">
+                      <p className="text-muted-foreground text-sm">
                         Add granular changes to this update
                       </p>
                       <button
                         onClick={addChangeBlock}
-                        className="rounded-xl bg-blue-50 px-4 py-2 text-xs font-bold tracking-widest text-blue-600 uppercase transition-all hover:bg-blue-600 hover:text-white"
+                        className="rounded-xl bg-blue-50 px-4 py-2 text-xs font-bold tracking-widest text-blue-600 uppercase transition-all hover:bg-blue-600 hover:text-white dark:bg-blue-950 dark:text-blue-300"
                       >
                         Add Change
                       </button>
@@ -324,12 +328,12 @@ const EmailComposerModal = ({
                       {changes.map((change, index) => (
                         <div
                           key={index}
-                          className="rounded-panel shadow-panel relative border border-slate-200 bg-white/85 p-4 sm:p-5"
+                          className="rounded-panel shadow-panel border-border bg-card/85 relative border p-4 sm:p-5"
                         >
                           {changes.length > 1 && (
                             <button
                               onClick={() => removeChangeBlock(index)}
-                              className="absolute top-4 right-4 text-slate-300 transition-colors hover:text-red-500"
+                              className="text-muted-foreground absolute top-4 right-4 transition-colors hover:text-red-500"
                             >
                               <X size={16} />
                             </button>
@@ -337,7 +341,7 @@ const EmailComposerModal = ({
 
                           <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div>
-                              <label className="mb-1 block font-mono text-[10px] font-black tracking-[0.2em] text-slate-400 uppercase">
+                              <label className="text-muted-foreground mb-1 block font-mono text-[10px] font-black tracking-[0.2em] uppercase">
                                 Type
                               </label>
                               <select
@@ -349,7 +353,7 @@ const EmailComposerModal = ({
                                     e.target.value,
                                   )
                                 }
-                                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm transition-all outline-none focus:border-blue-600"
+                                className="border-border bg-card w-full rounded-xl border px-3 py-2 text-sm transition-all outline-none focus:border-blue-600"
                               >
                                 <option value="tag-new">New</option>
                                 <option value="tag-improved">Improved</option>
@@ -358,7 +362,7 @@ const EmailComposerModal = ({
                               </select>
                             </div>
                             <div>
-                              <label className="mb-1 block font-mono text-[10px] font-black tracking-[0.2em] text-slate-400 uppercase">
+                              <label className="text-muted-foreground mb-1 block font-mono text-[10px] font-black tracking-[0.2em] uppercase">
                                 Label
                               </label>
                               <input
@@ -372,7 +376,7 @@ const EmailComposerModal = ({
                                   )
                                 }
                                 placeholder="e.g. HOT"
-                                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm transition-all outline-none focus:border-blue-600"
+                                className="border-border bg-card w-full rounded-xl border px-3 py-2 text-sm transition-all outline-none focus:border-blue-600"
                               />
                             </div>
                           </div>
@@ -389,7 +393,7 @@ const EmailComposerModal = ({
                                 )
                               }
                               placeholder="Change title"
-                              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-bold transition-all outline-none focus:border-blue-600"
+                              className="border-border bg-card w-full rounded-xl border px-3 py-2 text-sm font-bold transition-all outline-none focus:border-blue-600"
                             />
                             <textarea
                               value={change.description}
@@ -401,7 +405,7 @@ const EmailComposerModal = ({
                                 )
                               }
                               placeholder="Short explanation"
-                              className="h-16 w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm transition-all outline-none focus:border-blue-600"
+                              className="border-border bg-card h-16 w-full resize-none rounded-xl border px-3 py-2 text-sm transition-all outline-none focus:border-blue-600"
                             />
                           </div>
                         </div>
@@ -418,38 +422,38 @@ const EmailComposerModal = ({
                   >
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
                       <div className="group">
-                        <label className="mb-2 block font-mono text-[10px] font-black tracking-[0.24em] text-slate-400 uppercase">
+                        <label className="text-muted-foreground mb-2 block font-mono text-[10px] font-black tracking-[0.24em] uppercase">
                           CTA Label
                         </label>
                         <input
                           type="text"
                           value={primaryCTA}
                           onChange={(e) => setPrimaryCTA(e.target.value)}
-                          className="w-full rounded-2xl border-2 border-transparent bg-slate-50 px-4 py-3.5 text-slate-900 transition-all outline-none focus:border-blue-600 focus:bg-white sm:px-5 sm:py-4"
+                          className="bg-muted text-foreground focus:bg-card w-full rounded-2xl border-2 border-transparent px-4 py-3.5 transition-all outline-none focus:border-blue-600 sm:px-5 sm:py-4"
                         />
                       </div>
                       <div className="group">
-                        <label className="mb-2 block font-mono text-[10px] font-black tracking-[0.24em] text-slate-400 uppercase">
+                        <label className="text-muted-foreground mb-2 block font-mono text-[10px] font-black tracking-[0.24em] uppercase">
                           Display Date
                         </label>
                         <input
                           type="text"
                           value={date}
                           onChange={(e) => setDate(e.target.value)}
-                          className="w-full rounded-2xl border-2 border-transparent bg-slate-50 px-4 py-3.5 text-slate-900 transition-all outline-none focus:border-blue-600 focus:bg-white sm:px-5 sm:py-4"
+                          className="bg-muted text-foreground focus:bg-card w-full rounded-2xl border-2 border-transparent px-4 py-3.5 transition-all outline-none focus:border-blue-600 sm:px-5 sm:py-4"
                         />
                       </div>
                     </div>
 
-                    <div className="rounded-panel flex gap-4 border border-blue-100 bg-blue-50/60 p-4 sm:p-6">
+                    <div className="rounded-panel flex gap-4 border border-blue-100 bg-blue-50/60 p-4 sm:p-6 dark:border-blue-950 dark:bg-blue-950">
                       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-200">
                         <AlertCircle size={24} />
                       </div>
                       <div>
-                        <p className="text-lg font-black text-blue-900">
+                        <p className="text-lg font-black text-blue-900 dark:text-blue-300">
                           Almost there!
                         </p>
-                        <p className="text-sm text-blue-700/70">
+                        <p className="text-sm text-blue-700 dark:text-blue-300/70">
                           You are about to send this update to{" "}
                           {selectedRecipientIds.length} selected recipients.
                           Double check the copy and the audience before you
@@ -461,11 +465,11 @@ const EmailComposerModal = ({
                 )}
               </div>
 
-              <div className="flex gap-3 border-t border-slate-100 p-5 pt-4 sm:gap-4 sm:p-6 sm:pt-4">
+              <div className="border-border flex gap-3 border-t p-5 pt-4 sm:gap-4 sm:p-6 sm:pt-4">
                 <button
                   onClick={goToPrevStep}
                   disabled={currentStep === 1}
-                  className="flex-1 rounded-2xl border-2 border-slate-100 px-4 py-3 text-sm font-bold text-slate-600 transition-all hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-30 sm:px-6 sm:py-4"
+                  className="border-border text-muted-foreground hover:bg-muted flex-1 rounded-2xl border-2 px-4 py-3 text-sm font-bold transition-all disabled:cursor-not-allowed disabled:opacity-30 sm:px-6 sm:py-4"
                 >
                   Back
                 </button>

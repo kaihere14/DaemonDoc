@@ -36,7 +36,7 @@ const DeleteAccountModal = ({
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="rounded-panel-lg shadow-overlay w-full max-w-md border border-slate-200 bg-white p-8 text-center sm:p-10"
+            className="rounded-panel-lg shadow-overlay border-border bg-card w-full max-w-md border p-8 text-center sm:p-10"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-6 text-center">
@@ -45,11 +45,11 @@ const DeleteAccountModal = ({
               </div>
               <h3
                 id="delete-account-title"
-                className="mb-2 text-xl font-black tracking-tight text-slate-900 uppercase"
+                className="text-foreground mb-2 text-xl font-black tracking-tight uppercase"
               >
                 Delete Account
               </h3>
-              <p className="text-sm text-slate-500">
+              <p className="text-muted-foreground text-sm">
                 This action cannot be undone. All your data will be permanently
                 deleted.
               </p>
@@ -58,9 +58,11 @@ const DeleteAccountModal = ({
             <div className="mb-6">
               <label
                 htmlFor="delete-confirm"
-                className="mb-2 block text-left font-mono text-[10px] font-black tracking-[0.22em] text-slate-400 uppercase"
+                className="text-muted-foreground mb-2 block text-left font-mono text-[10px] font-black tracking-[0.22em] uppercase"
               >
-                Type <span className="text-rose-600">delete</span> to confirm
+                Type{" "}
+                <span className="text-rose-600 dark:text-rose-300">delete</span>{" "}
+                to confirm
               </label>
               <input
                 id="delete-confirm"
@@ -68,7 +70,7 @@ const DeleteAccountModal = ({
                 value={confirmText}
                 onChange={(e) => onConfirmTextChange(e.target.value)}
                 placeholder="Type 'delete' here"
-                className="rounded-control w-full border border-slate-200 px-4 py-3 text-slate-900 transition-colors focus:border-rose-500 focus:ring-2 focus:ring-rose-500/40 focus:outline-none"
+                className="rounded-control border-border text-foreground w-full border px-4 py-3 transition-colors focus:border-rose-500 focus:ring-2 focus:ring-rose-500/40 focus:outline-none"
                 autoFocus
               />
             </div>
@@ -76,7 +78,7 @@ const DeleteAccountModal = ({
             <div className="flex gap-3">
               <button
                 onClick={onClose}
-                className="rounded-control flex-1 cursor-pointer bg-slate-100 px-4 py-3 font-semibold text-slate-700 transition-colors hover:bg-slate-200"
+                className="rounded-control bg-muted text-foreground hover:bg-muted flex-1 cursor-pointer px-4 py-3 font-semibold transition-colors"
               >
                 Cancel
               </button>
@@ -86,7 +88,7 @@ const DeleteAccountModal = ({
                 className={`rounded-control flex flex-1 items-center justify-center gap-2 px-4 py-3 font-semibold transition-colors ${
                   confirmed && !deleting
                     ? "cursor-pointer bg-rose-600 text-white hover:bg-rose-700"
-                    : "cursor-not-allowed bg-rose-200 text-rose-400"
+                    : "cursor-not-allowed bg-rose-200 text-rose-400 dark:bg-rose-950"
                 }`}
               >
                 {deleting ? (
