@@ -229,6 +229,284 @@ html {
   animation: text-shimmer-anim 1.6s linear infinite;
 }
 
+/* Light mode. The landing page is built dark with exact colours, so light
+   mode remaps each of those colour classes to a light counterpart. Brand
+   blues and status colours are left alone. */
+:root[data-theme="light"] [class~="bg-[#08090a]"] {
+  background-color: #ffffff;
+}
+:root[data-theme="light"] [class~="bg-[#0b0c0d]"] {
+  background-color: #fafafb;
+}
+:root[data-theme="light"] [class~="bg-[#0e0f10]"] {
+  background-color: #ffffff;
+}
+:root[data-theme="light"] [class~="bg-[#121314]"] {
+  background-color: #ffffff;
+}
+:root[data-theme="light"] [class~="bg-[#141516]"] {
+  background-color: #f7f8f8;
+}
+:root[data-theme="light"] [class~="bg-[#161718]"] {
+  background-color: #f4f5f7;
+}
+:root[data-theme="light"] [class~="bg-[#17181a]"] {
+  background-color: #f4f5f7;
+}
+:root[data-theme="light"] [class~="bg-[#1c1d1f]"] {
+  background-color: #ffffff;
+}
+:root[data-theme="light"] [class~="bg-[#e5e5e6]"] {
+  background-color: #08090a;
+}
+:root[data-theme="light"] [class~="bg-[#08090a]/55"] {
+  background-color: rgb(255 255 255 / 0.7);
+}
+:root[data-theme="light"] [class~="bg-[#08090a]/60"] {
+  background-color: rgb(255 255 255 / 0.72);
+}
+:root[data-theme="light"] [class~="bg-[#08090a]/80"] {
+  background-color: rgb(255 255 255 / 0.82);
+}
+:root[data-theme="light"] [class~="bg-[#08090a]/85"] {
+  background-color: rgb(255 255 255 / 0.86);
+}
+:root[data-theme="light"] [class~="bg-[#08090a]/95"] {
+  background-color: rgb(255 255 255 / 0.96);
+}
+:root[data-theme="light"] [class~="bg-white/[0.02]"] {
+  background-color: rgb(8 9 10 / 0.02);
+}
+:root[data-theme="light"] [class~="bg-white/[0.025]"] {
+  background-color: rgb(8 9 10 / 0.025);
+}
+:root[data-theme="light"] [class~="bg-white/[0.03]"] {
+  background-color: rgb(8 9 10 / 0.03);
+}
+:root[data-theme="light"] [class~="bg-white/[0.04]"] {
+  background-color: rgb(8 9 10 / 0.04);
+}
+:root[data-theme="light"] [class~="bg-white/[0.05]"] {
+  background-color: rgb(8 9 10 / 0.04);
+}
+:root[data-theme="light"] [class~="bg-white/5"] {
+  background-color: rgb(8 9 10 / 0.04);
+}
+:root[data-theme="light"] [class~="bg-white/[0.06]"] {
+  background-color: rgb(8 9 10 / 0.05);
+}
+:root[data-theme="light"] [class~="bg-white/[0.07]"] {
+  background-color: rgb(8 9 10 / 0.06);
+}
+:root[data-theme="light"] [class~="bg-white/[0.08]"] {
+  background-color: rgb(8 9 10 / 0.06);
+}
+:root[data-theme="light"] [class~="bg-white/10"] {
+  background-color: rgb(8 9 10 / 0.08);
+}
+:root[data-theme="light"] [class~="bg-white/15"] {
+  background-color: rgb(8 9 10 / 0.12);
+}
+:root[data-theme="light"] [class~="bg-white/60"] {
+  background-color: rgb(8 9 10 / 0.6);
+}
+:root[data-theme="light"] [class~="text-[#f7f8f8]"] {
+  color: #08090a;
+}
+:root[data-theme="light"] [class~="text-[#e2e4e9]"] {
+  color: #16171a;
+}
+:root[data-theme="light"] [class~="text-[#e7e8ea]"] {
+  color: #1b1c1f;
+}
+:root[data-theme="light"] [class~="text-[#d0d6e0]"] {
+  color: #2b2e33;
+}
+:root[data-theme="light"] [class~="text-[#c9ccd1]"] {
+  color: #3c3f45;
+}
+:root[data-theme="light"] [class~="text-[#b4b8bf]"] {
+  color: #4b4f57;
+}
+:root[data-theme="light"] [class~="text-[#a9afb9]"] {
+  color: #50555c;
+}
+:root[data-theme="light"] [class~="text-[#8a8f98]"] {
+  color: #62666d;
+}
+:root[data-theme="light"] [class~="text-[#6b6f76]"] {
+  color: #7b8088;
+}
+:root[data-theme="light"] [class~="text-[#62666d]"] {
+  color: #858a92;
+}
+:root[data-theme="light"] [class~="text-[#4f535a]"] {
+  color: #a0a4ab;
+}
+:root[data-theme="light"] [class~="text-[#08090a]"] {
+  color: #ffffff;
+}
+:root[data-theme="light"] [class~="text-[#a9ccff]"] {
+  color: #1d64c8;
+}
+:root[data-theme="light"] [class~="text-white/80"] {
+  color: rgb(8 9 10 / 0.8);
+}
+:root[data-theme="light"] [class~="text-white/10"] {
+  color: rgb(8 9 10 / 0.12);
+}
+:root[data-theme="light"] [class~="text-slate-200"] {
+  color: #2b2e33;
+}
+:root[data-theme="light"] [class~="text-slate-300"] {
+  color: #4b4f57;
+}
+:root[data-theme="light"] [class~="border-white/[0.06]"] {
+  border-color: rgb(8 9 10 / 0.07);
+}
+:root[data-theme="light"] [class~="border-white/[0.07]"] {
+  border-color: rgb(8 9 10 / 0.08);
+}
+:root[data-theme="light"] [class~="border-white/[0.08]"] {
+  border-color: rgb(8 9 10 / 0.09);
+}
+:root[data-theme="light"] [class~="border-white/[0.09]"] {
+  border-color: rgb(8 9 10 / 0.1);
+}
+:root[data-theme="light"] [class~="border-white/10"] {
+  border-color: rgb(8 9 10 / 0.1);
+}
+:root[data-theme="light"] [class~="border-white/25"] {
+  border-color: rgb(8 9 10 / 0.2);
+}
+:root[data-theme="light"] [class~="divide-white/[0.08]"] > :not(:last-child) {
+  border-color: rgb(8 9 10 / 0.09);
+}
+:root[data-theme="light"] [class*="shadow-["]:not([class*="rgba(66,142,242"]) {
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.05),
+    0 16px 40px -20px rgb(15 23 42 / 0.22);
+}
+:root[data-theme="light"] [class~="caret-white"] {
+  caret-color: #08090a;
+}
+:root[data-theme="light"] [class~="placeholder:text-[#62666d]"]::placeholder {
+  color: #a0a4ab;
+}
+:root[data-theme="light"] [class~="hover:text-[#f7f8f8]"]:hover {
+  color: #08090a;
+}
+:root[data-theme="light"] [class~="hover:text-[#e7e8ea]"]:hover {
+  color: #08090a;
+}
+:root[data-theme="light"] [class~="hover:text-white"]:hover {
+  color: #08090a;
+}
+:root[data-theme="light"] [class~="hover:bg-white"]:hover {
+  background-color: #2b2e33;
+}
+:root[data-theme="light"] [class~="hover:bg-white/[0.06]"]:hover {
+  background-color: rgb(8 9 10 / 0.05);
+}
+:root[data-theme="light"] [class~="hover:bg-white/[0.07]"]:hover {
+  background-color: rgb(8 9 10 / 0.06);
+}
+:root[data-theme="light"] [class~="hover:bg-white/[0.08]"]:hover {
+  background-color: rgb(8 9 10 / 0.06);
+}
+:root[data-theme="light"] .group:hover [class~="group-hover:text-[#f7f8f8]"] {
+  color: #08090a;
+}
+:root[data-theme="light"] .group:hover [class~="group-hover:text-[#8a8f98]"] {
+  color: #62666d;
+}
+:root[data-theme="light"] .group:hover [class~="group-hover:border-white/25"] {
+  border-color: rgb(8 9 10 / 0.25);
+}
+:root[data-theme="light"]
+  [class~="aria-pressed:bg-white/10"][aria-pressed="true"] {
+  background-color: rgb(8 9 10 / 0.08);
+}
+:root[data-theme="light"]
+  [class~="aria-pressed:text-[#f7f8f8]"][aria-pressed="true"] {
+  color: #08090a;
+}
+:root[data-theme="light"] .hero-floor {
+  background-image:
+    radial-gradient(
+      ellipse calc(var(--shot-w) * 0.74) calc(var(--shot-w) * 0.3) at 50% 73%,
+      rgb(255 255 255) 0%,
+      rgb(255 255 255 / 0.7) 40%,
+      rgb(255 255 255 / 0) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      #ffffff 0%,
+      #fbfbfc 30%,
+      #f1f2f4 60%,
+      #e6e8eb 73%,
+      #e9ebee 86%
+    ) !important;
+}
+/* Eased fade from the hero floor into the strip below it. */
+.hero-fade {
+  --fade: 11 12 13;
+  background-image: linear-gradient(
+    to bottom,
+    rgb(var(--fade) / 0) 0%,
+    rgb(var(--fade) / 0.03) 18%,
+    rgb(var(--fade) / 0.1) 33%,
+    rgb(var(--fade) / 0.22) 46%,
+    rgb(var(--fade) / 0.38) 58%,
+    rgb(var(--fade) / 0.56) 69%,
+    rgb(var(--fade) / 0.74) 79%,
+    rgb(var(--fade) / 0.89) 89%,
+    rgb(var(--fade) / 1) 100%
+  );
+}
+
+:root[data-theme="light"] .hero-fade {
+  --fade: 250 250 251;
+}
+.shot-light {
+  display: none;
+}
+:root[data-theme="light"] .shot-light {
+  display: block;
+}
+:root[data-theme="light"] .shot-dark {
+  display: none;
+}
+:root[data-theme="light"] .animate-text-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    #858a92 35%,
+    #08090a 50%,
+    #858a92 65%
+  );
+}
+
+/* Theme change: the new theme spreads out in a circle from the switch. The
+   switch sets --theme-x/--theme-y to its own position. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 0.7s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 0));
+  }
+  to {
+    clip-path: circle(150vmax at var(--theme-x, 50%) var(--theme-y, 0));
+  }
+}
+
 /* Smooth scrolling is motion too — only offer it when motion is welcome. */
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -263,4 +541,9 @@ html {
     backdrop-filter: none;
     background-color: #ffffff;
   }
+}
+
+/* The white single-colour logos in the language strip turn dark on light. */
+:root[data-theme="light"] img[src*="cdn.simpleicons.org"][src$="/ffffff"] {
+  filter: invert(1);
 }

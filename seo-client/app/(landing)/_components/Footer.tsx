@@ -10,7 +10,7 @@ const LEGAL_LINKS = [
 ];
 
 const FOOTER_LINK =
-  "hover:text-primary rounded text-sm text-slate-600 transition-colors";
+  "rounded text-sm text-[#8a8f98] transition-colors hover:text-[#f7f8f8]";
 
 // Directory badges stay visible (directories verify them), just small and
 // muted so they don't compete with the footer content.
@@ -51,7 +51,7 @@ export function WebsiteShowBadge() {
       {/* Plain <img> for the same reason as the UsefulShelf badge. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="https://www.website.show/badge/websiteshow-badge-light-b1.svg"
+        src="https://www.website.show/badge/websiteshow-badge-dark-b1.svg"
         alt="Featured on website.show"
         width={216}
         height={64}
@@ -86,7 +86,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-slate-100 bg-linear-to-b from-white via-slate-50/50 to-white pt-14 pb-12 lg:pt-20">
+    <footer className="relative border-t border-white/[0.08] bg-[#08090a] pt-14 pb-12 lg:pt-20">
       <div className={SECTION_X}>
         <div className="grid grid-cols-1 gap-12 pb-14 md:grid-cols-12 lg:gap-16">
           <div className="flex flex-col gap-4 md:col-span-8">
@@ -100,11 +100,11 @@ export default function Footer() {
                 height={480}
                 className="h-16 w-auto"
               />
-              <span className="font-display pb-1 text-2xl font-semibold tracking-tight text-slate-900">
+              <span className="font-display pb-1 text-2xl font-semibold tracking-tight text-[#f7f8f8]">
                 DaemonDoc
               </span>
             </div>
-            <p className="max-w-xs text-sm leading-relaxed font-light text-slate-600">
+            <p className="max-w-xs text-sm leading-relaxed font-light text-[#8a8f98]">
               The automation layer for your codebase documentation.
             </p>
             <div className="flex flex-wrap items-center gap-3 self-start">
@@ -116,7 +116,7 @@ export default function Footer() {
 
           <div className="grid grid-cols-2 gap-8 md:col-span-4">
             <div>
-              <h4 className="mb-6 text-xs font-semibold tracking-wider text-slate-900 uppercase">
+              <h4 className="mb-6 text-xs font-semibold tracking-wider text-[#d0d6e0] uppercase">
                 Product
               </h4>
               <ul className="space-y-4">
@@ -130,7 +130,7 @@ export default function Footer() {
               </ul>
             </div>
             <div>
-              <h4 className="mb-6 text-xs font-semibold tracking-wider text-slate-900 uppercase">
+              <h4 className="mb-6 text-xs font-semibold tracking-wider text-[#d0d6e0] uppercase">
                 Legal
               </h4>
               <ul className="space-y-4">
@@ -146,9 +146,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-slate-100 pt-8 md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-8 md:flex-row">
           <div className="flex items-center gap-8">
-            <span className="text-sm text-slate-500">
+            <span className="text-sm text-[#62666d]">
               © {currentYear} DaemonDoc Inc.
             </span>
           </div>
@@ -158,7 +158,7 @@ export default function Footer() {
               href="https://x.com/armankiyotaka"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded text-slate-400 transition-colors hover:text-slate-900"
+              className="rounded text-[#62666d] transition-colors hover:text-[#f7f8f8]"
               aria-label="X (Twitter)"
             >
               <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
@@ -169,7 +169,7 @@ export default function Footer() {
               href="https://github.com/kaihere14/daemondoc"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded text-slate-400 transition-colors hover:text-slate-900"
+              className="rounded text-[#62666d] transition-colors hover:text-[#f7f8f8]"
               aria-label="GitHub"
             >
               <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">

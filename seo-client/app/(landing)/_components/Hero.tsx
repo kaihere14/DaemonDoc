@@ -22,37 +22,31 @@ const TECH_LOGOS = [
   {
     id: "java",
     label: "Java",
-    bg: "#ffffff",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg",
   },
   {
     id: "cpp",
     label: "C++",
-    bg: "#00599c",
     logo: "https://cdn.simpleicons.org/cplusplus/ffffff",
   },
   {
     id: "go",
     label: "Go",
-    bg: "#00acd7",
     logo: "https://cdn.simpleicons.org/go/ffffff",
   },
   {
     id: "js",
     label: "JavaScript",
-    bg: "#ffffff",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
   },
   {
     id: "ts",
     label: "TypeScript",
-    bg: "#3178c6",
     logo: "https://cdn.simpleicons.org/typescript/ffffff",
   },
   {
     id: "react",
     label: "React",
-    bg: "#20232a",
     logo: "https://cdn.simpleicons.org/react/61dafb",
   },
 ];
@@ -65,14 +59,14 @@ const MODES = [
 
 /**
  * The studio backdrop behind the shot. It spans from the shot's top edge to the
- * end of the hero, so 87% is always the shot's bottom edge: the floor line.
+ * end of the hero, so 73% is always the shot's bottom edge: the floor line.
  * Layers: a soft spotlight pooled on the floor, darker side edges, and the
  * vertical fade from near-black to grey.
  */
 const FLOOR_BACKGROUND = [
-  "radial-gradient(ellipse calc(var(--shot-w) * 0.74) calc(var(--shot-w) * 0.3) at 50% 87%, rgb(138,142,148) 0%, rgba(138,142,148,0.8) 27%, rgba(138,142,148,0.5) 52%, rgba(138,142,148,0.24) 72%, rgba(138,142,148,0.08) 87%, rgba(138,142,148,0) 100%)",
+  "radial-gradient(ellipse calc(var(--shot-w) * 0.74) calc(var(--shot-w) * 0.3) at 50% 73%, rgb(138,142,148) 0%, rgba(138,142,148,0.8) 27%, rgba(138,142,148,0.5) 52%, rgba(138,142,148,0.24) 72%, rgba(138,142,148,0.08) 87%, rgba(138,142,148,0) 100%)",
   "linear-gradient(to right, rgba(8,9,10,0.2), rgba(8,9,10,0) 16%, rgba(8,9,10,0) 84%, rgba(8,9,10,0.2))",
-  "linear-gradient(to bottom, #08090a 0%, #0a0b0c 8%, #151617 22.5%, #242527 38%, #313336 53%, #404245 69%, #47494d 87%, #4d5054 100%)",
+  "linear-gradient(to bottom, #08090a 0%, #0a0b0c 7%, #151617 20%, #242527 33.5%, #313336 47%, #404245 58%, #47494d 73%, #4d5054 86%)",
 ].join(", ");
 
 /**
@@ -102,12 +96,18 @@ export default function Hero() {
       {/* ── Dark hero: headline, composer and product shot on one backdrop ── */}
       {/* --shot-w is the shot's rendered width; the floor, its shadows and the
           first-screen height all scale from it. */}
-      <section className="relative isolate overflow-hidden bg-[#08090a] pb-[calc(var(--shot-w)*0.08)] [--shot-w:calc(100vw-3rem)] sm:[--shot-w:calc(100vw-5rem)] lg:[--shot-w:min(72vw,72rem)]">
-        {/* 0.6133 is the shot's height (1280 / 2400) plus the floor below it. */}
+      <section className="relative isolate overflow-hidden bg-[#08090a] pb-[calc(var(--shot-w)*0.2)] [--shot-w:calc(100vw-3rem)] sm:[--shot-w:calc(100vw-5rem)] lg:[--shot-w:min(72vw,72rem)]">
+        {/* 0.7333 is the shot's height (1280 / 2400) plus the floor below it. */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 -z-10 h-[calc(var(--shot-w)*0.6133)]"
+          className="hero-floor absolute inset-x-0 bottom-0 -z-10 h-[calc(var(--shot-w)*0.7333)]"
           style={{ backgroundImage: FLOOR_BACKGROUND }}
+        />
+        {/* The floor fades into the section below instead of ending on a line.
+            The stops follow an ease-in curve so the fade has no visible start. */}
+        <div
+          aria-hidden="true"
+          className="hero-fade pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[calc(var(--shot-w)*0.24)]"
         />
 
         <div className="relative mx-auto w-(--shot-w)">
@@ -161,7 +161,10 @@ export default function Hero() {
 
                   {/* Thread header */}
                   <div className="relative flex items-center gap-2.5 border-b border-white/[0.06] px-4 py-3">
-                    <MessageSquare size={15} className="shrink-0 text-[#8a8f98]" />
+                    <MessageSquare
+                      size={15}
+                      className="shrink-0 text-[#8a8f98]"
+                    />
                     <span className="text-sm font-semibold text-[#f7f8f8]">
                       Connect
                     </span>
@@ -271,62 +274,67 @@ export default function Hero() {
                 height={1280}
                 priority
                 unoptimized
-                className="block h-auto w-full"
+                className="shot-dark block h-auto w-full"
+              />
+              {/* Same shot rendered in the light palette; CSS shows one. */}
+              <Image
+                src="/repositories-preview-light.png"
+                alt="DaemonDoc repositories dashboard with AI-powered README updates"
+                width={2400}
+                height={1280}
+                unoptimized
+                className="shot-light h-auto w-full"
               />
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section className={`pt-16 lg:pt-24 ${SECTION_X}`}>
-        <Reveal>
-          <p className="mx-auto max-w-2xl text-center text-lg leading-relaxed font-light tracking-[-0.012em] text-slate-600">
-            DaemonDoc reads your repository, writes the README, and patches only
-            the sections your code actually changed.
-          </p>
-        </Reveal>
-
-        {/* Language strip */}
-        <Reveal
-          delay={0.08}
-          className="mt-8 flex flex-wrap items-center justify-center gap-3"
-        >
-          <span className="text-sm font-medium text-slate-500">
-            Reads the whole repo:
-          </span>
-          {TECH_LOGOS.map((tech) => (
-            <div
-              key={tech.id}
-              title={tech.label}
-              className="flex h-9 w-9 items-center justify-center rounded-lg shadow-[var(--shadow-card)]"
-              style={{ background: tech.bg }}
+      <section className="bg-[#0b0c0d] py-12 sm:py-16">
+        <div className={SECTION_X}>
+          <Reveal delay={0.08}>
+            <ul
+              aria-label="Supported technologies"
+              className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 lg:grid-cols-6"
             >
-              {/* Decorative: the copy already names the capability. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={tech.logo}
-                alt=""
-                aria-hidden="true"
-                width={20}
-                height={20}
-                className="h-5 w-5"
-              />
-            </div>
-          ))}
-        </Reveal>
+              {TECH_LOGOS.map((tech) => (
+                <li
+                  key={tech.id}
+                  className="flex items-center gap-2.5 font-medium text-[#f7f8f8]"
+                >
+                  {/* Decorative: the copy already names the capability. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={tech.logo}
+                    alt=""
+                    aria-hidden="true"
+                    width={20}
+                    height={20}
+                    className="h-5 w-5 shrink-0 object-contain"
+                  />
+                  {tech.label}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
 
-        <Reveal
-          delay={0.16}
-          className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
-        >
-          <a
-            href="#features"
-            className="hover:text-primary flex items-center justify-center gap-1 rounded-xl px-6 py-3 font-medium text-slate-600 transition-colors"
+          <Reveal
+            delay={0.16}
+            className="mt-9 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-white/10 pt-5"
           >
-            View capabilities
-            <ArrowRight size={16} />
-          </a>
-        </Reveal>
+            <p className="max-w-xl text-sm leading-relaxed text-slate-300">
+              DaemonDoc reads your repository, writes the README, and patches
+              only the sections your code actually changed.
+            </p>
+            <a
+              href="#features"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-slate-200 transition-colors hover:text-white hover:underline"
+            >
+              View capabilities
+              <ArrowRight size={16} />
+            </a>
+          </Reveal>
+        </div>
       </section>
     </main>
   );

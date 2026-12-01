@@ -1,0 +1,80 @@
+/*
+ * From Uiverse.io by Bodyhc - https://uiverse.io/Bodyhc/light-lion-39
+ * MIT License, Copyright (c) Bodyhc (Abdullah Soliman)
+ *
+ * Adapted for the dark navbar: the two colours are swapped and the blend is
+ * `lighten` instead of `darken`. The original's black pill and `darken` blend
+ * would make the whole switch vanish against a near-black background. Sized
+ * through `font-size`, since every length below is in em.
+ */
+
+.wrap {
+  display: inline-flex;
+  border-radius: 999px;
+  font-size: 4.4px;
+}
+
+/* The switch's own filter would blur a focus ring, so the wrapper draws it. */
+.wrap:has(:focus-visible) {
+  outline: 2px solid #5bafff;
+  outline-offset: 4px;
+}
+
+.switch {
+  --primary: #fff;
+  --secondary: #08090a;
+  --time: 0.6s;
+  appearance: none;
+  position: relative;
+  cursor: pointer;
+  width: 10em;
+  aspect-ratio: 2 / 1;
+  background: var(--primary);
+  border-radius: 20em;
+  box-shadow: 0 0 0 1em var(--secondary);
+  transform: translateX(0.5px);
+  transition: transform var(--time) cubic-bezier(0.75, 0, 0.75, 25);
+  filter: blur(0.66em) contrast(20);
+  mix-blend-mode: lighten;
+  overflow: hidden;
+  outline: none;
+}
+
+.switch::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 100%;
+  transform: translate(-25%, -50%);
+  left: 50%;
+  top: 50%;
+  background:
+    radial-gradient(
+      closest-side circle at 12.5% 50%,
+      var(--secondary) 50%,
+      #0000 0
+    ),
+    radial-gradient(
+      closest-side circle at 87.5% 50%,
+      var(--secondary) 50%,
+      #0000 0
+    ),
+    #f000;
+  transition: transform var(--time) cubic-bezier(0.75, 0, 0.75, 1.15);
+}
+
+.switch:checked {
+  transform: translateX(-0.5px);
+}
+
+.switch:checked::before {
+  transform: translate(-75%, -50%);
+}
+
+/* On the light page the switch is the original: a black pill with white knobs
+   and the `darken` blend. */
+:global(:root[data-theme="light"]) .switch {
+  --primary: #000;
+  --secondary: #fff;
+  mix-blend-mode: darken;
+}

@@ -75,7 +75,7 @@ export default function ReadmeAgentCard() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[radial-gradient(90%_60%_at_100%_0%,rgba(255,255,255,0.04),transparent_70%)] bg-[#0e0f10] shadow-[0_24px_80px_-32px_rgba(0,0,0,0.9)]"
+      className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0e0f10] bg-[radial-gradient(90%_60%_at_100%_0%,rgba(255,255,255,0.04),transparent_70%)] shadow-[0_24px_80px_-32px_rgba(0,0,0,0.9)]"
     >
       {/* Window header */}
       <div className="flex items-center gap-2 px-3 py-2.5">

@@ -39,17 +39,17 @@ export default function TestimonialsGrid({
                 : "transition-all duration-200 ease-in",
             )}
           >
-            <div className="absolute top-2 -left-2 w-[105%] border border-dashed border-neutral-200"></div>
-            <div className="absolute -top-2 left-2 h-[105%] border border-dashed border-neutral-200"></div>
-            <div className="absolute -top-2 right-2 h-[105%] border border-dashed border-neutral-200"></div>
-            <div className="absolute bottom-2 -left-2 w-[105%] border border-dashed border-neutral-200"></div>
+            <div className="absolute top-2 -left-2 w-[105%] border border-dashed border-white/10"></div>
+            <div className="absolute -top-2 left-2 h-[105%] border border-dashed border-white/10"></div>
+            <div className="absolute -top-2 right-2 h-[105%] border border-dashed border-white/10"></div>
+            <div className="absolute bottom-2 -left-2 w-[105%] border border-dashed border-white/10"></div>
             <div className="absolute top-2 left-3">
               <svg
                 stroke="currentColor"
                 fill="currentColor"
                 strokeWidth="0"
                 viewBox="0 0 512 512"
-                className="absolute top-2 left-2 text-neutral-200"
+                className="absolute top-2 left-2 text-white/10"
                 height="1em"
                 width="1em"
                 xmlns="http://www.w3.org/2000/svg"
@@ -58,7 +58,7 @@ export default function TestimonialsGrid({
               </svg>
             </div>
 
-            <p className="mb-4 text-sm leading-normal text-gray-600">
+            <p className="mb-4 text-sm leading-normal text-[#b4b8bf]">
               {testimonial.quote}
             </p>
 
@@ -72,10 +72,10 @@ export default function TestimonialsGrid({
                 />
               </div>
               <div className="flex flex-col">
-                <h3 className="text-base font-semibold text-slate-900">
+                <h3 className="text-base font-semibold text-[#f7f8f8]">
                   {testimonial.name}
                 </h3>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-[#8a8f98]">
                   {testimonial.designation}
                 </p>
               </div>

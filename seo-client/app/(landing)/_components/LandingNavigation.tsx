@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import ThemeSwitch from "./ThemeSwitch";
 import {
   AnimatePresence,
   motion,
@@ -45,7 +46,7 @@ function Logo() {
         priority
         className="h-8 w-auto"
       />
-      <span className="font-display text-lg font-semibold tracking-tight text-white md:text-xl">
+      <span className="font-display text-lg font-semibold tracking-tight text-[#f7f8f8] md:text-xl">
         DaemonDoc
       </span>
     </Link>
@@ -140,6 +141,7 @@ export default function LandingNavigation() {
         <Logo />
         <div className="flex items-center">
           <NavLinks />
+          <ThemeSwitch className="ml-3" />
           <AuthActions />
         </div>
       </motion.div>
@@ -188,6 +190,10 @@ export default function LandingNavigation() {
                   {link.name}
                 </a>
               ))}
+              <div className="flex items-center justify-between rounded-lg px-3 py-3 text-sm font-medium text-[#b4b8bf]">
+                Light mode
+                <ThemeSwitch />
+              </div>
               <div className="mt-2 flex flex-col gap-2 border-t border-white/10 pt-3">
                 <a
                   href={`${APP_URL}/login`}
