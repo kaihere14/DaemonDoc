@@ -1,0 +1,124 @@
+/*
+ * From Uiverse.io by njesenberger - https://uiverse.io/njesenberger/friendly-otter-40
+ * MIT License, Copyright (c) njesenberger (Nicolas Jesenberger)
+ */
+
+.container {
+  --active-color: #1868e3;
+  --inactive-color: #d3d3d6;
+  --off-icon-color: #eaeaec;
+  position: relative;
+  aspect-ratio: 292 / 142;
+  height: 1.875em;
+  font-size: 14px;
+}
+
+:global(.dark) .container {
+  --inactive-color: #3a3d44;
+  --off-icon-color: #5a5e66;
+}
+
+.input {
+  appearance: none;
+  margin: 0;
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+/* The app's global focus rule squares the corners; keep the pill shape. */
+.input:focus-visible {
+  border-radius: 999px;
+}
+
+.input:disabled {
+  cursor: wait;
+}
+
+.input[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.container:has(.input[aria-disabled="true"]) {
+  opacity: 0.5;
+}
+
+.toggle {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.background {
+  fill: var(--inactive-color);
+  transition: fill 0.4s;
+}
+
+.input:checked + .toggle .background {
+  fill: var(--active-color);
+}
+
+.circleCenter {
+  transform-origin: center;
+  transition: transform 0.6s;
+}
+
+.input:checked + .toggle .circleCenter {
+  transform: translateX(150px);
+}
+
+.circle {
+  transform-origin: center;
+  transition: transform 0.45s;
+  backface-visibility: hidden;
+}
+
+.circle.left {
+  transform: scale(1);
+}
+
+.input:checked + .toggle .circle.left {
+  transform: scale(0);
+}
+
+.circle.right {
+  transform: scale(0);
+}
+
+.input:checked + .toggle .circle.right {
+  transform: scale(1);
+}
+
+.icon {
+  transition: fill 0.4s;
+}
+
+.icon.on {
+  fill: var(--inactive-color);
+}
+
+.input:checked + .toggle .icon.on {
+  fill: #fff;
+}
+
+.icon.off {
+  fill: var(--off-icon-color);
+}
+
+.input:checked + .toggle .icon.off {
+  fill: var(--active-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background,
+  .circleCenter,
+  .circle,
+  .icon {
+    transition: none;
+  }
+}

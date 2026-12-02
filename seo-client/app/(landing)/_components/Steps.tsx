@@ -1,69 +1,63 @@
-"use client";
-import type { FC } from "react";
-import { AnimateIcon } from "../_animate-ui/icons/icon";
-import { Unplug } from "../_animate-ui/icons/unplug";
-import { Activity } from "../_animate-ui/icons/activity";
-import { ClipboardCheck } from "../_animate-ui/icons/clipboard-check";
 import { SECTION_X, SECTION_Y } from "@/app/(landing)/_lib/section";
 import Reveal from "./Reveal";
+import { PushBlocks, ReadmePages, RepoStack } from "./StepFigures";
 
 const STEPS = [
   {
-    Icon: (props: Record<string, unknown>) => <Unplug {...props} />,
+    Figure: RepoStack,
     title: "Connect Repo",
-    desc: "Link your GitHub repository once",
-    iconClass: "bg-[#D6EAFF] text-[#005FD6] border-[#A9D3FF]",
+    desc: "Link your GitHub repository once. DaemonDoc takes it from there.",
   },
   {
-    Icon: (props: Record<string, unknown>) => <Activity {...props} />,
+    Figure: PushBlocks,
     title: "Push Code",
-    desc: "Just code & commit as usual",
-    iconClass: "bg-[#D6EAFF] text-[#005FD6] border-[#A9D3FF]",
+    desc: "Keep coding and committing as usual. Every push is picked up.",
   },
   {
-    Icon: (props: Record<string, unknown>) => <ClipboardCheck {...props} />,
+    Figure: ReadmePages,
     title: "README Updates",
-    desc: "Docs sync automatically instantly",
-    iconClass: "bg-emerald-100 text-emerald-600 border-emerald-200",
+    desc: "DaemonDoc updates only the sections your code actually changed.",
   },
 ];
 
-const Steps: FC = () => {
+export default function Steps() {
   return (
     <section
       id="how-it-works"
       aria-labelledby="hero-steps"
-      className={`${SECTION_X} ${SECTION_Y}`}
+      className={`bg-[#08090a] ${SECTION_Y}`}
     >
-      <h2 id="hero-steps" className="sr-only">
-        How DaemonDoc works
-      </h2>
-      <div className="relative mx-auto grid max-w-4xl grid-cols-1 gap-10 text-center md:grid-cols-3">
-        {STEPS.map((step, i) => (
-          <Reveal key={i} delay={i * 0.1}>
-            <AnimateIcon animateOnHover asChild>
-              <div className="group relative z-10 border-neutral-200 bg-white p-4">
-                <div className="pointer-events-none absolute top-0 -left-4 w-[calc(100%+2rem)] border border-dashed border-neutral-200"></div>
-                <div className="pointer-events-none absolute -top-4 left-0 h-[calc(100%+2rem)] border border-dashed border-neutral-200"></div>
-                <div className="pointer-events-none absolute -top-4 right-0 h-[calc(100%+2rem)] border border-dashed border-neutral-200"></div>
-                <div className="pointer-events-none absolute bottom-0 -left-4 w-[calc(100%+2rem)] border border-dashed border-neutral-200"></div>
-
-                <div
-                  className={`h-12 w-12 ${step.iconClass} mx-auto mb-3 flex items-center justify-center rounded-full border shadow-sm transition-shadow group-hover:shadow-md`}
+      <div className={SECTION_X}>
+        <h2 id="hero-steps" className="sr-only">
+          How DaemonDoc works
+        </h2>
+        <ol className="grid divide-y divide-white/[0.08] md:grid-cols-3 md:divide-x md:divide-y-0">
+          {STEPS.map(({ Figure, title, desc }, index) => (
+            <li
+              key={title}
+              className="py-10 md:px-6 md:py-0 md:first:pl-0 md:last:pr-0 lg:px-8"
+            >
+              <Reveal delay={index * 0.08} className="flex h-full flex-col">
+                <p
+                  aria-hidden="true"
+                  className="font-mono text-[11px] text-[#4f535a]"
                 >
-                  <step.Icon size={24} />
+                  FIG 0.{index + 1}
+                </p>
+                <div className="grid flex-1 place-items-center py-6 lg:py-10">
+                  <Figure />
                 </div>
-                <h3 className="font-display font-bold text-slate-900">
-                  {i + 1}. {step.title}
+                <h3 className="text-[15px] font-semibold text-[#e2e4e9]">
+                  {title}
                 </h3>
-                <p className="mt-1 text-sm text-slate-500">{step.desc}</p>
-              </div>
-            </AnimateIcon>
-          </Reveal>
-        ))}
+                <p className="mt-2 max-w-sm text-[15px] leading-relaxed text-[#8a8f98]">
+                  {desc}
+                </p>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
-};
-
-export default Steps;
+}

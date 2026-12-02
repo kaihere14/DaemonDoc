@@ -16,15 +16,15 @@ import { ThinkingOrb } from "@/components/ui/thinking-orb";
 const STATUS_CONFIG = {
   success: {
     label: "Success",
-    color: "text-blue-700",
-    bg: "bg-blue-50",
-    border: "border-blue-100",
+    color: "text-blue-700 dark:text-blue-300",
+    bg: "bg-blue-50 dark:bg-blue-950",
+    border: "border-blue-100 dark:border-blue-950",
     glow: "shadow-[0_0_12px_-2px_rgba(29,78,216,0.16)]",
     icon: <CheckCircle2 size={14} />,
   },
   failed: {
     label: "Failed",
-    color: "text-rose-600",
+    color: "text-rose-600 dark:text-rose-300",
     bg: "bg-rose-500/10",
     border: "border-rose-500/20",
     glow: "shadow-[0_0_12px_-2px_rgba(244,63,94,0.3)]",
@@ -32,9 +32,9 @@ const STATUS_CONFIG = {
   },
   ongoing: {
     label: "In progress",
-    color: "text-sky-700",
-    bg: "bg-sky-50",
-    border: "border-sky-100",
+    color: "text-sky-700 dark:text-sky-300",
+    bg: "bg-sky-50 dark:bg-sky-950",
+    border: "border-sky-100 dark:border-sky-950",
     glow: "shadow-[0_0_12px_-2px_rgba(14,165,233,0.2)]",
     icon: (
       <ThinkingOrb
@@ -48,9 +48,9 @@ const STATUS_CONFIG = {
   },
   skipped: {
     label: "Skipped",
-    color: "text-amber-700",
-    bg: "bg-amber-50",
-    border: "border-amber-100",
+    color: "text-amber-700 dark:text-amber-300",
+    bg: "bg-amber-50 dark:bg-amber-950",
+    border: "border-amber-100 dark:border-amber-950",
     glow: "shadow-[0_0_12px_-2px_rgba(217,119,6,0.18)]",
     icon: <SkipForward size={14} />,
   },
@@ -82,17 +82,17 @@ const AdminAnalyticsSection = ({
     <section className="mb-8">
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="font-mono text-[10px] font-black tracking-[0.28em] text-slate-400 uppercase">
+          <p className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.28em] uppercase">
             Section 01
           </p>
-          <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-900 uppercase sm:text-3xl">
+          <h2 className="text-foreground mt-2 text-2xl font-black tracking-tight uppercase sm:text-3xl">
             Analytics
           </h2>
         </div>
         <button
           type="button"
           onClick={onRefresh}
-          className="inline-flex w-fit items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold tracking-[0.2em] text-slate-500 uppercase transition-all hover:border-blue-200 hover:text-blue-600"
+          className="border-border bg-card text-muted-foreground inline-flex w-fit items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold tracking-[0.2em] uppercase transition-all hover:border-blue-200 hover:text-blue-600"
         >
           {isAnalyticsRefreshing ? (
             <ThinkingOrb
@@ -113,51 +113,51 @@ const AdminAnalyticsSection = ({
         initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.05 }}
-        className="rounded-panel-lg shadow-raised overflow-hidden border border-slate-200 bg-white/90 p-6 sm:p-8"
+        className="rounded-panel-lg shadow-raised border-border bg-card/90 overflow-hidden border p-6 sm:p-8"
       >
-        <div className="mb-8 flex flex-col gap-5 border-b border-dashed border-slate-200 pb-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="border-border mb-8 flex flex-col gap-5 border-b border-dashed pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-sky-100 bg-sky-50 text-sky-600 sm:h-16 sm:w-16">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-sky-100 bg-sky-50 text-sky-600 sm:h-16 sm:w-16 dark:border-sky-950 dark:bg-sky-950 dark:text-sky-300">
               <BarChart3 size={32} strokeWidth={1.5} />
             </div>
             <div>
-              <p className="font-mono text-[10px] font-black tracking-[0.28em] text-slate-400 uppercase">
+              <p className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.28em] uppercase">
                 System Analytics
               </p>
-              <h3 className="mt-2 text-2xl font-black tracking-tight text-slate-900 uppercase">
+              <h3 className="text-foreground mt-2 text-2xl font-black tracking-tight uppercase">
                 Platform Health
               </h3>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-500 sm:text-base">
+              <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed sm:text-base">
                 Live operational insight across repository automation, run
                 reliability, and current activity trends.
               </p>
             </div>
           </div>
-          <div className="inline-flex w-fit items-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-[10px] font-black tracking-[0.22em] text-slate-500 uppercase">
+          <div className="bg-muted text-muted-foreground inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-[10px] font-black tracking-[0.22em] uppercase">
             Latest Activity
-            <span className="text-slate-700">
+            <span className="text-foreground">
               {formatAnalyticsTimestamp(analyticsOverview?.latestActivityAt)}
             </span>
           </div>
         </div>
 
         {isAnalyticsLoading ? (
-          <div className="rounded-panel flex min-h-[320px] flex-1 flex-col items-center justify-center gap-4 border border-dashed border-slate-200 bg-slate-50/70 px-6 py-10 text-center">
+          <div className="rounded-panel border-border bg-muted/70 flex min-h-[320px] flex-1 flex-col items-center justify-center gap-4 border border-dashed px-6 py-10 text-center">
             <ThinkingOrb preset="searching" label="Loading analytics" />
-            <p className="text-sm text-slate-500">
+            <p className="text-muted-foreground text-sm">
               Aggregating repository activity and admin metrics.
             </p>
           </div>
         ) : analyticsError ? (
-          <div className="rounded-panel flex min-h-[320px] flex-1 flex-col justify-between border border-rose-100 bg-rose-50/60 p-5">
+          <div className="rounded-panel flex min-h-[320px] flex-1 flex-col justify-between border border-rose-100 bg-rose-50/60 p-5 dark:border-rose-950 dark:bg-rose-950">
             <div>
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-rose-500">
+              <div className="bg-card mb-4 flex h-11 w-11 items-center justify-center rounded-2xl text-rose-500">
                 <AlertCircle size={22} />
               </div>
               <p className="font-mono text-[10px] font-black tracking-[0.24em] text-rose-500 uppercase">
                 Analytics Error
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-rose-700">
+              <p className="mt-3 text-sm leading-relaxed text-rose-700 dark:text-rose-300">
                 {analyticsError}
               </p>
             </div>
@@ -190,9 +190,9 @@ const AdminAnalyticsSection = ({
                   <motion.div
                     key={stat.label}
                     variants={fadeUpVariant}
-                    className="rounded-tile border border-slate-200 bg-linear-to-b from-white to-slate-50/70 p-4"
+                    className="rounded-tile border-border from-card to-muted/70 border bg-linear-to-b p-4"
                   >
-                    <p className="font-mono text-[10px] font-black tracking-[0.24em] text-slate-400 uppercase">
+                    <p className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.24em] uppercase">
                       {stat.label}
                     </p>
                     <p className={`mt-2 text-2xl font-black ${stat.tone}`}>
@@ -204,7 +204,7 @@ const AdminAnalyticsSection = ({
 
               <motion.div
                 variants={fadeUpVariant}
-                className="rounded-panel border border-slate-200 bg-linear-to-r from-blue-50/80 via-white to-white p-4 sm:p-5"
+                className="rounded-panel border-border via-card to-card border bg-linear-to-r from-blue-50/80 p-4 sm:p-5 dark:from-blue-950"
               >
                 <div className="flex items-center gap-3">
                   <motion.div
@@ -233,10 +233,10 @@ const AdminAnalyticsSection = ({
                     <Activity size={18} />
                   </motion.div>
                   <div>
-                    <p className="font-mono text-[10px] font-black tracking-[0.24em] text-slate-400 uppercase">
+                    <p className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.24em] uppercase">
                       Live Pulse
                     </p>
-                    <p className="text-lg font-black text-slate-900">
+                    <p className="text-foreground text-lg font-black">
                       <CountUpNumber
                         value={analyticsOverview?.logsInLast24Hours || 0}
                       />{" "}
@@ -250,22 +250,26 @@ const AdminAnalyticsSection = ({
                     {
                       label: "Success",
                       value: analyticsBreakdown?.success || 0,
-                      className: "bg-blue-50 text-blue-700",
+                      className:
+                        "bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300",
                     },
                     {
                       label: "Failed",
                       value: analyticsBreakdown?.failed || 0,
-                      className: "bg-rose-50 text-rose-600",
+                      className:
+                        "bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-300",
                     },
                     {
                       label: "Skipped",
                       value: analyticsBreakdown?.skipped || 0,
-                      className: "bg-amber-50 text-amber-700",
+                      className:
+                        "bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300",
                     },
                     {
                       label: "Live",
                       value: analyticsOverview?.liveJobs || 0,
-                      className: "bg-sky-50 text-sky-700",
+                      className:
+                        "bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300",
                     },
                   ].map((item, index) => (
                     <motion.div
@@ -291,18 +295,18 @@ const AdminAnalyticsSection = ({
 
               <motion.div
                 variants={fadeUpVariant}
-                className="rounded-panel border border-slate-200 bg-white p-4 sm:p-5"
+                className="rounded-panel border-border bg-card border p-4 sm:p-5"
               >
                 <div className="mb-4 flex items-center justify-between gap-3">
                   <div>
-                    <p className="font-mono text-[10px] font-black tracking-[0.24em] text-slate-400 uppercase">
+                    <p className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.24em] uppercase">
                       Weekly Activity
                     </p>
-                    <p className="text-sm font-semibold text-slate-600">
+                    <p className="text-muted-foreground text-sm font-semibold">
                       Total log volume over the last 7 days
                     </p>
                   </div>
-                  <span className="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-black tracking-[0.2em] text-slate-500 uppercase">
+                  <span className="bg-muted text-muted-foreground rounded-full px-3 py-1 text-[10px] font-black tracking-[0.2em] uppercase">
                     7 days
                   </span>
                 </div>
@@ -320,7 +324,7 @@ const AdminAnalyticsSection = ({
                         }}
                         className="flex flex-col items-center gap-2"
                       >
-                        <div className="flex h-28 w-full items-end rounded-2xl bg-slate-50 px-2 py-2">
+                        <div className="bg-muted flex h-28 w-full items-end rounded-2xl px-2 py-2">
                           <motion.div
                             className="w-full rounded-xl bg-linear-to-t from-blue-600 to-sky-400"
                             initial={{ height: "0%" }}
@@ -337,10 +341,10 @@ const AdminAnalyticsSection = ({
                           />
                         </div>
                         <div className="text-center">
-                          <p className="text-xs font-black text-slate-700 uppercase">
+                          <p className="text-foreground text-xs font-black uppercase">
                             <CountUpNumber value={day.total} duration={800} />
                           </p>
-                          <p className="font-mono text-[10px] font-bold tracking-[0.16em] text-slate-400 uppercase">
+                          <p className="text-muted-foreground font-mono text-[10px] font-bold tracking-[0.16em] uppercase">
                             {day.label}
                           </p>
                         </div>
@@ -352,13 +356,13 @@ const AdminAnalyticsSection = ({
 
               <motion.div
                 variants={fadeUpVariant}
-                className="rounded-panel border border-slate-200 bg-white px-4 py-5 sm:p-6"
+                className="rounded-panel border-border bg-card border px-4 py-5 sm:p-6"
               >
                 <div className="flex flex-col gap-2">
-                  <p className="font-mono text-[10px] font-black tracking-[0.24em] text-slate-400 uppercase">
+                  <p className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.24em] uppercase">
                     Recent Repository Activity
                   </p>
-                  <p className="text-sm font-semibold text-slate-600">
+                  <p className="text-muted-foreground text-sm font-semibold">
                     {recentLogs.length} recent log entries
                   </p>
                 </div>
@@ -367,10 +371,10 @@ const AdminAnalyticsSection = ({
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1, duration: 0.24 }}
-                  className="mt-4 space-y-3 rounded-2xl border border-slate-200 bg-slate-50/80 p-3"
+                  className="border-border bg-muted/80 mt-4 space-y-3 rounded-2xl border p-3"
                 >
                   {recentLogs.length === 0 ? (
-                    <div className="flex items-center gap-3 rounded-2xl border border-dashed border-slate-200 bg-white px-4 py-6 text-sm text-slate-500">
+                    <div className="border-border bg-card text-muted-foreground flex items-center gap-3 rounded-2xl border border-dashed px-4 py-6 text-sm">
                       <AlertCircle size={18} />
                       No recent activity has been recorded.
                     </div>
@@ -383,13 +387,13 @@ const AdminAnalyticsSection = ({
                         return (
                           <div
                             key={`${log._id || log.timestamp || log.repoName || "log"}-${index}`}
-                            className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2"
+                            className="border-border bg-card flex items-center justify-between rounded-xl border px-3 py-2"
                           >
                             <div className="flex flex-col">
-                              <p className="truncate text-sm font-semibold text-slate-900">
+                              <p className="text-foreground truncate text-sm font-semibold">
                                 {log.repoName || "Unknown repository"}
                               </p>
-                              <p className="text-xs text-slate-500">
+                              <p className="text-muted-foreground text-xs">
                                 {log.repoOwner ? `by ${log.repoOwner}` : ""}
                               </p>
                               <p className="text-xs text-neutral-400">
@@ -418,20 +422,20 @@ const AdminAnalyticsSection = ({
             <div className="space-y-5">
               <motion.div
                 variants={fadeUpVariant}
-                className="rounded-panel border border-slate-200 bg-slate-50/80 p-4 sm:p-5"
+                className="rounded-panel border-border bg-muted/80 border p-4 sm:p-5"
               >
                 <div className="mb-4">
-                  <p className="font-mono text-[10px] font-black tracking-[0.24em] text-slate-400 uppercase">
+                  <p className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.24em] uppercase">
                     Top Repositories
                   </p>
-                  <p className="mt-2 text-sm font-semibold text-slate-600">
+                  <p className="text-muted-foreground mt-2 text-sm font-semibold">
                     Most active repos by automation events
                   </p>
                 </div>
 
                 <div className="space-y-3">
                   {safeTopRepos.length === 0 ? (
-                    <div className="rounded-2xl border border-dashed border-slate-200 bg-white px-4 py-6 text-sm text-slate-500">
+                    <div className="border-border bg-card text-muted-foreground rounded-2xl border border-dashed px-4 py-6 text-sm">
                       No repository activity has been recorded yet.
                     </div>
                   ) : (
@@ -444,21 +448,21 @@ const AdminAnalyticsSection = ({
                           delay: shouldReduceMotion ? 0 : 0.08 + index * 0.04,
                           duration: shouldReduceMotion ? 0 : 0.22,
                         }}
-                        className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-4 py-3"
+                        className="border-border bg-card flex items-center justify-between gap-4 rounded-2xl border px-4 py-3"
                       >
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-black tracking-tight text-slate-900 uppercase">
+                          <p className="text-foreground truncate text-sm font-black tracking-tight uppercase">
                             {repo.repoName}
                           </p>
-                          <p className="truncate font-mono text-[10px] font-bold tracking-[0.18em] text-slate-400 uppercase">
+                          <p className="text-muted-foreground truncate font-mono text-[10px] font-bold tracking-[0.18em] uppercase">
                             {repo.repoOwner || "unknown owner"}
                           </p>
                         </div>
                         <div className="text-right">
-                          <p className="text-lg font-black text-blue-700">
+                          <p className="text-lg font-black text-blue-700 dark:text-blue-300">
                             <CountUpNumber value={repo.count} duration={850} />
                           </p>
-                          <p className="text-xs text-slate-400">
+                          <p className="text-muted-foreground text-xs">
                             {formatAnalyticsTimestamp(repo.lastEventAt)}
                           </p>
                         </div>
@@ -470,9 +474,9 @@ const AdminAnalyticsSection = ({
 
               <motion.div
                 variants={fadeUpVariant}
-                className="rounded-panel border border-slate-200 bg-linear-to-b from-slate-50 to-white p-4 sm:p-5"
+                className="rounded-panel border-border from-muted to-card border bg-linear-to-b p-4 sm:p-5"
               >
-                <p className="font-mono text-[10px] font-black tracking-[0.24em] text-slate-400 uppercase">
+                <p className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.24em] uppercase">
                   Reliability Notes
                 </p>
                 <div className="mt-4 space-y-3">
@@ -498,12 +502,12 @@ const AdminAnalyticsSection = ({
                         delay: shouldReduceMotion ? 0 : 0.08 + index * 0.04,
                         duration: shouldReduceMotion ? 0 : 0.22,
                       }}
-                      className="rounded-2xl border border-slate-200 bg-white px-4 py-3"
+                      className="border-border bg-card rounded-2xl border px-4 py-3"
                     >
-                      <p className="font-mono text-[10px] font-black tracking-[0.18em] text-slate-400 uppercase">
+                      <p className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.18em] uppercase">
                         {item.label}
                       </p>
-                      <p className="mt-1 text-sm font-semibold text-slate-700">
+                      <p className="text-foreground mt-1 text-sm font-semibold">
                         {item.value}
                       </p>
                     </motion.div>

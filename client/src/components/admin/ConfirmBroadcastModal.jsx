@@ -33,21 +33,21 @@ const ConfirmBroadcastModal = ({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 20 }}
             onClick={(e) => e.stopPropagation()}
-            className="rounded-panel-lg shadow-overlay w-full max-w-md border border-slate-200 bg-white p-8 text-center sm:p-10"
+            className="rounded-panel-lg shadow-overlay border-border bg-card w-full max-w-md border p-8 text-center sm:p-10"
           >
-            <div className="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-3xl bg-blue-50 text-blue-600">
+            <div className="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-3xl bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-300">
               <Check size={40} strokeWidth={2.5} />
             </div>
 
             <h2
               id="confirm-broadcast-title"
-              className="mb-4 text-3xl font-black tracking-tight text-slate-900 uppercase"
+              className="text-foreground mb-4 text-3xl font-black tracking-tight uppercase"
             >
               Ready for Launch?
             </h2>
-            <p className="mb-10 leading-relaxed text-slate-500">
+            <p className="text-muted-foreground mb-10 leading-relaxed">
               You're about to dispatch{" "}
-              <span className="font-bold text-slate-900">"{subject}"</span> to{" "}
+              <span className="text-foreground font-bold">"{subject}"</span> to{" "}
               {selectedRecipientIds.length} selected recipients
               {selectedRecipientPreview.length > 0
                 ? `, including ${selectedRecipientPreview.join(", ")}`
@@ -78,7 +78,7 @@ const ConfirmBroadcastModal = ({
               </button>
               <button
                 onClick={onClose}
-                className="rounded-tile w-full cursor-pointer border-2 border-slate-100 bg-white px-6 py-4 font-bold text-slate-500 transition-colors hover:bg-slate-50 active:scale-[0.98]"
+                className="rounded-tile border-border bg-card text-muted-foreground hover:bg-muted w-full cursor-pointer border-2 px-6 py-4 font-bold transition-colors active:scale-[0.98]"
               >
                 Go Back
               </button>

@@ -8,19 +8,19 @@ const AdminHero = () => {
       animate={{ opacity: 1, y: 0 }}
       className="mb-10"
     >
-      <div className="rounded-panel-lg shadow-raised sm:rounded-panel-lg overflow-hidden border border-slate-200 bg-white/85 p-6 backdrop-blur-sm sm:p-8">
+      <div className="rounded-panel-lg shadow-raised sm:rounded-panel-lg border-border bg-card/85 overflow-hidden border p-6 backdrop-blur-sm sm:p-8">
         <div className="flex flex-col gap-4">
           <div>
             <div className="mb-3 flex items-center gap-2">
               <div className="h-1 w-8 rounded-full bg-blue-600" />
-              <span className="font-mono text-[10px] font-black tracking-[0.3em] text-slate-400 uppercase">
+              <span className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.3em] uppercase">
                 Admin System
               </span>
             </div>
-            <h1 className="mb-3 text-3xl leading-none font-black tracking-tighter text-slate-900 uppercase sm:text-5xl">
+            <h1 className="text-foreground mb-3 text-3xl leading-none font-black tracking-tighter uppercase sm:text-5xl">
               Control Center
             </h1>
-            <p className="max-w-2xl text-sm font-medium tracking-tight text-slate-500 sm:text-base">
+            <p className="text-muted-foreground max-w-2xl text-sm font-medium tracking-tight sm:text-base">
               Review platform health first, then launch audience updates from a
               dedicated broadcast workspace.
             </p>

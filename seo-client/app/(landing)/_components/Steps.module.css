@@ -1,0 +1,121 @@
+.drawing {
+  width: 100%;
+  max-width: 19rem;
+  height: auto;
+  fill: none;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  /* Dragging across a figure on touch should still scroll the page. */
+  touch-action: pan-y;
+}
+
+/* Block faces are filled with the page colour so they hide what is behind. */
+.solid,
+.faded {
+  fill: #08090a;
+  stroke: #a9afb9;
+  transition: stroke 0.7s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.faded {
+  stroke: #50545c;
+}
+
+.detail,
+.guide {
+  stroke: #3e3e44;
+}
+
+.guide {
+  stroke: #6b6f76;
+  stroke-dasharray: 0.5 3.5;
+  transition: opacity 0.4s ease;
+}
+
+.mark {
+  stroke: #8a8f98;
+}
+
+.mark * {
+  vector-effect: non-scaling-stroke;
+}
+
+.layer {
+  transition: transform 0.7s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.dot {
+  fill: #d0d6e0;
+  stroke: none;
+  opacity: 0.2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot {
+    animation: blink 1.6s steps(1) infinite;
+  }
+
+  .lid {
+    animation: drift 5s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer,
+  .guide,
+  .solid,
+  .faded {
+    transition: none;
+  }
+}
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes drift {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Light mode: ink lines on soft paper-white faces, with a faint shadow for
+   depth and the brand blue on the live details (mascot, working dots). */
+:global(:root[data-theme="light"]) .drawing {
+  stroke-width: 0.9;
+  filter: drop-shadow(0 10px 14px rgb(15 23 42 / 0.06));
+}
+
+:global(:root[data-theme="light"]) .solid,
+:global(:root[data-theme="light"]) .faded {
+  fill: #fcfcfd;
+  stroke: #3c4048;
+}
+
+:global(:root[data-theme="light"]) .faded {
+  fill: #f6f7f9;
+  stroke: #a4a9b1;
+}
+
+:global(:root[data-theme="light"]) .detail {
+  stroke: #dfe2e6;
+}
+
+:global(:root[data-theme="light"]) .guide {
+  stroke: #9aa0a8;
+}
+
+:global(:root[data-theme="light"]) .mark {
+  stroke: #3d8fec;
+}
+
+:global(:root[data-theme="light"]) .dot {
+  fill: #3d8fec;
+  opacity: 0.25;
+}

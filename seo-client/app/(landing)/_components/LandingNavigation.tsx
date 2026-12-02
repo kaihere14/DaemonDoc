@@ -1,18 +1,17 @@
 "use client";
 
-import { useCallback, useState } from "react";
-import { useScroll, useMotionValueEvent } from "motion/react";
+import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Menu, X } from "lucide-react";
+import ThemeSwitch from "./ThemeSwitch";
 import {
-  Navbar,
-  NavBody,
-  NavItems,
-  MobileNav,
-  NavbarLogo,
-  MobileNavHeader,
-  MobileNavToggle,
-  MobileNavMenu,
-} from "@/components/ui/resizable-navbar";
-import { CandyLink } from "@/components/ui/candy-button";
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+} from "motion/react";
 
 const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL ?? "https://app.daemondoc.online";
@@ -25,90 +24,196 @@ const NAV_LINKS = [
   { name: "Features", link: "/#features" },
 ];
 
-interface LandingNavigationProps {
-  /** False on pages without the hero photo, where white text would vanish. */
-  overPhoto?: boolean;
+// `width` is layout-driven, so a short tween reads snappier than a spring and
+// keeps the relayout to a handful of frames.
+const RESIZE_TRANSITION = {
+  duration: 0.32,
+  ease: [0.22, 1, 0.36, 1],
+} as const;
+
+function Logo() {
+  return (
+    <Link
+      href="/"
+      aria-label="DaemonDoc home"
+      className="relative z-20 flex shrink-0 items-center gap-2 rounded-lg"
+    >
+      <Image
+        src="/mascot-bust.png"
+        alt=""
+        width={216}
+        height={256}
+        priority
+        className="h-8 w-auto"
+      />
+      <span className="font-display text-lg font-semibold tracking-tight text-[#f7f8f8] md:text-xl">
+        DaemonDoc
+      </span>
+    </Link>
+  );
 }
 
-export default function LandingNavigation({
-  overPhoto = true,
-}: LandingNavigationProps) {
+function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <nav aria-label="Sections" className="flex items-center">
+      {NAV_LINKS.map((link) => (
+        <a
+          key={link.name}
+          href={link.link}
+          onClick={onNavigate}
+          className="flex h-8 items-center rounded-full px-3 text-[13px] font-medium text-[#8a8f98] transition-colors hover:bg-white/[0.06] hover:text-white"
+        >
+          {link.name}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+function AuthActions({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <div className="flex items-center">
+      <span aria-hidden className="mx-2 h-4 w-px bg-white/15" />
+      <a
+        href={`${APP_URL}/login`}
+        onClick={onNavigate}
+        className="flex h-8 items-center rounded-full px-3 text-[13px] font-medium text-[#8a8f98] transition-colors hover:text-white"
+      >
+        Log in
+      </a>
+      <a
+        href={`${APP_URL}/login`}
+        onClick={onNavigate}
+        className="ml-1 inline-flex h-8 items-center rounded-full bg-[#e5e5e6] px-3 text-[13px] font-medium text-[#08090a] transition-colors hover:bg-white"
+      >
+        Get Started
+      </a>
+    </div>
+  );
+}
+
+export default function LandingNavigation() {
+  const { scrollY } = useScroll();
+  const reduceMotion = useReducedMotion();
+  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeMobile = useCallback(() => setMobileOpen(false), []);
 
-  // The bar floats over the hero photo until it picks up its own white surface,
-  // so above the fold the wordmark and slate links have to flip to white. The
-  // mascot keeps its own colors.
-  // Same 100px threshold the Navbar uses to swap in that surface.
-  const { scrollY } = useScroll();
-  const [onPhoto, setOnPhoto] = useState(overPhoto);
+  // Past the hero edge the bar shrinks into a detached, rounded pill.
   useMotionValueEvent(scrollY, "change", (latest) => {
-    const next = overPhoto && latest <= 100;
-    setOnPhoto((prev) => (prev === next ? prev : next));
+    const next = latest > 80;
+    setScrolled((prev) => (prev === next ? prev : next));
   });
 
-  const invertedLogo = "[&_.wordmark]:text-white";
+  // An open sheet owns the viewport, and Escape should dismiss it.
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeMobile();
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileOpen, closeMobile]);
+
+  const transition = reduceMotion ? { duration: 0 } : RESIZE_TRANSITION;
 
   return (
-    <Navbar className="fixed inset-x-0 top-0 z-50">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
       {/* Desktop */}
-      <NavBody className={onPhoto ? invertedLogo : undefined}>
-        <NavbarLogo />
-        <NavItems
-          items={NAV_LINKS}
-          className={
-            onPhoto
-              ? "[&_a]:text-white [&_a:hover]:text-white [&_a>div]:bg-white/20"
-              : undefined
-          }
-        />
-        {/* relative z-20 + transform-gpu: NavItems is an `absolute inset-0`
-            overlay, so the CTA needs its own stacking context to stay clickable. */}
-        <div className="relative z-20 flex transform-gpu items-center">
-          <CandyLink href={`${APP_URL}/login`} className="px-6 py-2.5 text-sm">
-            Get Started
-          </CandyLink>
+      <motion.div
+        animate={{ width: scrolled ? "60%" : "100%", y: scrolled ? 16 : 0 }}
+        transition={transition}
+        style={{ minWidth: 760, contain: "layout" }}
+        className={`pointer-events-auto mx-auto hidden items-center justify-between px-6 transition-[background-color,border-color,border-radius,box-shadow] duration-300 lg:flex lg:px-10 ${
+          scrolled
+            ? "h-16 rounded-full border border-white/10 bg-[#08090a]/80 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+            : "h-[72px] rounded-none border border-transparent bg-[#08090a]/55 backdrop-blur-xl"
+        }`}
+      >
+        <Logo />
+        <div className="flex items-center">
+          <NavLinks />
+          <ThemeSwitch className="ml-3" />
+          <AuthActions />
         </div>
-      </NavBody>
+      </motion.div>
 
       {/* Mobile */}
-      <MobileNav
-        className={
-          onPhoto
-            ? "[&>div:first-child_.wordmark]:text-white [&>div:first-child_button]:text-white"
-            : undefined
-        }
+      <motion.div
+        animate={{ width: scrolled ? "92%" : "100%", y: scrolled ? 12 : 0 }}
+        transition={transition}
+        className={`pointer-events-auto relative mx-auto flex w-full flex-col px-4 transition-[background-color,border-color,border-radius,box-shadow] duration-300 lg:hidden ${
+          scrolled
+            ? "rounded-2xl border border-white/10 bg-[#08090a]/85 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+            : "rounded-none border border-transparent bg-[#08090a]/60 backdrop-blur-xl"
+        }`}
       >
-        <MobileNavHeader>
-          <NavbarLogo />
-          <MobileNavToggle
-            isOpen={mobileOpen}
+        <div className="flex h-16 items-center justify-between">
+          <Logo />
+          <button
+            type="button"
             onClick={() => setMobileOpen((open) => !open)}
-          />
-        </MobileNavHeader>
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-menu"
+            className="rounded-lg p-2 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
 
-        <MobileNavMenu isOpen={mobileOpen} onClose={closeMobile}>
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.name}
-              href={link.link}
-              onClick={closeMobile}
-              className="hover:text-primary w-full rounded-lg px-3 py-3 font-medium text-slate-600 transition-colors hover:bg-slate-50 active:bg-slate-100"
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              id="mobile-nav-menu"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18 }}
+              className="absolute inset-x-0 top-[calc(100%+8px)] z-50 flex flex-col gap-1 rounded-2xl border border-white/10 bg-[#08090a]/95 p-3 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl"
             >
-              {link.name}
-            </a>
-          ))}
-          <div className="mt-2 flex w-full flex-col">
-            <CandyLink
-              href={`${APP_URL}/login`}
-              className="w-full"
-              onClick={closeMobile}
-            >
-              Get Started
-            </CandyLink>
-          </div>
-        </MobileNavMenu>
-      </MobileNav>
-    </Navbar>
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.link}
+                  onClick={closeMobile}
+                  className="rounded-lg px-3 py-3 text-sm font-medium text-[#b4b8bf] transition-colors hover:bg-white/[0.06] hover:text-white"
+                >
+                  {link.name}
+                </a>
+              ))}
+              <div className="flex items-center justify-between rounded-lg px-3 py-3 text-sm font-medium text-[#b4b8bf]">
+                Light mode
+                <ThemeSwitch />
+              </div>
+              <div className="mt-2 flex flex-col gap-2 border-t border-white/10 pt-3">
+                <a
+                  href={`${APP_URL}/login`}
+                  onClick={closeMobile}
+                  className="rounded-lg px-3 py-3 text-sm font-medium text-[#b4b8bf] transition-colors hover:bg-white/[0.06] hover:text-white"
+                >
+                  Log in
+                </a>
+                <a
+                  href={`${APP_URL}/login`}
+                  onClick={closeMobile}
+                  className="inline-flex h-10 items-center justify-center rounded-full bg-[#e5e5e6] px-4 text-sm font-medium text-[#08090a] transition-colors hover:bg-white"
+                >
+                  Get Started
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
+    </header>
   );
 }

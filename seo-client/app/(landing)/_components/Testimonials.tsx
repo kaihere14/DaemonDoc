@@ -1,3 +1,5 @@
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import SocialProof from "./SocialProof";
 import TestimonialsGrid from "./TestimonialsGrid";
 import {
@@ -57,25 +59,43 @@ export default function Testimonials() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className={`${SECTION_X} ${SECTION_Y}`}
+      className={`border-t border-white/[0.08] bg-[#08090a] ${SECTION_Y}`}
     >
-      <Reveal className={`mx-auto max-w-3xl text-center ${SECTION_HEAD_GAP}`}>
-        <h2
-          id="testimonials-heading"
-          className="font-display mb-4 text-3xl font-bold text-slate-900 md:text-4xl"
+      <div className={SECTION_X}>
+        {/* Heading on the left, the supporting line and link on the right. */}
+        <Reveal
+          className={`grid items-start gap-8 lg:grid-cols-2 lg:gap-16 ${SECTION_HEAD_GAP}`}
         >
-          Trusted by Developers Who Ship
-        </h2>
-        <p className="text-lg font-light tracking-[-0.012em] text-slate-600">
-          See what engineers and developers are saying about DaemonDoc.
-        </p>
-      </Reveal>
+          <h2
+            id="testimonials-heading"
+            className="font-display text-4xl font-medium text-[#f7f8f8] md:text-5xl lg:text-[3.5rem]"
+          >
+            Trusted by Developers <br className="hidden sm:inline" />
+            Who Ship
+          </h2>
+          <div className="lg:pt-1">
+            <p className="max-w-lg text-xl leading-snug text-[#d0d6e0] lg:text-2xl">
+              See what engineers and developers are saying about DaemonDoc.
+            </p>
+            <Link
+              href="/solutions"
+              className="group mt-8 inline-flex items-center gap-2 text-[15px] text-[#8a8f98] transition-colors hover:text-[#f7f8f8] lg:mt-12"
+            >
+              Learn more
+              <ArrowRight
+                size={15}
+                className="transition-transform group-hover:translate-x-0.5"
+              />
+            </Link>
+          </div>
+        </Reveal>
 
-      <Reveal delay={0.1}>
-        <SocialProof />
-      </Reveal>
+        <Reveal delay={0.1}>
+          <SocialProof />
+        </Reveal>
 
-      <TestimonialsGrid testimonials={TESTIMONIALS} />
+        <TestimonialsGrid testimonials={TESTIMONIALS} />
+      </div>
     </section>
   );
 }

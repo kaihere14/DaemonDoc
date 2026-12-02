@@ -7,6 +7,7 @@ import Home from "./lib/pages/Home";
 import Profile from "./lib/pages/Profile";
 import Logs from "./lib/pages/Logs";
 import Admin from "./lib/pages/Admin";
+import NotFound from "./lib/pages/NotFound";
 import DashboardLayout from "./components/common/DashboardLayout";
 import { MARKETING_URL } from "./lib/urls";
 
@@ -45,6 +46,7 @@ const App = () => {
           <Route path="/logs" element={<Logs />} />
           <Route path="/admin" element={<Admin />} />
         </Route>
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </div>
   );

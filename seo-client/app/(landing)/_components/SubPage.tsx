@@ -12,8 +12,7 @@ const APP_URL =
 export function SubPageShell({ children }: { children: React.ReactNode }) {
   return (
     <PageEntrance>
-      {/* No hero photo behind the bar here, so it never flips to white text. */}
-      <LandingNavigation overPhoto={false} />
+      <LandingNavigation />
       <main>{children}</main>
       <Footer />
     </PageEntrance>

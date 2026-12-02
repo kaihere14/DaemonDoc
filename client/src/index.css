@@ -26,11 +26,11 @@
      Replaces nine one-off arbitrary values (0.9/1/1.1/1.25/1.35/1.5/1.75/2/2.5rem)
      with four steps that map to what a surface *is*, not how big it happened
      to look at the time. */
-  --radius-control: 0.875rem; /* chips, pagination, small buttons  */
-  --radius-action: 1.125rem; /* primary buttons                   */
-  --radius-tile: 1.375rem; /* tiles nested inside a panel       */
-  --radius-panel: 1.5rem; /* cards and panels (base)           */
-  --radius-panel-lg: 2rem; /* the same panels at sm and up      */
+  --radius-control: 0.5rem;
+  --radius-action: 0.625rem;
+  --radius-tile: 0.75rem;
+  --radius-panel: 1rem;
+  --radius-panel-lg: 1.25rem;
 
   /* ── Elevation scale ───────────────────────────────────────────────────────
      Bigger surfaces read as thicker. Three neutral steps replace ~13 bespoke
@@ -138,11 +138,11 @@ h4 {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: color-mix(in srgb, var(--foreground) 28%, var(--background));
   border-radius: 5px;
 }
 
@@ -174,7 +174,7 @@ h4 {
   [class*="backdrop-blur"] {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background-color: #ffffff;
+    background-color: var(--card);
   }
 }
 
@@ -226,7 +226,7 @@ h4 {
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: #1d4ed8;
+  --primary: #005fd6;
   --primary-foreground: oklch(0.985 0 0);
   --secondary: #3b82f6;
   --secondary-foreground: oklch(0.205 0 0);
@@ -255,14 +255,15 @@ h4 {
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  color-scheme: dark;
+  --background: #08090a;
+  --foreground: #f7f8f8;
+  --card: #141516;
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
+  --primary: #0966dc;
+  --primary-foreground: #fff;
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -272,7 +273,7 @@ h4 {
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --ring: #65afff;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);

@@ -57,10 +57,10 @@ const OauthVerify = () => {
   }, [navigate, login, posthog]);
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-linear-to-b from-white via-slate-50/70 to-white p-4 font-sans text-slate-900">
+    <div className="bg-background text-foreground relative flex min-h-screen items-center justify-center overflow-hidden p-4 font-sans">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute top-24 left-[-8rem] h-72 w-72 rounded-full bg-blue-100/60 blur-3xl" />
-        <div className="absolute right-[-7rem] bottom-24 h-80 w-80 rounded-full bg-sky-100/45 blur-3xl" />
+        <div className="absolute top-24 left-[-8rem] h-72 w-72 rounded-full bg-blue-100/60 blur-3xl dark:bg-blue-950" />
+        <div className="absolute right-[-7rem] bottom-24 h-80 w-80 rounded-full bg-sky-100/45 blur-3xl dark:bg-sky-950" />
       </div>
 
       <VerifyCard status={status} />

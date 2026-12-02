@@ -4,6 +4,7 @@ import { useAuth } from "../../context/auth-context";
 import { api, ENDPOINTS } from "../api";
 import { toast } from "sonner";
 import { useReducedMotion } from "framer-motion";
+import { LiquidTabs } from "@/components/ui/liquid-tabs";
 import AdminHero from "../../components/admin/AdminHero";
 import AdminAnalyticsSection from "../../components/admin/AdminAnalyticsSection";
 import AdminBroadcastSection from "../../components/admin/AdminBroadcastSection";
@@ -12,9 +13,9 @@ import EmailComposerModal from "../../components/admin/EmailComposerModal";
 import ConfirmBroadcastModal from "../../components/admin/ConfirmBroadcastModal";
 
 const ADMIN_TABS = [
-  { key: "analytics", label: "Analytics" },
-  { key: "broadcast", label: "Broadcast" },
-  { key: "users", label: "All Users" },
+  { value: "analytics", label: "Analytics" },
+  { value: "broadcast", label: "Broadcast" },
+  { value: "users", label: "All Users" },
 ];
 
 const Admin = () => {
@@ -292,32 +293,32 @@ const Admin = () => {
       number: 1,
       title: "Email Basics",
       description: "Set the subject and feature name",
-      color: "from-blue-50 to-blue-50",
-      borderColor: "border-blue-200",
+      color: "from-blue-50 dark:from-blue-950 to-blue-50 dark:to-blue-950",
+      borderColor: "border-blue-200 dark:border-blue-950",
       dotColor: "bg-blue-500",
     },
     {
       number: 2,
       title: "Description",
       description: "Write the hook and feature details",
-      color: "from-slate-50 to-slate-50",
-      borderColor: "border-slate-200",
+      color: "from-muted to-muted",
+      borderColor: "border-border",
       dotColor: "bg-slate-900",
     },
     {
       number: 3,
       title: "Changes",
       description: "Add any additional improvements",
-      color: "from-slate-50 to-slate-50",
-      borderColor: "border-slate-200",
+      color: "from-muted to-muted",
+      borderColor: "border-border",
       dotColor: "bg-slate-600",
     },
     {
       number: 4,
       title: "Review",
       description: "Customize and send",
-      color: "from-slate-50 to-slate-50",
-      borderColor: "border-slate-200",
+      color: "from-muted to-muted",
+      borderColor: "border-border",
       dotColor: "bg-slate-400",
     },
   ];
@@ -326,32 +327,32 @@ const Admin = () => {
     {
       label: "Users",
       value: analyticsOverview?.totalUsers || 0,
-      tone: "text-slate-900",
+      tone: "text-foreground",
     },
     {
       label: "Active Repos",
       value: analyticsOverview?.activeRepos || 0,
-      tone: "text-blue-700",
+      tone: "text-blue-700 dark:text-blue-300",
     },
     {
       label: "Runs",
       value: analyticsOverview?.totalRuns || 0,
-      tone: "text-sky-700",
+      tone: "text-sky-700 dark:text-sky-300",
     },
     {
       label: "Success Rate",
       value: analyticsOverview?.successRate || 0,
       suffix: "%",
-      tone: "text-emerald-700",
+      tone: "text-emerald-700 dark:text-emerald-300",
     },
   ];
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-linear-to-b from-white via-slate-50/70 to-white">
+    <div className="bg-background relative min-h-screen overflow-x-hidden">
       {/* Background Decorations */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <div className="absolute top-24 left-[-8rem] h-72 w-72 rounded-full bg-blue-100/60 blur-3xl" />
-        <div className="absolute top-48 right-[-6rem] h-80 w-80 rounded-full bg-sky-100/45 blur-3xl" />
+        <div className="absolute top-24 left-[-8rem] h-72 w-72 rounded-full bg-blue-100/60 blur-3xl dark:bg-blue-950" />
+        <div className="absolute top-48 right-[-6rem] h-80 w-80 rounded-full bg-sky-100/45 blur-3xl dark:bg-sky-950" />
       </div>
 
       <div className="relative z-10 px-4 pt-24 pb-16 sm:px-6 sm:pt-32 sm:pb-20">
@@ -359,21 +360,13 @@ const Admin = () => {
           <AdminHero />
 
           {/* Tab bar */}
-          <div className="-mx-1 mb-10 flex w-fit items-center gap-2 overflow-x-auto rounded-2xl border border-slate-200 bg-slate-50/80 p-1.5">
-            {ADMIN_TABS.map((tab) => (
-              <button
-                key={tab.key}
-                onClick={() => setActiveTab(tab.key)}
-                className={`shrink-0 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
-                  activeTab === tab.key
-                    ? "bg-primary text-white shadow-lg shadow-blue-500/20"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+          <LiquidTabs
+            aria-label="Admin sections"
+            options={ADMIN_TABS}
+            value={activeTab}
+            onChange={setActiveTab}
+            className="mb-10"
+          />
 
           {activeTab === "analytics" && (
             <AdminAnalyticsSection

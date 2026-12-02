@@ -16,7 +16,7 @@ const DEFAULT_PRIORITY = ["gemini", "sarvam"];
 const LOW_CONTEXT_PROVIDERS = new Set(["sarvam"]);
 
 const LowContextBadge = () => (
-  <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[9px] font-black tracking-wider text-amber-700 uppercase">
+  <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[9px] font-black tracking-wider text-amber-700 uppercase dark:border-amber-950 dark:bg-amber-950 dark:text-amber-300">
     <Layers size={9} strokeWidth={2.75} />
     Low context
   </span>
@@ -74,7 +74,12 @@ const ProviderPriorityControl = () => {
         id,
         label: provider.name,
         icon: (
-          <SortableDropdownAvatar src={provider.logo} alt={provider.name} />
+          // Some logos are black, so they sit on white in dark mode.
+          <SortableDropdownAvatar
+            src={provider.logo}
+            alt={provider.name}
+            className="dark:bg-white"
+          />
         ),
         badge: LOW_CONTEXT_PROVIDERS.has(id) ? <LowContextBadge /> : null,
       };

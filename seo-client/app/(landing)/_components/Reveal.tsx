@@ -14,7 +14,13 @@ interface RevealProps {
   blur?: number;
   /** Starting offset in px; the element rises this far into place. */
   y?: number;
+  /** Starting scale; 1 disables the scale-in. */
+  scale?: number;
+  /** Seconds for the reveal. */
+  duration?: number;
   as?: "div" | "li" | "section";
+  /** Play on mount, for content that must show on first load. */
+  immediate?: boolean;
 }
 
 /**
@@ -34,10 +40,22 @@ export default function Reveal({
   delay = 0,
   blur = 8,
   y = 24,
+  scale = 1,
+  duration = 0.9,
   as = "div",
+  immediate = false,
 }: RevealProps) {
   const reduceMotion = useReducedMotion();
   const Component = motion[as];
+  const shown = reduceMotion
+    ? { opacity: 1 }
+    : {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        filter: "blur(0px)",
+        transitionEnd: { filter: "none" },
+      };
 
   return (
     <Component
@@ -45,21 +63,13 @@ export default function Reveal({
       initial={
         reduceMotion
           ? { opacity: 0 }
-          : { opacity: 0, y, filter: `blur(${blur}px)` }
+          : { opacity: 0, y, scale, filter: `blur(${blur}px)` }
       }
-      whileInView={
-        reduceMotion
-          ? { opacity: 1 }
-          : {
-              opacity: 1,
-              y: 0,
-              filter: "blur(0px)",
-              transitionEnd: { filter: "none" },
-            }
-      }
+      animate={immediate ? shown : undefined}
+      whileInView={immediate ? undefined : shown}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
       transition={{
-        duration: reduceMotion ? 0.3 : 0.9,
+        duration: reduceMotion ? 0.3 : duration,
         delay,
         ease: EASE_OUT,
       }}

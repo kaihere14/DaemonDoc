@@ -17,7 +17,7 @@ const cleanupToastOptions = {
       showLabel={false}
       tone="ghost"
       size="sm"
-      className="h-auto p-0 text-blue-600 [--orb-size:1rem]"
+      className="h-auto p-0 text-blue-600 [--orb-size:1rem] dark:text-blue-300"
     />
   ),
 };

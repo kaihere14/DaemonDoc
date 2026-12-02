@@ -15,24 +15,25 @@ import ProviderPriorityControl from "@/components/repos/ProviderPriorityControl"
 import CommitTypeToggle from "@/components/repos/CommitTypeToggle";
 import { APP_ORIGIN } from "../urls";
 import { ThinkingOrb } from "@/components/ui/thinking-orb";
+import { LiquidTabs } from "@/components/ui/liquid-tabs";
 
 const FILTER_TABS = [
-  { key: "all", label: "All Repositories" },
-  { key: "active", label: "Active" },
-  { key: "inactive", label: "Inactive" },
+  { value: "all", label: "All Repositories" },
+  { value: "active", label: "Active" },
+  { value: "inactive", label: "Inactive" },
 ];
 
 const REPOS_PER_PAGE = 12;
 const REPO_SKELETON_COUNT = 6;
 
 const PAGINATION_NAV_BTN =
-  "inline-flex h-8 shrink-0 items-center cursor-pointer justify-center whitespace-nowrap rounded-control border border-slate-200 bg-slate-50 px-2.5 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-100 disabled:opacity-40 sm:px-3";
+  "inline-flex h-8 shrink-0 items-center cursor-pointer justify-center whitespace-nowrap rounded-control border border-border bg-muted px-2.5 text-xs font-bold text-muted-foreground transition-colors hover:bg-muted disabled:opacity-40 sm:px-3";
 
 const paginationPageBtnClass = (active) =>
   `inline-flex h-8 min-w-8 shrink-0 items-center cursor-pointer justify-center whitespace-nowrap rounded-control px-2 text-xs font-bold transition-colors sm:px-2.5 ${
     active
       ? "bg-primary text-white shadow-sm shadow-blue-500/20"
-      : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+      : "border border-border bg-muted text-muted-foreground hover:bg-muted"
   }`;
 
 const CLEANUP_INTRO_KEY = (username) => `dd_cleanup_intro_v1_${username}`;
@@ -140,12 +141,7 @@ const Home = () => {
         open={showCleanupIntro}
         onDismiss={dismissCleanupIntro}
       />
-      <div className="relative min-h-screen overflow-x-hidden bg-linear-to-b from-white via-slate-50/70 to-white font-sans text-slate-900 selection:bg-indigo-100">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute top-24 left-[-8rem] h-72 w-72 rounded-full bg-blue-100/60 blur-3xl" />
-          <div className="absolute top-52 right-[-6rem] h-80 w-80 rounded-full bg-sky-100/40 blur-3xl" />
-        </div>
-
+      <div className="bg-background text-foreground relative min-h-screen overflow-x-hidden font-sans selection:bg-indigo-100">
         <div className="relative px-4 pt-24 pb-16 sm:px-6 sm:pt-32 sm:pb-20">
           <div className="mx-auto max-w-7xl">
             {/* Header Section */}
@@ -159,19 +155,19 @@ const Home = () => {
                 <div>
                   <div className="mb-3 flex items-center gap-2">
                     <div className="h-1 w-8 rounded-full bg-blue-600" />
-                    <span className="font-mono text-[10px] font-black tracking-[0.3em] text-slate-400 uppercase">
+                    <span className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.3em] uppercase">
                       Repository System
                     </span>
                   </div>
-                  <h1 className="mb-3 text-3xl leading-none font-black tracking-tighter text-slate-900 uppercase sm:text-5xl">
+                  <h1 className="text-foreground mb-3 text-3xl leading-none font-black tracking-tighter uppercase sm:text-5xl">
                     Repositories
                   </h1>
-                  <p className="max-w-2xl text-sm font-medium tracking-tight text-slate-500 sm:text-base">
+                  <p className="text-muted-foreground max-w-2xl text-sm font-medium tracking-tight sm:text-base">
                     Manage AI-powered README updates for your GitHub
                     repositories
                   </p>
                 </div>
-                <div className="rounded-panel shadow-raised sm:rounded-panel-lg w-full border border-slate-200 bg-white/80 p-2 backdrop-blur-sm sm:w-auto">
+                <div className="rounded-panel shadow-raised sm:rounded-panel-lg border-border bg-card/80 w-full border p-2 backdrop-blur-sm sm:w-auto">
                   <motion.button
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
@@ -200,35 +196,35 @@ const Home = () => {
 
               {/* Stats Bar */}
               <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
-                <div className="rounded-panel shadow-panel sm:rounded-panel-lg border border-slate-200/60 bg-white/90 p-4 sm:p-5">
-                  <p className="mb-1 font-mono text-[10px] font-black tracking-[0.28em] text-slate-400 uppercase">
+                <div className="rounded-panel shadow-panel sm:rounded-panel-lg border-border/60 bg-card/90 border p-4 sm:p-5">
+                  <p className="text-muted-foreground mb-1 font-mono text-[10px] font-black tracking-[0.28em] uppercase">
                     Total
                   </p>
-                  <p className="text-xl font-black text-slate-900 sm:text-2xl">
+                  <p className="text-foreground text-xl font-black sm:text-2xl">
                     {repos.length}
                   </p>
                 </div>
-                <div className="rounded-panel sm:rounded-panel-lg border border-blue-100 bg-blue-50/80 p-4 shadow-[0_16px_40px_-28px_rgba(29,78,216,0.22)] sm:p-5">
-                  <p className="mb-1 font-mono text-[10px] font-black tracking-[0.28em] text-slate-400 uppercase">
+                <div className="rounded-panel sm:rounded-panel-lg border border-blue-100 bg-blue-50/80 p-4 shadow-[0_16px_40px_-28px_rgba(29,78,216,0.22)] sm:p-5 dark:border-blue-950 dark:bg-blue-950">
+                  <p className="text-muted-foreground mb-1 font-mono text-[10px] font-black tracking-[0.28em] uppercase">
                     Active
                   </p>
-                  <p className="text-xl font-black text-blue-700 sm:text-2xl">
+                  <p className="text-xl font-black text-blue-700 sm:text-2xl dark:text-blue-300">
                     {activeCount}
                   </p>
                 </div>
-                <div className="rounded-panel shadow-panel sm:rounded-panel-lg border border-slate-200/60 bg-slate-50/80 p-4 sm:p-5">
-                  <p className="mb-1 font-mono text-[10px] font-black tracking-[0.28em] text-slate-400 uppercase">
+                <div className="rounded-panel shadow-panel sm:rounded-panel-lg border-border/60 bg-muted/80 border p-4 sm:p-5">
+                  <p className="text-muted-foreground mb-1 font-mono text-[10px] font-black tracking-[0.28em] uppercase">
                     Inactive
                   </p>
-                  <p className="text-xl font-black text-slate-600 sm:text-2xl">
+                  <p className="text-muted-foreground text-xl font-black sm:text-2xl">
                     {repos.length - activeCount}
                   </p>
                 </div>
-                <div className="rounded-panel sm:rounded-panel-lg border border-sky-100 bg-sky-50/80 p-4 shadow-[0_16px_40px_-28px_rgba(14,165,233,0.2)] sm:p-5">
-                  <p className="mb-1 font-mono text-[10px] font-black tracking-[0.28em] text-slate-400 uppercase">
+                <div className="rounded-panel sm:rounded-panel-lg border border-sky-100 bg-sky-50/80 p-4 shadow-[0_16px_40px_-28px_rgba(14,165,233,0.2)] sm:p-5 dark:border-sky-950 dark:bg-sky-950">
+                  <p className="text-muted-foreground mb-1 font-mono text-[10px] font-black tracking-[0.28em] uppercase">
                     Private
                   </p>
-                  <p className="text-xl font-black text-sky-600 sm:text-2xl">
+                  <p className="text-xl font-black text-sky-600 sm:text-2xl dark:text-sky-300">
                     {repos.filter((r) => r.private).length}
                   </p>
                 </div>
@@ -240,32 +236,25 @@ const Home = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.1, ease: "easeOut" }}
-              className="rounded-panel shadow-raised sm:rounded-panel-lg relative z-20 mb-8 flex flex-col gap-4 border border-slate-200 bg-white/75 p-3 backdrop-blur-sm sm:flex-row sm:items-center sm:p-4"
+              className="rounded-panel shadow-raised sm:rounded-panel-lg border-border bg-card/75 relative z-20 mb-8 flex flex-col gap-4 border p-3 backdrop-blur-sm sm:flex-row sm:flex-wrap sm:items-center sm:p-4 xl:flex-nowrap xl:gap-3"
             >
               {/* Filter Tabs */}
-              <div className="rounded-tile flex items-center gap-2 overflow-x-auto border border-slate-200 bg-slate-50/80 p-1.5">
-                {FILTER_TABS.map((tab) => (
-                  <button
-                    key={tab.key}
-                    onClick={() => {
-                      setFilter(tab.key);
-                      setReposPage(1);
-                    }}
-                    className={`rounded-control shrink-0 cursor-pointer px-3 py-2.5 text-sm font-bold transition-colors sm:px-4 ${
-                      filter === tab.key
-                        ? "bg-primary text-white shadow-lg shadow-blue-500/20"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
+              <LiquidTabs
+                aria-label="Filter repositories"
+                options={FILTER_TABS}
+                value={filter}
+                onChange={(next) => {
+                  setFilter(next);
+                  setReposPage(1);
+                }}
+                compact
+                className="shrink-0"
+              />
 
               {/* Search Bar */}
-              <div className="relative w-full flex-1 sm:max-w-md">
+              <div className="relative w-full flex-1 sm:min-w-48 xl:max-w-60 xl:min-w-0">
                 <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                  <Search size={18} className="text-slate-400" />
+                  <Search size={15} className="text-muted-foreground" />
                 </div>
                 <input
                   type="text"
@@ -274,8 +263,9 @@ const Home = () => {
                     setSearchQuery(e.target.value);
                     setReposPage(1);
                   }}
-                  placeholder="Search repositories..."
-                  className="rounded-tile w-full border border-slate-200 bg-white py-3 pr-10 pl-10 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-500/40 focus:outline-none"
+                  placeholder="Search repository"
+                  aria-label="Search repository"
+                  className="rounded-tile border-border bg-card text-foreground w-full border py-2.5 pr-8 pl-9 text-xs placeholder-slate-400 shadow-sm transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-500/40 focus:outline-none"
                 />
                 {searchQuery && (
                   <button
@@ -284,21 +274,25 @@ const Home = () => {
                       setReposPage(1);
                     }}
                     aria-label="Clear search"
-                    className="rounded-r-tile absolute inset-y-0 right-0 flex cursor-pointer items-center pr-3 transition-colors hover:bg-slate-50"
+                    className="rounded-r-tile hover:bg-muted absolute inset-y-0 right-0 flex cursor-pointer items-center pr-3 transition-colors"
                   >
                     <X
                       size={18}
-                      className="text-slate-400 hover:text-slate-600"
+                      className="text-muted-foreground hover:text-muted-foreground"
                     />
                   </button>
                 )}
               </div>
 
-              {/* README commit type */}
-              <CommitTypeToggle />
+              {/* README settings: beside the search where there is room,
+                  otherwise on the next row. */}
+              <div className="flex w-full flex-col gap-4 sm:flex-row sm:items-center sm:justify-between xl:ml-auto xl:w-auto xl:shrink-0 xl:gap-3">
+                {/* README commit type */}
+                <CommitTypeToggle />
 
-              {/* AI provider priority */}
-              <ProviderPriorityControl />
+                {/* AI provider priority */}
+                <ProviderPriorityControl />
+              </div>
             </motion.div>
 
             {/* Content */}
@@ -313,7 +307,7 @@ const Home = () => {
                 ))}
               </div>
             ) : error ? (
-              <div className="rounded-panel-lg border border-rose-100 bg-white px-6 py-12 shadow-[0_16px_40px_-30px_rgba(244,63,94,0.35)]">
+              <div className="rounded-panel-lg bg-card border border-rose-100 px-6 py-12 shadow-[0_16px_40px_-30px_rgba(244,63,94,0.35)] dark:border-rose-950">
                 <DokuState
                   {...repoErrorState({ error, onRetry: fetchRepos })}
                 />
@@ -351,10 +345,10 @@ const Home = () => {
                 </motion.div>
 
                 {/* Pagination Bar */}
-                <div className="mt-8 min-h-[3.5rem] border-t border-dashed border-slate-200 pt-4">
+                <div className="border-border mt-8 min-h-[3.5rem] border-t border-dashed pt-4">
                   {totalReposPages > 1 ? (
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                      <p className="shrink-0 text-center text-xs whitespace-nowrap text-slate-400 sm:text-left">
+                      <p className="text-muted-foreground shrink-0 text-center text-xs whitespace-nowrap sm:text-left">
                         {filteredRepos.length} repo
                         {filteredRepos.length !== 1 ? "s" : ""} · page{" "}
                         {reposPage} of {totalReposPages}
@@ -377,7 +371,7 @@ const Home = () => {
                           item === "…" ? (
                             <span
                               key={`ellipsis-${index}`}
-                              className="inline-flex h-8 shrink-0 items-center px-0.5 text-xs text-slate-400"
+                              className="text-muted-foreground inline-flex h-8 shrink-0 items-center px-0.5 text-xs"
                             >
                               …
                             </span>
@@ -412,7 +406,7 @@ const Home = () => {
                       </nav>
                     </div>
                   ) : (
-                    <p className="text-xs text-slate-400">
+                    <p className="text-muted-foreground text-xs">
                       {filteredRepos.length} repo
                       {filteredRepos.length !== 1 ? "s" : ""}
                     </p>
@@ -420,7 +414,7 @@ const Home = () => {
                 </div>
               </>
             ) : (
-              <div className="rounded-panel-lg shadow-panel border border-dashed border-slate-300 bg-white/90 px-6 py-12">
+              <div className="rounded-panel-lg shadow-panel border-border bg-card/90 border border-dashed px-6 py-12">
                 <DokuState
                   {...repoEmptyState({
                     repoCount: repos.length,

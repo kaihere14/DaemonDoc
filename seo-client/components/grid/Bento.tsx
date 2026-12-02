@@ -1,6 +1,11 @@
-import ModelCard from "./ModelCard";
-import ChatCard from "./ChatCard";
-import IngestCard from "./IngestCard";
+import {
+  ArrowRight,
+  BrainIcon,
+  GitBranch,
+  SquareMousePointer,
+} from "lucide-react";
+import Link from "next/link";
+import FeatureStage from "./FeatureStage";
 import Reveal from "@/app/(landing)/_components/Reveal";
 import {
   SECTION_HEAD_GAP,
@@ -8,32 +13,85 @@ import {
   SECTION_Y,
 } from "@/app/(landing)/_lib/section";
 
+const FEATURES = [
+  {
+    Icon: BrainIcon,
+    title: "Provider Priority & Fallback",
+    desc: "Gemini runs first with automatic key rotation across multiple API keys. If it's rate-limited or down, Sarvam AI steps in so your README run never stalls.",
+  },
+  {
+    Icon: SquareMousePointer,
+    title: "Watch Every Push, Live",
+    desc: "Every push streams live job status straight to your dashboard over Convex no polling, no refreshing, just the run as it happens.",
+  },
+  {
+    Icon: GitBranch,
+    title: "One Webhook, Smart Generation",
+    desc: "A push webhook decides the mode full rewrite, targeted section patch, or a background cleanup pass all run through the same BullMQ pipeline.",
+  },
+];
+
 const Grid = () => {
   return (
-    <section id="features" className={SECTION_Y}>
-      <Reveal
-        className={`flex flex-col items-center gap-5 px-4 text-center ${SECTION_HEAD_GAP}`}
-      >
-        <div className="text-blue-600">Platform</div>
-        <div className="text-2xl font-medium tracking-tighter sm:text-3xl md:text-4xl">
-          One webhook. Docs that write themselves.
-        </div>
-        <div className="max-w-2xl">
-          Every feature below runs off the same GitHub push webhook provider
-          fallback, smart generation modes, and live job logs all stay in sync
-          automatically.
-        </div>
-      </Reveal>
+    <section
+      id="features"
+      aria-labelledby="features-heading"
+      className={`border-t border-white/[0.08] bg-[#08090a] ${SECTION_Y}`}
+    >
+      <div className={SECTION_X}>
+        {/* Heading on the left, the supporting line and link on the right. */}
+        <Reveal
+          className={`grid items-start gap-8 lg:grid-cols-2 lg:gap-16 ${SECTION_HEAD_GAP}`}
+        >
+          <h2
+            id="features-heading"
+            className="font-display text-4xl font-medium text-[#f7f8f8] md:text-5xl lg:text-[3.5rem]"
+          >
+            One webhook. <br className="hidden sm:inline" />
+            Docs that write themselves.
+          </h2>
+          <div className="lg:pt-1">
+            <p className="max-w-lg text-xl leading-snug text-[#d0d6e0] lg:text-2xl">
+              Every feature below runs off the same GitHub push webhook provider
+              fallback, smart generation modes, and live job logs all stay in
+              sync automatically.
+            </p>
+            <Link
+              href="/solutions"
+              className="group mt-8 inline-flex items-center gap-2 text-[15px] text-[#8a8f98] transition-colors hover:text-[#f7f8f8] lg:mt-12"
+            >
+              Learn more
+              <ArrowRight
+                size={15}
+                className="transition-transform group-hover:translate-x-0.5"
+              />
+            </Link>
+          </div>
+        </Reveal>
 
-      {/* One reveal for the whole grid: the cards share borders, so they read
-          as a single surface and should arrive as one. */}
-      <Reveal blur={6} y={40} className={SECTION_X}>
-        <div className="mb-4 grid min-w-full grid-cols-1 gap-4 divide-neutral-200 rounded-2xl sm:gap-0 sm:divide-x sm:divide-y sm:border sm:border-neutral-200 lg:grid-cols-2">
-          <ModelCard />
-          <ChatCard />
-          <IngestCard />
-        </div>
-      </Reveal>
+        <Reveal blur={6} y={40}>
+          <FeatureStage />
+        </Reveal>
+
+        <ul className="mt-16 grid divide-y divide-white/[0.08] border-t border-white/[0.08] md:grid-cols-3 md:divide-x md:divide-y-0 lg:mt-24">
+          {FEATURES.map(({ Icon, title, desc }, index) => (
+            <li
+              key={title}
+              className="py-8 md:px-6 md:first:pl-0 md:last:pr-0 lg:px-8"
+            >
+              <Reveal delay={index * 0.08}>
+                <h3 className="flex items-center gap-2.5 text-[15px] font-semibold text-[#e2e4e9]">
+                  <Icon size={16} className="shrink-0 text-[#8a8f98]" />
+                  {title}
+                </h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#8a8f98]">
+                  {desc}
+                </p>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 };

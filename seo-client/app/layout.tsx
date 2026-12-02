@@ -37,7 +37,18 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${interDisplay.variable} ${spaceGrotesk.variable} h-full`}
+      // The theme script below sets data-theme before React hydrates.
+      suppressHydrationWarning
     >
+      <head>
+        {/* Applies a saved light theme before first paint, so the page never
+            flashes dark first. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="flex min-h-full flex-col bg-white font-sans text-slate-900 antialiased">
         <Providers>
           {children}

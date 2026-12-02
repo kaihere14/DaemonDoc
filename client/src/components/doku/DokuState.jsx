@@ -7,7 +7,7 @@ import { PRESS, chunkVariants, staggerVariants, useBlur } from "@/lib/motion";
 const PRIMARY_BUTTON =
   "bg-primary text-white shadow-lg shadow-blue-500/20 hover:bg-blue-800";
 const SECONDARY_BUTTON =
-  "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50";
+  "border border-border bg-card text-muted-foreground hover:bg-muted";
 
 const ActionButton = ({ action, className }) => {
   const classes = `inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold ${PRESS} ${className}`;
@@ -58,14 +58,14 @@ const DokuState = ({
         </motion.div>
         <motion.h3
           variants={chunk}
-          className="mb-2 text-lg font-black tracking-tight text-slate-900 uppercase"
+          className="text-foreground mb-2 text-lg font-black tracking-tight uppercase"
         >
           {title}
         </motion.h3>
         {description && (
           <motion.p
             variants={chunk}
-            className="max-w-md text-sm text-slate-500"
+            className="text-muted-foreground max-w-md text-sm"
           >
             {description}
           </motion.p>
@@ -73,7 +73,7 @@ const DokuState = ({
         {detail && (
           <motion.p
             variants={chunk}
-            className="mt-2 max-w-md font-mono text-[11px] text-slate-400"
+            className="text-muted-foreground mt-2 max-w-md font-mono text-[11px]"
           >
             {detail}
           </motion.p>

@@ -13,6 +13,7 @@ import { api, ENDPOINTS } from "@/lib/api";
 import { convexApi } from "@/lib/convexApi";
 import { usePostHog } from "@posthog/react";
 import { ThinkingOrb } from "@/components/ui/thinking-orb";
+import { GooSwitch } from "@/components/ui/goo-switch";
 
 // The worker's terminal messages, matched so the toast can settle instead of
 // guessing on a timer. Kept in sync with cleanupHandler in git.worker.js.
@@ -207,7 +208,7 @@ const RepoCard = ({
     }
   };
 
-  const cardClassName = `group relative flex h-full flex-col overflow-hidden rounded-panel border border-slate-200/80 bg-white/90 p-4 shadow-card backdrop-blur-xl transition-[box-shadow,border-color] duration-200 hover:border-blue-200 hover:shadow-raised sm:rounded-panel-lg sm:p-6${
+  const cardClassName = `group relative flex h-full flex-col overflow-hidden rounded-panel border border-border/80 bg-card/90 p-4 shadow-card backdrop-blur-xl transition-[box-shadow,border-color] duration-200 hover:border-blue-200 hover:shadow-raised sm:rounded-panel-lg sm:p-6${
     isPreview ? " pointer-events-none" : ""
   }`;
 
@@ -219,20 +220,23 @@ const RepoCard = ({
             className="group/title flex min-w-0 cursor-pointer items-start gap-2.5 sm:gap-3"
             onClick={handleCardClick}
           >
-            <div className="flex items-center justify-center rounded-2xl border border-blue-100 bg-blue-50/80 p-2 shadow-inner shadow-blue-200/50">
-              <GitBranch size={16} className="text-blue-600 sm:size-[18px]" />
+            <div className="flex items-center justify-center rounded-2xl border border-blue-100 bg-blue-50/80 p-2 shadow-inner shadow-blue-200/50 dark:border-blue-950 dark:bg-blue-950">
+              <GitBranch
+                size={16}
+                className="text-blue-600 sm:size-[18px] dark:text-blue-300"
+              />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1">
-                <h3 className="min-w-0 flex-1 truncate text-base font-black tracking-tight text-slate-900 uppercase group-hover/title:text-blue-600 sm:text-lg">
+                <h3 className="text-foreground min-w-0 flex-1 truncate text-base font-black tracking-tight uppercase group-hover/title:text-blue-600 sm:text-lg">
                   {repo.name}
                 </h3>
                 <ExternalLink
                   size={14}
-                  className="shrink-0 text-slate-400 opacity-60 transition-all group-hover/title:text-blue-600 group-hover/title:opacity-100"
+                  className="text-muted-foreground shrink-0 opacity-60 transition-all group-hover/title:text-blue-600 group-hover/title:opacity-100"
                 />
               </div>
-              <p className="truncate font-mono text-[11px] text-slate-500">
+              <p className="text-muted-foreground truncate font-mono text-[11px]">
                 {repo.full_name}
               </p>
             </div>
@@ -242,65 +246,53 @@ const RepoCard = ({
               className="flex shrink-0 items-center gap-2 self-start"
               onClick={(e) => e.stopPropagation()}
             >
-              {loading ? (
+              {loading && (
                 <ThinkingOrb
                   preset="working"
                   showLabel={false}
                   tone="ghost"
                   size="sm"
-                  className="h-auto p-0 text-slate-400 [--orb-size:1.25rem]"
+                  className="text-muted-foreground h-auto p-0 [--orb-size:1.25rem]"
                 />
-              ) : repo.canActivate === false && !isActive ? (
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={false}
+              )}
+              {repo.canActivate === false && !isActive ? (
+                <GooSwitch
+                  checked={false}
                   aria-disabled="true"
                   aria-label={`Enable AI README updates for ${repo.name} (admin access required)`}
-                  onClick={() =>
+                  onChange={() =>
                     toast.info(
                       "Admin access required to enable webhooks on this repo.",
                     )
                   }
-                  className="relative inline-flex h-6 w-11 cursor-not-allowed items-center rounded-full bg-slate-200 opacity-50"
-                >
-                  <span className="inline-block h-4 w-4 translate-x-1 transform rounded-full bg-white" />
-                </button>
+                />
               ) : (
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={isActive}
+                // Flips as soon as it is clicked so the animation plays while
+                // the request runs, and flips back if the request fails.
+                <GooSwitch
+                  checked={loading ? !isActive : isActive}
                   aria-label={`AI README updates for ${repo.name}`}
-                  onClick={handleToggle}
+                  aria-busy={loading}
                   disabled={loading}
-                  className={`relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:outline-none ${
-                    isActive ? "bg-blue-600" : "bg-slate-300"
-                  }`}
-                >
-                  <span
-                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                      isActive ? "translate-x-6" : "translate-x-1"
-                    }`}
-                  />
-                </button>
+                  onChange={handleToggle}
+                />
               )}
             </div>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 font-mono text-[10px] tracking-[0.14em] text-slate-400 uppercase sm:text-[11px] sm:tracking-[0.18em]">
-          <span className="font-black text-slate-400">{ownerLabel}</span>
-          <span className="text-slate-300">•</span>
-          <span className="text-slate-500">{branchLabel}</span>
+        <div className="text-muted-foreground flex flex-wrap items-center gap-1 font-mono text-[10px] tracking-[0.14em] uppercase sm:text-[11px] sm:tracking-[0.18em]">
+          <span className="text-muted-foreground font-black">{ownerLabel}</span>
+          <span className="text-muted-foreground">•</span>
+          <span className="text-muted-foreground">{branchLabel}</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 text-[11px] sm:gap-3">
           <div
             className={`flex items-center gap-1 rounded-xl border px-2.5 py-1 text-[10px] font-black tracking-wide sm:px-3 sm:text-[11px] ${
               repo.private
-                ? "border-slate-200 bg-slate-100 text-slate-700"
-                : "border-blue-100 bg-blue-50 text-blue-700"
+                ? "border-border bg-muted text-foreground"
+                : "border-blue-100 bg-blue-50 text-blue-700 dark:border-blue-950 dark:bg-blue-950 dark:text-blue-300"
             }`}
           >
             {repo.private ? (
@@ -317,7 +309,9 @@ const RepoCard = ({
           </div>
           <div
             className={`flex min-w-0 items-center gap-2 text-[11px] font-semibold sm:text-xs ${
-              isActive ? "text-blue-700" : "text-slate-400"
+              isActive
+                ? "text-blue-700 dark:text-blue-300"
+                : "text-muted-foreground"
             }`}
           >
             <span
@@ -341,21 +335,24 @@ const RepoCard = ({
               disabled={isCleaningUp}
               onClick={handleCleanUp}
               aria-label="Clean up README"
-              className={`flex items-center justify-center rounded-2xl border border-blue-100 bg-blue-50/80 p-2 shadow-inner shadow-blue-400/50 transition-all duration-200 ${
+              className={`flex items-center justify-center rounded-2xl border border-blue-100 bg-blue-50/80 p-2 shadow-inner shadow-blue-400/50 transition-all duration-200 dark:border-blue-950 dark:bg-blue-950 ${
                 isPreview
                   ? ""
-                  : "cursor-pointer hover:bg-blue-50/90 hover:shadow-blue-400/70 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
+                  : "cursor-pointer hover:bg-blue-50/90 hover:shadow-blue-400/70 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-blue-950"
               }${highlightCleanupButton ? " ring-2 ring-blue-500 ring-offset-2" : ""}`}
             >
               {!isCleaningUp ? (
-                <BrushCleaning size={16} className="text-blue-600" />
+                <BrushCleaning
+                  size={16}
+                  className="text-blue-600 dark:text-blue-300"
+                />
               ) : (
                 <ThinkingOrb
                   preset="working"
                   showLabel={false}
                   tone="ghost"
                   size="sm"
-                  className="h-auto p-0 text-blue-600 [--orb-size:1rem]"
+                  className="h-auto p-0 text-blue-600 [--orb-size:1rem] dark:text-blue-300"
                 />
               )}
             </button>
@@ -363,7 +360,7 @@ const RepoCard = ({
         </div>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-linear-to-b from-transparent via-transparent to-white" />
+      <div className="to-card pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-linear-to-b from-transparent via-transparent" />
     </>
   );
 

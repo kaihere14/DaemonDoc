@@ -3,10 +3,11 @@ import { toast } from "sonner";
 import { GitCommitHorizontal, GitPullRequest } from "lucide-react";
 import { useCommitType } from "../../hooks/useCommitType";
 import { useOnboarding } from "../../context/onboarding-context";
+import { LiquidTabs } from "@/components/ui/liquid-tabs";
 
 const COMMIT_TYPES = [
-  { key: "direct", label: "Direct", icon: GitCommitHorizontal },
-  { key: "pull-request", label: "Pull Request", icon: GitPullRequest },
+  { value: "direct", label: "Direct", icon: GitCommitHorizontal },
+  { value: "pull-request", label: "Pull Request", icon: GitPullRequest },
 ];
 
 const CommitTypeToggle = () => {
@@ -38,34 +39,16 @@ const CommitTypeToggle = () => {
   };
 
   return (
-    <div
-      role="radiogroup"
+    <LiquidTabs
       aria-label="README commit type"
       aria-busy={isSaving}
-      className="rounded-tile flex shrink-0 items-center gap-1 border border-slate-200 bg-slate-50/80 p-1.5"
-    >
-      {COMMIT_TYPES.map(({ key, label, icon: Icon }) => {
-        const active = commitType === key;
-        return (
-          <button
-            key={key}
-            type="button"
-            role="radio"
-            aria-checked={active}
-            onClick={() => handleSelect(key)}
-            disabled={isSaving}
-            className={`rounded-control flex flex-1 cursor-pointer items-center justify-center gap-1.5 px-3 py-2.5 text-sm font-bold whitespace-nowrap transition-colors disabled:cursor-not-allowed sm:flex-none ${
-              active
-                ? "bg-primary text-white shadow-lg shadow-blue-500/20"
-                : "text-slate-600 hover:text-slate-900"
-            }`}
-          >
-            <Icon size={15} className="shrink-0" />
-            {label}
-          </button>
-        );
-      })}
-    </div>
+      options={COMMIT_TYPES}
+      value={commitType}
+      onChange={handleSelect}
+      disabled={isSaving}
+      compact
+      className="shrink-0"
+    />
   );
 };
 
