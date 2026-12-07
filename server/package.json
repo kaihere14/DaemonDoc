@@ -16,7 +16,7 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "@ai-sdk/google": "^4.0.50",
+    "@ai-sdk/google": "^4.0.132",
     "ai": "^7.0.77",
     "axios": "^1.13.2",
     "bullmq": "^5.66.4",
@@ -30,7 +30,7 @@
     "mongoose": "^9.1.2",
     "node-cron": "^4.6.0",
     "resend": "^6.9.4",
-    "sarvamai": "1.1.8-alpha.5",
+    "sarvamai": "1.1.23",
     "winston": "^3.19.0"
   },
   "devDependencies": {
