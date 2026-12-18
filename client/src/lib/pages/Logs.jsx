@@ -192,7 +192,7 @@ const Logs = () => {
                   Activity System
                 </span>
               </div>
-              <h1 className="text-foreground mb-3 text-3xl leading-none font-black tracking-tighter uppercase sm:text-5xl">
+              <h1 className="text-foreground mb-3 text-[clamp(1.5rem,8vw,1.875rem)] leading-none font-black tracking-tighter whitespace-nowrap uppercase sm:text-5xl">
                 Event Logs
               </h1>
               <p className="text-muted-foreground max-w-2xl text-sm font-medium tracking-tight sm:text-base">
@@ -201,13 +201,13 @@ const Logs = () => {
               </p>
             </div>
 
-            <div className="rounded-panel shadow-raised sm:rounded-panel-lg border-border bg-card/80 w-full border p-2 backdrop-blur-sm sm:w-auto">
+            <div className="rounded-panel shadow-raised sm:rounded-panel-lg border-border bg-card/80 w-full border p-2 backdrop-blur-sm sm:w-auto sm:shrink-0 sm:self-start md:self-auto">
               <button
                 onClick={() => {
                   posthog?.capture("logs_refreshed");
                   fetchLogs(true);
                 }}
-                className="rounded-action bg-primary flex w-full cursor-pointer items-center justify-center gap-2.5 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-colors hover:bg-blue-800 active:scale-[0.97] sm:w-auto sm:px-6"
+                className="rounded-action bg-primary flex w-full cursor-pointer items-center justify-center gap-2.5 px-4 py-3 text-sm font-bold whitespace-nowrap text-white shadow-lg shadow-blue-500/20 transition-colors hover:bg-blue-800 active:scale-[0.97] sm:w-auto sm:px-6"
               >
                 {refreshing ? (
                   <ThinkingOrb
@@ -275,7 +275,7 @@ const Logs = () => {
 
           {/* Glass Log Container */}
           <div className="rounded-panel shadow-raised sm:rounded-panel-lg border-border bg-card/85 overflow-hidden border backdrop-blur-xl">
-            <div className="border-border via-card flex items-start gap-3 border-b border-dashed bg-linear-to-r from-blue-50/70 to-transparent px-4 py-4 sm:items-center sm:px-6 dark:from-blue-950">
+            <div className="border-border via-card to-card flex items-start gap-3 border-b border-dashed bg-linear-to-r from-blue-50/70 px-4 py-4 sm:items-center sm:px-6 dark:from-blue-950">
               <div className="flex size-9 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-500/20 sm:size-10">
                 <History size={18} />
               </div>
@@ -343,6 +343,20 @@ const Logs = () => {
   );
 };
 
+/* On phones the link sits beside the status badge, so the repo name keeps the
+   line above to itself. */
+const CommitLink = ({ href, className }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noreferrer"
+    onClick={(event) => event.stopPropagation()}
+    className={`shrink-0 text-xs font-bold whitespace-nowrap text-blue-600 transition-colors hover:text-blue-700 hover:underline dark:text-blue-300 ${className}`}
+  >
+    View commit
+  </a>
+);
+
 const LogItem = ({ log, expandedLogId, onToggle }) => {
   const commitUrl =
     log.commitId && log.repoOwner
@@ -359,48 +373,41 @@ const LogItem = ({ log, expandedLogId, onToggle }) => {
       >
         <div className="flex min-w-0 items-start gap-3 sm:gap-5">
           <div
-            className={`mt-1 rounded-2xl border p-2.5 transition-all sm:p-3 ${statusConfig.panelTone}`}
+            className={`mt-1 shrink-0 rounded-2xl border p-2.5 transition-all sm:p-3 ${statusConfig.panelTone}`}
           >
             <GitBranch size={20} />
           </div>
 
           <div className="min-w-0 flex-1">
-            <h3 className="text-foreground mb-1 text-[14px] font-black tracking-tight uppercase sm:text-[15px]">
+            <h3 className="text-foreground mb-1 truncate text-[14px] font-black tracking-tight uppercase sm:text-[15px]">
               {log.action.replace(/_/g, " ")}
             </h3>
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-3">
-              <span className="text-muted-foreground truncate font-mono text-xs font-bold tracking-tight">
+            <div className="flex items-center gap-2 whitespace-nowrap sm:gap-3">
+              <span className="text-muted-foreground min-w-0 truncate font-mono text-xs font-bold tracking-tight">
                 {log.repoOwner
                   ? `${log.repoOwner}/${log.repoName}`
                   : log.repoName}
               </span>
-              <span className="bg-muted hidden h-1 w-1 rounded-full sm:block" />
-              <span className="text-muted-foreground text-xs font-medium">
+              <span className="bg-muted-foreground/40 h-1 w-1 shrink-0 rounded-full" />
+              <span className="text-muted-foreground shrink-0 text-xs font-medium">
                 {formatTimestamp(log.createdAt)}
               </span>
               {commitUrl && (
                 <>
-                  <span className="bg-muted hidden h-1 w-1 rounded-full sm:block" />
-                  <a
-                    href={commitUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(event) => event.stopPropagation()}
-                    className="text-xs font-bold text-blue-600 transition-colors hover:text-blue-700 hover:underline dark:text-blue-300"
-                  >
-                    View commit
-                  </a>
+                  <span className="bg-muted-foreground/40 hidden h-1 w-1 shrink-0 rounded-full sm:block" />
+                  <CommitLink href={commitUrl} className="hidden sm:inline" />
                 </>
               )}
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-4 self-start sm:self-center">
+        <div className="flex items-center gap-4 sm:self-center">
           <StatusBadge status={log.status} />
+          {commitUrl && <CommitLink href={commitUrl} className="sm:hidden" />}
           <ChevronDown
             size={18}
-            className={`text-muted-foreground transition-transform duration-200 ${
+            className={`text-muted-foreground ml-auto shrink-0 transition-transform duration-200 ${
               isExpanded ? "rotate-180" : ""
             }`}
           />

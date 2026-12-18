@@ -11,7 +11,7 @@ const LogRowSkeleton = () => (
 
       <div className="min-w-0 flex-1 space-y-2">
         <div className="bg-muted h-[14px] w-40 animate-pulse rounded sm:h-[15px] sm:w-52" />
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <div className="bg-muted h-3 w-28 animate-pulse rounded sm:w-36" />
           <div className="bg-muted hidden h-1 w-1 rounded-full sm:block" />
           <div className="bg-muted h-3 w-14 animate-pulse rounded" />
@@ -19,9 +19,9 @@ const LogRowSkeleton = () => (
       </div>
     </div>
 
-    <div className="flex items-center gap-4 self-start sm:self-center">
+    <div className="flex items-center gap-4 sm:self-center">
       <div className="bg-muted h-[30px] w-[130px] animate-pulse rounded-full" />
-      <div className="bg-muted h-[18px] w-[18px] shrink-0 animate-pulse rounded" />
+      <div className="bg-muted ml-auto h-[18px] w-[18px] shrink-0 animate-pulse rounded" />
     </div>
   </div>
 );

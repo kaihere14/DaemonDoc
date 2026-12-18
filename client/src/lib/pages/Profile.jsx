@@ -137,7 +137,7 @@ const Profile = () => {
                     Profile System
                   </span>
                 </div>
-                <h1 className="text-foreground mb-3 text-3xl leading-none font-black tracking-tighter uppercase sm:text-5xl">
+                <h1 className="text-foreground mb-3 text-[clamp(1.5rem,8vw,1.875rem)] leading-none font-black tracking-tighter whitespace-nowrap uppercase sm:text-5xl">
                   Account Profile
                 </h1>
                 <p className="text-muted-foreground max-w-2xl text-sm font-medium tracking-tight sm:text-base">

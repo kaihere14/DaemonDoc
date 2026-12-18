@@ -4,6 +4,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Match both direct asset paths and Next's optimized image URLs. */
+:root:not(.dark) img[src*="mascot-bust.png"] {
+  content: url("/mascot-bust-light.webp");
+}
+
+:root:not(.dark) img[src*="mascot-full.png"] {
+  content: url("/mascot-full-light.webp");
+}
+
 /* Self-hosted Inter Display, served from client/public. Mirrors the
    next/font/local setup in seo-client so both apps render identically. */
 @font-face {

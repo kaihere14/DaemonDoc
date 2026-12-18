@@ -217,18 +217,23 @@ const RepoCard = ({
       <div className="flex flex-col gap-3 sm:gap-4">
         <div className="flex items-start justify-between gap-3 sm:gap-4">
           <div
-            className="group/title flex min-w-0 cursor-pointer items-start gap-2.5 sm:gap-3"
+            className="group/title flex min-w-0 flex-1 cursor-pointer items-start gap-2.5 sm:gap-3"
             onClick={handleCardClick}
           >
-            <div className="flex items-center justify-center rounded-2xl border border-blue-100 bg-blue-50/80 p-2 shadow-inner shadow-blue-200/50 dark:border-blue-950 dark:bg-blue-950">
+            <div className="flex shrink-0 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50/80 p-2 shadow-inner shadow-blue-200/50 dark:border-blue-950 dark:bg-blue-950">
               <GitBranch
                 size={16}
                 className="text-blue-600 sm:size-[18px] dark:text-blue-300"
               />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1">
-                <h3 className="text-foreground min-w-0 flex-1 truncate text-base font-black tracking-tight uppercase group-hover/title:text-blue-600 sm:text-lg">
+              <div className="flex items-center gap-1.5">
+                {/* Sized by its own text, not flex-1: a zero flex-basis lets the
+                    name collapse to nothing in a narrow card. */}
+                <h3
+                  title={repo.name}
+                  className="text-foreground min-w-0 truncate text-[15px] font-black tracking-tight uppercase group-hover/title:text-blue-600 sm:text-lg"
+                >
                   {repo.name}
                 </h3>
                 <ExternalLink
@@ -281,15 +286,17 @@ const RepoCard = ({
           )}
         </div>
 
-        <div className="text-muted-foreground flex flex-wrap items-center gap-1 font-mono text-[10px] tracking-[0.14em] uppercase sm:text-[11px] sm:tracking-[0.18em]">
-          <span className="text-muted-foreground font-black">{ownerLabel}</span>
+        <div className="text-muted-foreground flex min-w-0 items-center gap-1 font-mono text-[10px] tracking-[0.14em] whitespace-nowrap uppercase sm:text-[11px] sm:tracking-[0.18em]">
+          <span className="text-muted-foreground truncate font-black">
+            {ownerLabel}
+          </span>
           <span className="text-muted-foreground">•</span>
-          <span className="text-muted-foreground">{branchLabel}</span>
+          <span className="text-muted-foreground truncate">{branchLabel}</span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 text-[11px] sm:gap-3">
+        <div className="flex items-center gap-2.5 text-[11px] sm:gap-3">
           <div
-            className={`flex items-center gap-1 rounded-xl border px-2.5 py-1 text-[10px] font-black tracking-wide sm:px-3 sm:text-[11px] ${
+            className={`flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1 text-[10px] font-black tracking-wide sm:px-3 sm:text-[11px] ${
               repo.private
                 ? "border-border bg-muted text-foreground"
                 : "border-blue-100 bg-blue-50 text-blue-700 dark:border-blue-950 dark:bg-blue-950 dark:text-blue-300"
@@ -315,19 +322,17 @@ const RepoCard = ({
             }`}
           >
             <span
-              className={`h-2 w-2 rounded-full transition ${
+              className={`h-2 w-2 shrink-0 rounded-full transition ${
                 isActive ? "bg-blue-600" : "bg-slate-300"
               }`}
             />
             <span className="truncate">
-              {isActive ? "AI README updates enabled" : "AI updates disabled"}
+              {isActive ? "AI updates on" : "AI updates off"}
             </span>
           </div>
 
-          {/* Anchored to the card's own padding (p-4 / sm:p-6) — right-5/bottom-5
-              matched neither breakpoint, so it sat 4px off at every width. */}
           <div
-            className="absolute right-4 bottom-4 sm:right-6 sm:bottom-6"
+            className="ml-auto shrink-0"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -359,8 +364,6 @@ const RepoCard = ({
           </div>
         </div>
       </div>
-
-      <div className="to-card pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-linear-to-b from-transparent via-transparent" />
     </>
   );
 

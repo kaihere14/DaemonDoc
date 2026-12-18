@@ -114,7 +114,7 @@
     inset 0 -1px 2px var(--thumb-shade);
 }
 
-/* Phones: fill the row and let a long label take two lines. */
+/* Phones: fill the row, one line per label. */
 @media (max-width: 639px) {
   .group {
     display: grid;
@@ -122,11 +122,11 @@
     grid-auto-columns: minmax(0, 1fr);
   }
 
-  .label {
-    padding: 10px 6px;
+  .label,
+  .compact .label {
+    padding: 12px 4px;
     font-size: 12px;
-    text-align: center;
-    white-space: normal;
+    letter-spacing: 0;
   }
 }
 

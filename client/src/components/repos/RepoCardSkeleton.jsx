@@ -20,7 +20,7 @@ const RepoCardSkeleton = () => (
         <div className="bg-muted h-3 w-12 animate-pulse rounded" />
       </div>
 
-      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+      <div className="flex items-center gap-2.5 sm:gap-3">
         <div className="bg-muted h-7 w-20 animate-pulse rounded-xl sm:w-24" />
         <div className="flex items-center gap-2">
           <div className="bg-muted h-2 w-2 shrink-0 animate-pulse rounded-full" />

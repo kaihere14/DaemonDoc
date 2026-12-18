@@ -18,7 +18,7 @@ import { ThinkingOrb } from "@/components/ui/thinking-orb";
 import { LiquidTabs } from "@/components/ui/liquid-tabs";
 
 const FILTER_TABS = [
-  { value: "all", label: "All Repositories" },
+  { value: "all", label: "All Repositories", shortLabel: "All" },
   { value: "active", label: "Active" },
   { value: "inactive", label: "Inactive" },
 ];
@@ -159,7 +159,7 @@ const Home = () => {
                       Repository System
                     </span>
                   </div>
-                  <h1 className="text-foreground mb-3 text-3xl leading-none font-black tracking-tighter uppercase sm:text-5xl">
+                  <h1 className="text-foreground mb-3 text-[clamp(1.5rem,8vw,1.875rem)] leading-none font-black tracking-tighter whitespace-nowrap uppercase sm:text-5xl">
                     Repositories
                   </h1>
                   <p className="text-muted-foreground max-w-2xl text-sm font-medium tracking-tight sm:text-base">
@@ -167,7 +167,7 @@ const Home = () => {
                     repositories
                   </p>
                 </div>
-                <div className="rounded-panel shadow-raised sm:rounded-panel-lg border-border bg-card/80 w-full border p-2 backdrop-blur-sm sm:w-auto">
+                <div className="rounded-panel shadow-raised sm:rounded-panel-lg border-border bg-card/80 w-full border p-2 backdrop-blur-sm sm:w-auto sm:self-start lg:self-auto">
                   <motion.button
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}

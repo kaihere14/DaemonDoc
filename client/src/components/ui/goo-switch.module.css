@@ -8,7 +8,10 @@
   --inactive-color: #d3d3d6;
   --off-icon-color: #eaeaec;
   position: relative;
-  aspect-ratio: 292 / 142;
+  /* An explicit width, not aspect-ratio: the switch must never grow or shrink
+     when it shares a row with a long title. */
+  flex-shrink: 0;
+  width: calc(1.875em * 292 / 142);
   height: 1.875em;
   font-size: 14px;
 }

@@ -117,14 +117,14 @@ const AdminAnalyticsSection = ({
       >
         <div className="border-border mb-8 flex flex-col gap-5 border-b border-dashed pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-sky-100 bg-sky-50 text-sky-600 sm:h-16 sm:w-16 dark:border-sky-950 dark:bg-sky-950 dark:text-sky-300">
-              <BarChart3 size={32} strokeWidth={1.5} />
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-sky-100 bg-sky-50 text-sky-600 sm:size-16 dark:border-sky-950 dark:bg-sky-950 dark:text-sky-300">
+              <BarChart3 className="size-6 sm:size-8" strokeWidth={1.5} />
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="text-muted-foreground font-mono text-[10px] font-black tracking-[0.28em] uppercase">
                 System Analytics
               </p>
-              <h3 className="text-foreground mt-2 text-2xl font-black tracking-tight uppercase">
+              <h3 className="text-foreground mt-2 text-lg font-black tracking-tight whitespace-nowrap uppercase sm:text-2xl">
                 Platform Health
               </h3>
               <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed sm:text-base">

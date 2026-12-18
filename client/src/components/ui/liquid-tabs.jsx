@@ -10,7 +10,8 @@ import styles from "./liquid-tabs.module.css";
  * A segmented control built on native radios, so arrow keys work. The slider
  * glides to the selected option.
  *
- * `options` is a list of `{ value, label, icon? }`.
+ * `options` is a list of `{ value, label, shortLabel?, icon? }`. Labels never
+ * wrap, so give a long one a `shortLabel` for phones.
  */
 export function LiquidTabs({
   options,
@@ -32,7 +33,7 @@ export function LiquidTabs({
       style={{ "--count": options.length, "--index": Math.max(index, 0) }}
       {...groupProps}
     >
-      {options.map(({ value: optionValue, label, icon: Icon }) => {
+      {options.map(({ value: optionValue, label, shortLabel, icon: Icon }) => {
         const id = `${name}-${optionValue}`;
         return (
           <Fragment key={optionValue}>
@@ -48,7 +49,14 @@ export function LiquidTabs({
             />
             <label htmlFor={id} className={styles.label}>
               {Icon && <Icon size={15} className="shrink-0" />}
-              {label}
+              {shortLabel ? (
+                <>
+                  <span className="sm:hidden">{shortLabel}</span>
+                  <span className="hidden sm:inline">{label}</span>
+                </>
+              ) : (
+                label
+              )}
             </label>
           </Fragment>
         );

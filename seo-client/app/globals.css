@@ -468,6 +468,20 @@ html {
 :root[data-theme="light"] .hero-fade {
   --fade: 250 250 251;
 }
+
+/* Match both direct asset paths and Next's optimized image URLs. */
+:root[data-theme="light"] img[src*="mascot-bust.png"] {
+  content: url("/mascot-bust-light.webp");
+}
+
+:root[data-theme="light"] img[src*="mascot-full.png"] {
+  content: url("/mascot-full-light.webp");
+}
+
+:root[data-theme="light"] .animate-mascot-peek {
+  filter: none;
+}
+
 .shot-light {
   display: none;
 }

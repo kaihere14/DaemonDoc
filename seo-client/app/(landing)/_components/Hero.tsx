@@ -96,7 +96,7 @@ export default function Hero() {
       {/* ── Dark hero: headline, composer and product shot on one backdrop ── */}
       {/* --shot-w is the shot's rendered width; the floor, its shadows and the
           first-screen height all scale from it. */}
-      <section className="relative isolate overflow-hidden bg-[#08090a] pb-[calc(var(--shot-w)*0.2)] [--shot-w:calc(100vw-3rem)] sm:[--shot-w:calc(100vw-5rem)] lg:[--shot-w:min(72vw,72rem)]">
+      <section className="relative isolate overflow-hidden bg-[#08090a] pb-[calc(var(--shot-w)*0.2)] [--shot-w:calc(100vw-2rem)] sm:[--shot-w:calc(100vw-3rem)] lg:[--shot-w:calc(min(100vw,var(--container-7xl))-4rem)]">
         {/* 0.7333 is the shot's height (1280 / 2400) plus the floor below it. */}
         <div
           aria-hidden="true"
@@ -110,14 +110,18 @@ export default function Hero() {
           className="hero-fade pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[calc(var(--shot-w)*0.24)]"
         />
 
-        <div className="relative mx-auto w-(--shot-w)">
-          {/* Fills the first screen except for the top 10% of the shot below.
-              0.0533 is that 10%, per unit of the shot's width. */}
-          <div className="flex min-h-[calc(100svh-var(--shot-w)*0.0533)] flex-col justify-center pt-24 pb-8">
+        <div className={`relative ${SECTION_X}`}>
+          {/* Up to lg this fills the first screen except for the top 10% of the
+              shot (0.0533 is that 10%, per unit of the shot's width). From lg it
+              is only as tall as its content, so the shot fills the rest of the
+              screen instead of leaving it black. */}
+          <div className="flex min-h-[calc(100svh-var(--shot-w)*0.0533)] flex-col justify-center pt-24 pb-8 lg:min-h-0 lg:pt-32 lg:pb-12">
             {/* Headline and prompt card come in one after another, ~0.12s apart,
                 so the eye lands on each in reading order. */}
             <Reveal delay={0.1} y={48} blur={12} duration={1.4}>
-              <h1 className="font-display max-w-4xl text-left text-[1.6rem] leading-[1.1] font-normal tracking-[-0.022em] text-[#f7f8f8] sm:text-[2.75rem] lg:text-[3.5rem]">
+              {/* From lg the headline is one line, sized off the shot so it spans
+                  the same width as everything under it. */}
+              <h1 className="font-display max-w-4xl text-left text-[1.6rem] leading-[1.1] font-normal tracking-[-0.022em] text-[#f7f8f8] sm:text-[2.75rem] lg:max-w-none lg:text-[calc(var(--shot-w)*0.0495)] lg:whitespace-nowrap">
                 From git push{" "}
                 {/* Sized in em so the mascot tracks the headline at every breakpoint.
                   The wrapper clips its bottom and right edges — the mascot slides
@@ -136,7 +140,7 @@ export default function Hero() {
                     className="animate-mascot-peek block h-[1em] w-auto drop-shadow-[0_3px_10px_rgba(3,17,48,0.5)]"
                   />
                 </span>{" "}
-                <br className="hidden md:inline" />
+                <br className="hidden md:inline lg:hidden" />
                 to current docs in seconds.
               </h1>
             </Reveal>
@@ -145,8 +149,11 @@ export default function Hero() {
                 message that explains the flow, then an input for the repo URL and
                 a send control. The mock is inert; the only live control is the
                 link into the app. */}
-            <div className="mt-8 flex items-stretch justify-between gap-6">
-              <Reveal delay={0.36} className="w-full max-w-2xl min-w-0">
+            <div className="mt-8 flex items-stretch gap-6 lg:mt-10">
+              <Reveal
+                delay={0.36}
+                className="w-full max-w-2xl min-w-0 lg:max-w-none lg:flex-1"
+              >
                 <div className="relative w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0e0f10] shadow-[0_24px_80px_-32px_rgba(0,0,0,0.9)]">
                   {/* Logo-blue wash, masked so it fades out before the composer */}
                   <div
@@ -250,8 +257,7 @@ export default function Hero() {
                 </div>
               </Reveal>
 
-              {/* Only where the column has room beside the composer. */}
-              <Reveal delay={0.48} className="hidden w-80 shrink-0 xl:block">
+              <Reveal delay={0.48} className="hidden w-80 shrink-0 lg:block">
                 <ReadmeAgentCard />
               </Reveal>
             </div>
