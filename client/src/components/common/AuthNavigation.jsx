@@ -1,9 +1,19 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { User, LogOut, Home, Activity, Menu, X, Shield } from "lucide-react";
+import {
+  User,
+  LogOut,
+  Home,
+  Activity,
+  Menu,
+  X,
+  Shield,
+  Cookie,
+} from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/auth-context";
 import { usePostHog } from "@posthog/react";
+import { openCookieSettings, resetAnalytics } from "@/lib/consent";
 
 import { MARKETING_URL } from "@/lib/urls";
 import ThemeToggle from "./ThemeToggle";
@@ -41,7 +51,7 @@ const AuthNavigation = () => {
 
   const handleLogout = () => {
     posthog?.capture("user_logged_out");
-    posthog?.reset();
+    resetAnalytics();
     logout();
     setShowDropdown(false);
     window.location.href = MARKETING_URL;
@@ -208,6 +218,17 @@ const AuthNavigation = () => {
                   >
                     <User size={15} strokeWidth={2} />
                     Profile
+                  </button>
+                  <button
+                    onClick={() => {
+                      openCookieSettings();
+                      setShowDropdown(false);
+                    }}
+                    role="menuitem"
+                    className="text-foreground hover:bg-muted hover:text-foreground flex w-full cursor-pointer items-center gap-2 px-4 py-3 text-left text-sm font-medium transition-colors"
+                  >
+                    <Cookie size={15} strokeWidth={2} />
+                    Cookie settings
                   </button>
                   <button
                     onClick={handleLogout}

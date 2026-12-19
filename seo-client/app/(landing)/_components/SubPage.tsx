@@ -81,6 +81,8 @@ export function CtaBand() {
 }
 
 export interface LegalSection {
+  /** Anchor, for sections other pages link to. */
+  id?: string;
   heading: string;
   body: React.ReactNode;
 }
@@ -100,7 +102,7 @@ export function LegalDocument({
           <p className="mb-12 text-sm text-slate-500">Last updated {updated}</p>
           <div className="space-y-12">
             {sections.map((s, i) => (
-              <section key={s.heading}>
+              <section key={s.heading} id={s.id}>
                 <h2 className="font-display mb-4 text-2xl font-bold text-slate-900">
                   {i + 1}. {s.heading}
                 </h2>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
+import CookieConsent from "@/components/CookieConsent";
 import { Providers } from "./providers";
 import "./globals.css";
 
@@ -52,6 +53,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col bg-white font-sans text-slate-900 antialiased">
         <Providers>
           {children}
+          <CookieConsent />
           <Analytics />
         </Providers>
       </body>

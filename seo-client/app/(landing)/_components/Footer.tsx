@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SECTION_X } from "@/app/(landing)/_lib/section";
+import { CookieSettingsButton } from "@/components/CookieConsent";
 
 const PRODUCT_LINKS = [{ label: "Solutions", href: "/solutions" }];
 
@@ -141,6 +142,11 @@ export default function Footer() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <CookieSettingsButton
+                    className={`${FOOTER_LINK} cursor-pointer`}
+                  />
+                </li>
               </ul>
             </div>
           </div>

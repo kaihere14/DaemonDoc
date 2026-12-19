@@ -19,6 +19,7 @@ import { useRepos } from "../../hooks/useRepos";
 import { api, ENDPOINTS } from "../api";
 import { APP_ORIGIN, MARKETING_URL } from "../urls";
 import { usePostHog } from "@posthog/react";
+import { resetAnalytics } from "@/lib/consent";
 import { ThinkingOrb } from "@/components/ui/thinking-orb";
 import DeleteAccountModal from "@/components/profile/DeleteAccountModal";
 import { useDialog } from "../../hooks/useDialog";
@@ -71,7 +72,7 @@ const Profile = () => {
     try {
       await api.delete(ENDPOINTS.AUTH_DELETE);
       posthog?.capture("account_deleted");
-      posthog?.reset();
+      resetAnalytics();
       localStorage.removeItem("accessToken");
       window.location.href = MARKETING_URL;
     } catch (error) {

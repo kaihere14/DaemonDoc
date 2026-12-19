@@ -9,6 +9,7 @@ import Logs from "./lib/pages/Logs";
 import Admin from "./lib/pages/Admin";
 import NotFound from "./lib/pages/NotFound";
 import DashboardLayout from "./components/common/DashboardLayout";
+import CookieConsent from "./components/common/CookieConsent";
 import { MARKETING_URL } from "./lib/urls";
 
 /**
@@ -48,6 +49,7 @@ const App = () => {
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <CookieConsent />
     </div>
   );
 };

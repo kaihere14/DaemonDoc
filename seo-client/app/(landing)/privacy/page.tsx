@@ -43,7 +43,7 @@ const SECTIONS: LegalSection[] = [
         </li>
         <li>
           <strong>Usage data</strong> such as pages visited and features used,
-          collected through privacy-friendly analytics.
+          collected through our analytics providers.
         </li>
       </ul>
     ),
@@ -85,6 +85,27 @@ const SECTIONS: LegalSection[] = [
         of a job and is not kept as a copy of your codebase. We keep the minimum
         metadata needed to detect changes, such as section hashes.
       </p>
+    ),
+  },
+  {
+    id: "cookies",
+    heading: "Cookies",
+    body: (
+      <>
+        <p>
+          With your permission, we use PostHog to understand how DaemonDoc is
+          used. PostHog starts, and sets cookies and similar browser storage,
+          only after you accept. If you decline, your browser does not contact
+          PostHog at all.
+        </p>
+        <p>
+          We keep your answer in a cookie shared by daemondoc.online and
+          app.daemondoc.online. Your sign-in and theme preference are kept in
+          your browser because the app needs them to work. You can change your
+          answer at any time through &ldquo;Cookie settings&rdquo; in the site
+          footer or in the app&rsquo;s account menu.
+        </p>
+      </>
     ),
   },
   {
@@ -159,7 +180,7 @@ export default function PrivacyPage() {
         title="Privacy Policy"
         description="Your code stays yours. Here is exactly what we touch, why, and how it's protected."
       />
-      <LegalDocument updated="October 5, 2026" sections={SECTIONS} />
+      <LegalDocument updated="December 19, 2026" sections={SECTIONS} />
     </SubPageShell>
   );
 }
