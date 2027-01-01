@@ -26,7 +26,9 @@ export async function sendSuccessEmail(
       },
     });
   } catch (error) {
-    throw new Error(`Failed to send success email: ${error.message}`);
+    throw new Error(`Failed to send success email: ${error.message}`, {
+      cause: error,
+    });
   }
 }
 

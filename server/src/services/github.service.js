@@ -40,7 +40,9 @@ export async function getCommitDiff(
       headSha,
       detail: error.message,
     });
-    throw new Error(`Failed to fetch commit diff: ${error.message}`);
+    throw new Error(`Failed to fetch commit diff: ${error.message}`, {
+      cause: error,
+    });
   }
 }
 
@@ -70,7 +72,9 @@ export async function getCommit(accessToken, owner, repo, sha) {
       sha,
       detail: error.message,
     });
-    throw new Error(`Failed to fetch commit: ${error.message}`);
+    throw new Error(`Failed to fetch commit: ${error.message}`, {
+      cause: error,
+    });
   }
 }
 
@@ -101,7 +105,9 @@ export async function getRepoTree(accessToken, owner, repo, branch) {
       repo: `${owner}/${repo}`,
       detail: error.message,
     });
-    throw new Error(`Failed to fetch repo tree: ${error.message}`);
+    throw new Error(`Failed to fetch repo tree: ${error.message}`, {
+      cause: error,
+    });
   }
 }
 
@@ -139,7 +145,9 @@ export async function getFileContent(accessToken, owner, repo, path, branch) {
       path,
       detail: error.message,
     });
-    throw new Error(`Failed to fetch file content: ${error.message}`);
+    throw new Error(`Failed to fetch file content: ${error.message}`, {
+      cause: error,
+    });
   }
 }
 
@@ -194,7 +202,9 @@ export async function commitFile(
       detail: error.message,
       response: error.response?.data,
     });
-    throw new Error(`Failed to commit file: ${error.message}`);
+    throw new Error(`Failed to commit file: ${error.message}`, {
+      cause: error,
+    });
   }
 }
 
@@ -267,7 +277,9 @@ export async function raisePr(
       detail: error.message,
       response: error.response?.data,
     });
-    throw new Error(`Failed to raise pull request: ${error.message}`);
+    throw new Error(`Failed to raise pull request: ${error.message}`, {
+      cause: error,
+    });
   }
 }
 
