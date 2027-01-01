@@ -13,11 +13,20 @@ vi.mock("../../schema/user.schema.js", () => ({
 const activeRepoFindOne = vi.fn();
 const activeRepoFind = vi.fn();
 const activeRepoUpdateOne = vi.fn();
+const activeRepoSave = vi.fn();
 vi.mock("../../schema/activeRepo.js", () => ({
-  default: {
-    findOne: (...args) => activeRepoFindOne(...args),
-    find: (...args) => activeRepoFind(...args),
-    updateOne: (...args) => activeRepoUpdateOne(...args),
+  default: class {
+    static findOne = (...args) => activeRepoFindOne(...args);
+    static find = (...args) => activeRepoFind(...args);
+    static updateOne = (...args) => activeRepoUpdateOne(...args);
+
+    constructor(fields) {
+      Object.assign(this, fields);
+    }
+
+    save() {
+      return activeRepoSave({ ...this });
+    }
   },
 }));
 
@@ -165,7 +174,22 @@ describe("getGithubRepos", () => {
 });
 
 describe("addRepoActivity", () => {
+  const WEBHOOK_URL = "https://api.example.com/api/github/webhookhandler";
+  const activationRequest = {
+    userId: "u1",
+    body: {
+      repoId: 1,
+      repoName: "a",
+      repoFullName: "o/a",
+      repoOwner: "o",
+      defaultBranch: "main",
+    },
+  };
+
   beforeEach(() => {
+    process.env.BACKEND_URL = "https://api.example.com";
+    activeRepoUpdateOne.mockReset();
+    activeRepoSave.mockReset();
     userFindById.mockReset();
     activeRepoFindOne.mockReset();
     githubPost.mockReset();
@@ -185,21 +209,77 @@ describe("addRepoActivity", () => {
     activeRepoFindOne.mockResolvedValue({ active: true });
 
     const res = mockRes();
-    await addRepoActivity(
-      {
-        body: {
-          repoId: 1,
-          repoName: "a",
-          repoFullName: "o/a",
-          repoOwner: "o",
-          defaultBranch: "main",
-        },
-        userId: "u1",
-      },
-      res,
-    );
+    await addRepoActivity(activationRequest, res);
 
     expect(res.status).toHaveBeenCalledWith(400);
+  });
+
+  it("registers a push webhook and queues the first README for a new repository", async () => {
+    userFindById.mockResolvedValue({ githubAccessToken: { iv: "i" } });
+    activeRepoFindOne.mockResolvedValue(null);
+    githubPost.mockResolvedValue({ data: { id: 77 } });
+    githubGet.mockResolvedValue({ data: { object: { sha: "head-sha" } } });
+
+    const res = mockRes();
+    await addRepoActivity(activationRequest, res);
+
+    expect(githubPost).toHaveBeenCalledWith(
+      "https://api.github.com/repos/o/a/hooks",
+      expect.objectContaining({
+        events: ["push"],
+        config: expect.objectContaining({
+          url: WEBHOOK_URL,
+          secret: process.env.GITHUB_WEBHOOK_SECRET,
+        }),
+      }),
+      "decrypted-token",
+    );
+    expect(readmeQueueAdd).toHaveBeenCalledWith(
+      "generate-readme",
+      expect.objectContaining({ repoId: 1, commitSha: "head-sha" }),
+    );
+    expect(activeRepoSave).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        active: true,
+        webhookId: 77,
+        lastProcessedSha: "head-sha",
+      }),
+    );
+    expect(res.status).toHaveBeenCalledWith(200);
+  });
+
+  it("reuses the webhook left on GitHub when a repository is reactivated", async () => {
+    userFindById.mockResolvedValue({ githubAccessToken: { iv: "i" } });
+    activeRepoFindOne.mockResolvedValue({ _id: "repo-1", active: false });
+    githubPost.mockRejectedValue({ response: { status: 422 } });
+    githubGet.mockResolvedValue({
+      data: [
+        { id: 5, config: { url: "https://other.example.com" } },
+        { id: 77, config: { url: WEBHOOK_URL } },
+      ],
+    });
+
+    const res = mockRes();
+    await addRepoActivity(activationRequest, res);
+
+    expect(activeRepoUpdateOne).toHaveBeenCalledWith(
+      { _id: "repo-1" },
+      expect.objectContaining({ active: true, webhookId: 77 }),
+    );
+    expect(res.status).toHaveBeenCalledWith(200);
+  });
+
+  it("does not activate a repository whose webhook could not be created", async () => {
+    userFindById.mockResolvedValue({ githubAccessToken: { iv: "i" } });
+    activeRepoFindOne.mockResolvedValue(null);
+    githubPost.mockRejectedValue(new Error("GitHub unavailable"));
+
+    const res = mockRes();
+    await addRepoActivity(activationRequest, res);
+
+    expect(activeRepoSave).not.toHaveBeenCalled();
+    expect(readmeQueueAdd).not.toHaveBeenCalled();
+    expect(res.status).toHaveBeenCalledWith(500);
   });
 });
 

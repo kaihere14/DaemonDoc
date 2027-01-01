@@ -122,7 +122,7 @@ git clone https://github.com/kaihere14/DaemonDoc && cd DaemonDoc
 pnpm install
 
 # MongoDB and Redis in Docker
-docker compose -f docker-compose.devlopment-setup.yml up -d mongo redis
+docker compose -f docker-compose.development-setup.yml up -d mongo redis
 ```
 
 Create the environment files below, then start each part:
