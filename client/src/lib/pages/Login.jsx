@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/auth-context";
 import { ThinkingOrb } from "@/components/ui/thinking-orb";
-import { Github } from "lucide-react";
+import { IconBrandGithub } from "@tabler/icons-react";
 
 import { MARKETING_URL } from "../urls";
 import ThemeToggle from "@/components/common/ThemeToggle";
@@ -171,7 +171,7 @@ const Login = () => {
                 disabled={isRedirecting}
                 className="bg-primary hover:bg-primary/90 inline-flex h-11 w-full max-w-xs cursor-pointer items-center justify-center gap-2.5 rounded-lg px-6 text-[0.9375rem] font-medium text-white transition-colors disabled:cursor-default disabled:opacity-70"
               >
-                <Github size={17} aria-hidden="true" />
+                <IconBrandGithub size={17} aria-hidden="true" />
                 {isRedirecting
                   ? "Redirecting to GitHub"
                   : "Continue with GitHub"}

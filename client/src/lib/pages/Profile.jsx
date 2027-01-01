@@ -2,7 +2,6 @@ import React, { useCallback, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import {
-  Github,
   Zap,
   Settings,
   ChevronRight,
@@ -12,6 +11,7 @@ import {
   Check,
   Mail,
 } from "lucide-react";
+import { IconBrandGithub } from "@tabler/icons-react";
 import SEO from "@/components/common/SEO";
 import { useRequireAuth } from "../../hooks/useRequireAuth";
 import { useAuth } from "../../context/auth-context";
@@ -196,7 +196,7 @@ const Profile = () => {
                   rel="noopener noreferrer"
                   className="border-border bg-muted/80 text-foreground hover:bg-muted flex items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold transition-all"
                 >
-                  <Github size={16} />
+                  <IconBrandGithub size={16} />
                   GitHub Profile
                 </a>
               </div>
@@ -212,7 +212,7 @@ const Profile = () => {
             >
               <div className="mb-3 flex items-center justify-between">
                 <div className="bg-muted text-muted-foreground rounded-xl p-2">
-                  <Github size={18} />
+                  <IconBrandGithub size={18} />
                 </div>
                 <TrendingUp size={14} className="text-muted-foreground" />
               </div>
@@ -299,7 +299,7 @@ const Profile = () => {
             >
               <div className="mb-3 flex items-center justify-between">
                 <div className="bg-card/80 rounded-xl p-2 text-sky-700 dark:text-sky-300">
-                  <Github size={18} />
+                  <IconBrandGithub size={18} />
                 </div>
                 <span className="h-2 w-2 rounded-full bg-sky-500" />
               </div>
@@ -330,7 +330,7 @@ const Profile = () => {
                 <div className="rounded-tile border-border bg-muted/80 flex items-center justify-between gap-4 border p-4">
                   <div className="flex min-w-0 items-center gap-3">
                     <div className="rounded-xl bg-slate-900 p-2 text-white">
-                      <Github size={16} />
+                      <IconBrandGithub size={16} />
                     </div>
                     <div className="min-w-0">
                       <p className="text-foreground truncate text-sm font-semibold">

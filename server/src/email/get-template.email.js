@@ -5,6 +5,8 @@ export async function getTemplate(id) {
     const template = await resend.templates.get(id);
     return template;
   } catch (error) {
-    throw new Error(`Failed to get template: ${error.message}`);
+    throw new Error(`Failed to get template: ${error.message}`, {
+      cause: error,
+    });
   }
 }

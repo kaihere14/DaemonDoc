@@ -179,7 +179,9 @@ export function parsePatchResponse(response, { sections, editableKeys }) {
   try {
     parsed = extractJson(response);
   } catch (error) {
-    throw new Error(`AI returned malformed patch JSON: ${error.message}`);
+    throw new Error(`AI returned malformed patch JSON: ${error.message}`, {
+      cause: error,
+    });
   }
 
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {

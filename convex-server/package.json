@@ -12,13 +12,13 @@
   "license": "AGPL-3.0-only",
   "type": "module",
   "dependencies": {
-    "convex": "^1.37.0",
+    "convex": "^1.52.0",
     "dotenv": "^17.4.2"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.1",
-    "eslint": "^9.39.1",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.11.0",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.59.3"
+    "typescript-eslint": "^8.76.0"
   }
 }
