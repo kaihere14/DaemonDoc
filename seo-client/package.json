@@ -16,7 +16,7 @@
     "clsx": "^2.1.1",
     "framer-motion": "^13.4.0",
     "lucide-react": "^1.14.0",
-    "motion": "^12.38.0",
+    "motion": "^13.4.0",
     "next": "16.5.3",
     "ogl": "^1.0.11",
     "posthog-js": "^1.467.0",
