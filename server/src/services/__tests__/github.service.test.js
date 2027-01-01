@@ -7,10 +7,12 @@ import { describe, it, expect, vi } from "vitest";
 // the assertion. Resetting inline sidesteps the ordering issue.
 
 const githubGet = vi.fn();
+const githubPost = vi.fn();
 const githubPut = vi.fn();
 vi.mock("../../utils/githubApiClient.js", () => ({
   GITHUB_API_BASE: "https://api.github.com",
   githubGet: (...args) => githubGet(...args),
+  githubPost: (...args) => githubPost(...args),
   githubPut: (...args) => githubPut(...args),
 }));
 
@@ -20,6 +22,7 @@ const {
   getRepoTree,
   getFileContent,
   commitFile,
+  raisePr,
   formatRepoTree,
   getFileLanguage,
   shouldIncludeFile,
@@ -214,5 +217,51 @@ describe("commitFile", () => {
     await commitFile("token", "o", "r", "new.js", "hi", "msg", "main");
     const [, payload] = githubPut.mock.calls[0];
     expect(payload).not.toHaveProperty("sha");
+  });
+});
+
+describe("raisePr", () => {
+  it("commits to a new branch cut from the base and leaves the base untouched", async () => {
+    githubGet.mockReset().mockResolvedValue({
+      data: { object: { sha: "base-sha" } },
+    });
+    githubPut.mockReset().mockResolvedValue({
+      data: { content: {}, commit: { sha: "readme-sha" } },
+    });
+    githubPost.mockReset().mockResolvedValue({
+      data: { number: 7, html_url: "https://github.com/o/r/pull/7" },
+    });
+
+    const result = await raisePr(
+      "token",
+      "o",
+      "r",
+      "README.md",
+      "# New",
+      "docs: update",
+      "main",
+      "old-sha",
+    );
+
+    const { headBranch } = result.pullRequest;
+    expect(headBranch).not.toBe("main");
+    expect(githubPost).toHaveBeenNthCalledWith(
+      1,
+      expect.stringContaining("/git/refs"),
+      { ref: `refs/heads/${headBranch}`, sha: "base-sha" },
+      "token",
+    );
+    expect(githubPut).toHaveBeenCalledWith(
+      expect.stringContaining("/contents/README.md"),
+      expect.objectContaining({ branch: headBranch, sha: "old-sha" }),
+      "token",
+    );
+    expect(githubPost).toHaveBeenNthCalledWith(
+      2,
+      expect.stringContaining("/pulls"),
+      { title: "docs: update", head: headBranch, base: "main" },
+      "token",
+    );
+    expect(result.commit.sha).toBe("readme-sha");
   });
 });
