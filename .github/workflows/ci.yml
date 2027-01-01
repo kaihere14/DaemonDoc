@@ -43,18 +43,26 @@ jobs:
               exit 1
             fi
 
-            cd "$APP_DIR/server"
-
-            echo "==> Stopping current stack"
-            docker compose -f "$COMPOSE_FILE" down
+            echo "==> Disk usage"
+            df -h /
+            docker system df
 
             echo "==> Pulling latest code"
             cd "$APP_DIR"
             git pull --ff-only origin main
 
-            echo "==> Rebuilding and starting stack"
+            # Build while the current stack keeps serving. A failed build must
+            # not take the API down, so make sure the previous image is running.
+            echo "==> Building"
             cd server
-            docker compose -f "$COMPOSE_FILE" up -d --build
+            if ! docker compose -f "$COMPOSE_FILE" build; then
+              echo "ERROR: build failed, keeping the previous image running"
+              docker compose -f "$COMPOSE_FILE" up -d --no-build
+              exit 1
+            fi
+
+            echo "==> Starting stack"
+            docker compose -f "$COMPOSE_FILE" up -d
 
             echo "==> Status"
             docker compose -f "$COMPOSE_FILE" ps
