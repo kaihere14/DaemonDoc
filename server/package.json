@@ -16,7 +16,7 @@
   "license": "AGPL-3.0-only",
   "type": "module",
   "dependencies": {
-    "@ai-sdk/google": "^4.0.50",
+    "@ai-sdk/google": "^4.0.149",
     "ai": "^7.0.77",
     "axios": "^1.13.2",
     "bullmq": "^5.66.4",
@@ -30,14 +30,14 @@
     "mongoose": "^9.1.2",
     "node-cron": "^4.6.0",
     "resend": "^6.9.4",
-    "sarvamai": "1.1.8-alpha.5",
+    "sarvamai": "1.1.25",
     "winston": "^3.19.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
     "eslint": "^9.39.1",
     "globals": "^17.12.0",
-    "nodemon": "^3.1.11",
+    "nodemon": "^3.1.15",
     "vitest": "^5.0.1"
   }
 }
