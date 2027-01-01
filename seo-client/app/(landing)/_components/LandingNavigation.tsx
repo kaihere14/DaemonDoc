@@ -57,14 +57,14 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav aria-label="Sections" className="flex items-center">
       {NAV_LINKS.map((link) => (
-        <a
+        <Link
           key={link.name}
           href={link.link}
           onClick={onNavigate}
           className="flex h-8 items-center rounded-full px-3 text-[13px] font-medium text-[#8a8f98] transition-colors hover:bg-white/[0.06] hover:text-white"
         >
           {link.name}
-        </a>
+        </Link>
       ))}
     </nav>
   );
@@ -181,14 +181,14 @@ export default function LandingNavigation() {
               className="absolute inset-x-0 top-[calc(100%+8px)] z-50 flex flex-col gap-1 rounded-2xl border border-white/10 bg-[#08090a]/95 p-3 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl"
             >
               {NAV_LINKS.map((link) => (
-                <a
+                <Link
                   key={link.name}
                   href={link.link}
                   onClick={closeMobile}
                   className="rounded-lg px-3 py-3 text-sm font-medium text-[#b4b8bf] transition-colors hover:bg-white/[0.06] hover:text-white"
                 >
                   {link.name}
-                </a>
+                </Link>
               ))}
               <div className="flex items-center justify-between rounded-lg px-3 py-3 text-sm font-medium text-[#b4b8bf]">
                 Light mode
